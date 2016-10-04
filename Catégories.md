@@ -1,9 +1,9 @@
 ## Catégories HTML5
-Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu d'un élément.  
-Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs ont défini un système de classification des éléments, en sept catégories principales.
+Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu de l'élément (les balises que l'élément peut contenir ou pas).  
+Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système de classification des éléments, en sept catégories principales.
 
 ### Flux (_flow_)
-Modèle de la majorité des éléments HTML
+La majorité des éléments HTML5 y appartiennent.
 ####Balises n'appartenant pas au flow
 `<area>` sans parent `<map>`, `<link>` et `<meta>` sans attribut `itemprop`, et `<style>` sans attribut `scoped`
 ####Balises flow n'entrant dans aucun autre modèle que le flow
@@ -15,8 +15,8 @@ Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation 
 `<base>`, `<command>`, `<link>`, `<meta>`, `<noscript>`, `<script>`, `<style>`, `<template>` et `<title>`
 
 ### Contenu sectionnant
-Délimite le document / l'application en zones.   
-Ces zones correspondent à l'étendue des headers et footers.
+Elements qui délimitent le document / l'application en zones.   
+Ces zones correspondent à la portée des headers et footers enfants.
 #### Les quatre balises de modèle de contenu sectionnant
 `<article>`, `<aside>`, `<nav>` et `<section>`
 
@@ -41,6 +41,8 @@ Elements qui importent des ressources externes (non métadonnées) ou des techno
 Elements qui permettent une interaction avec l'utilisateur (liens, médias, contrôles de formulaire)
 #### Les 15 balises appartenant au modèle de contenu interactif
 `<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<keygen>`, `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
+
+
 
 ## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
