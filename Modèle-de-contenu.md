@@ -1,12 +1,14 @@
 ## Définition
 Le **modèle de contenu** est une définition normative du contenu attendu d'un élément.  
-En HTML4 il y en a deux : **inline** et **block** (à ne pas confondre avec les modes de rendu CSS portant les mêmes noms).  
+En HTML4 il y en a deux principaux : **inline** et **block** (à ne pas confondre avec les modes de rendu CSS portant les mêmes noms).  
 En HTML5 il existe 7 modèles de contenu.   
 
 ## Flux (_flow_)
 
 ## Métadonnées (_metadata_)
 Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation entre le document courant et un autre document, ainsi que toute autre donnée gravitant autour de ce contenu/document.
+### Les 9 balises appartenant au modèle de contenu métadonnées
+`<base>`, `<command>`, `<link>`, `<meta>`, `<noscript>`, `<script>`, `<style>`, `<template>` et `<title>`
 
 ## Contenu sectionnant
 ### Les quatre balises de modèle de contenu sectionnant
@@ -31,6 +33,8 @@ Elements qui importent des ressources externes (non métadonnées) ou des techno
 
 ## Interactif (_interactive_)
 Elements qui permettent une interaction avec l'utilisateur (liens, médias, contrôles de formulaire)
+### Les 15 balises appartenant au modèle de contenu interactif
+`<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<keygen>`, `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
 
 ## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
