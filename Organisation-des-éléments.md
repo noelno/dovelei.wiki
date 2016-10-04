@@ -1,6 +1,6 @@
-## Catégories HTML5
+## En HTML5
 Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu de l'élément (les balises et texte que l'élément peut contenir ou pas).  
-Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système de classification des contenus, en sept catégories principales.
+Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système d'organisation des contenus, en sept catégories principales.
 
 ### Flux (_flow_)
 La majorité des éléments HTML5 y appartiennent.
@@ -42,7 +42,13 @@ Elements qui permettent une interaction avec l'utilisateur (liens, médias, cont
 #### Les 15 balises appartenant au modèle de contenu interactif
 `<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<keygen>`, `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
 
-
+### Autres catégories
+Dans les spécifications on trouvera aussi les catégories suivantes : 
+#### Contenu palpable
+Tout élément du flow ayant du contenu (au moins un élément ou contenu texte enfant) et n'ayant pas pour attribut hidden
+#### Éléments supportant les scripts
+Élements non rendus qui déclenchent une fonctionnalité : les éléments `<script>` et `<template>`
+#### Catégories spécifiques aux formulaires 
 
 ## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
