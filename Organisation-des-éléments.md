@@ -10,7 +10,7 @@ La majorité des éléments HTML5 y appartiennent.
 `<address>`,`<blockquote>`, `<details>`,`<dialog>`,`<dl>`,`<fieldset>`,`<figure>`,`<footer>`,`<form>`, `<header>`, `<main>`,`<ol>`,`<output>`,`<p>`,`<pre>`, `<table>` et `<ul>`
 
 ### Métadonnées (_metadata_)
-Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation entre le document courant et un autre document, ainsi que toute autre donnée gravitant autour de ce contenu/document.
+Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation entre le document courant et un autre document, ainsi que toute autre information gravitant autour de ce contenu/document.
 #### Les 9 balises appartenant au contenu métadonnées
 `<base>`, `<command>`, `<link>`, `<meta>`, `<noscript>`, `<script>`, `<style>`, `<template>` et `<title>`
 
@@ -54,6 +54,11 @@ Exemple : un `<a>` dans un `<p>` a le même modèle de contenu que <p>, à savoi
 Quelques éléments transparents : `<a>`, `<pre>`, `<ins>`, `<object>`, `<param>`, `<map>`...
 Si un élément transparent n'a pas de parent, son modèle de contenu est celui du flux.
 #### Catégories spécifiques aux formulaires 
+
+## En HTML4
+Le HTML4 a deux principaux modèles de contenu : le contenu inline et le contenu block.
+En bref, sauf exception, les balises inlines ne peuvent pas contenir de bloc.
+Dans la DTD du HTML4.01 Strict, on retrouve aussi la notion de flux, qui regroupe les contenus inline et les contenus blocs.
 
 ## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
