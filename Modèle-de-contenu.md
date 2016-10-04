@@ -9,7 +9,7 @@ Modèle de la majorité des éléments HTML
 ####Balises n'appartenant pas au flow
 `<area>` sans parent `<map>`, `<link>` et `<meta>` sans attribut `itemprop`, et `<style>` sans attribut `scoped`
 ####Balises flow n'entrant dans aucun autre modèle que le flow
-`<address>`,`<blockquote>`, `<details>`,`<dialog>`,`<dl>`,`<fieldset>`,`<figure>`,`<footer>`,`<form>`, `<header>`, `<main>`,`<ol>`,`<output>`,`<p>`,`<pre>`,`<style scoped="">`, `<table>` et `<ul>`
+`<address>`,`<blockquote>`, `<details>`,`<dialog>`,`<dl>`,`<fieldset>`,`<figure>`,`<footer>`,`<form>`, `<header>`, `<main>`,`<ol>`,`<output>`,`<p>`,`<pre>`, `<table>` et `<ul>`
 
 ### Métadonnées (_metadata_)
 Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation entre le document courant et un autre document, ainsi que toute autre donnée gravitant autour de ce contenu/document.
