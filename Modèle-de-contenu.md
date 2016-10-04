@@ -17,6 +17,8 @@ Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation 
 `<base>`, `<command>`, `<link>`, `<meta>`, `<noscript>`, `<script>`, `<style>`, `<template>` et `<title>`
 
 ### Contenu sectionnant
+Délimite le document / l'application en zones.   
+Ces zones correspondent à l'étendue des headers et footers.
 #### Les quatre balises de modèle de contenu sectionnant
 `<article>`, `<aside>`, `<nav>` et `<section>`
 
