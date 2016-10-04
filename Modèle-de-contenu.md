@@ -4,6 +4,8 @@ En HTML4 il y en a deux principaux : **inline** et **block** (à ne pas confondr
 En HTML5 il existe 7 modèles de contenu.   
 
 ## Flux (_flow_)
+###Balises flow n'entrant dans aucun autre modèle
+`<address>`,`<blockquote>`, `<details>`,`<dialog>`,`<dl>`,`<fieldset>`,`<figure>`,`<footer>`,`<form>`, `<header>`, `<main>`,`<ol>`,`<output>`,`<p>`,`<pre>`,<style scoped="">, <table> et <ul>
 
 ## Métadonnées (_metadata_)
 Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation entre le document courant et un autre document, ainsi que toute autre donnée gravitant autour de ce contenu/document.
