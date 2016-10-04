@@ -1,9 +1,7 @@
 ## Définition
-Le **modèle de contenu** est une définition normative du contenu attendu d'un élément.  
-En HTML4 il y en a deux principaux : **inline** et **block** (à ne pas confondre avec les modes de rendu CSS portant les mêmes noms).  
-En HTML5 il existe 7 modèles de contenu.   
+Les spécifications HTML donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu d'un élément.  
+Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs ont défini un système de classification des éléments, en sept catégories principales.
 
-##HTML5
 ### Flux (_flow_)
 Modèle de la majorité des éléments HTML
 ####Balises n'appartenant pas au flow
