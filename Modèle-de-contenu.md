@@ -7,7 +7,7 @@ En HTML5 il existe 7 modèles de contenu.
 ### Flux (_flow_)
 Modèle de la majorité des éléments HTML
 ####Balises n'appartenant pas au flow
-`<area>` si hors d'un `<map>`, `<link>` et `<meta>` sans attribut `itemprop`, et `<style>` sans attribut `scoped`
+`<area>` sans parent `<map>`, `<link>` et `<meta>` sans attribut `itemprop`, et `<style>` sans attribut `scoped`
 ####Balises flow n'entrant dans aucun autre modèle que le flow
 `<address>`,`<blockquote>`, `<details>`,`<dialog>`,`<dl>`,`<fieldset>`,`<figure>`,`<footer>`,`<form>`, `<header>`, `<main>`,`<ol>`,`<output>`,`<p>`,`<pre>`,`<style scoped="">`, `<table>` et `<ul>`
 
