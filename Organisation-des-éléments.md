@@ -42,13 +42,19 @@ Elements qui permettent une interaction avec l'utilisateur (liens, médias, cont
 #### Les 15 balises appartenant au modèle de contenu interactif
 `<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<keygen>`, `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
 
-### Autres catégories
-Dans les spécifications on trouvera aussi les catégories suivantes : 
+### Autres types et catégories
+Dans les spécifications du W3C et du WHATWG on trouvera aussi les catégories suivantes : 
 #### Contenu palpable
 Tout élément du flow ayant du contenu (au moins un élément ou contenu texte enfant) et n'ayant pas pour attribut hidden
 #### Éléments supportant les scripts
 Élements non rendus qui déclenchent une fonctionnalité : les éléments `<script>` et `<template>`
+#### Élément transparent
+Élement dont le modèle de contenu est hérité du premier parent non transparent.  
+Exemple : un `<a>` dans un `<p>` a le même modèle de contenu que <p>, à savoir du contenu phrasé. 
+Quelques éléments transparents : `<a>`, `<pre>`, `<ins>`, `<object>`, `<param>`, `<map>`...
+Si un élément transparent n'a pas de parent, son modèle de contenu est celui du flux.
 #### Catégories spécifiques aux formulaires 
+
 
 ## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
