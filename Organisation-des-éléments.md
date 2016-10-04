@@ -1,6 +1,6 @@
 ## En HTML5
 Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu de l'élément (les balises et texte que l'élément peut contenir ou pas).  
-Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système d'organisation des contenus, en sept catégories principales.
+Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs ont défini un système d'organisation des contenus, en sept catégories principales, et utilisent ces catégories pour spécifier les modèles de contenu.
 
 ### Flux (_flow_)
 La majorité des éléments HTML5 y appartiennent.
@@ -43,7 +43,7 @@ Elements qui permettent une interaction avec l'utilisateur (liens, médias, cont
 `<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<keygen>`, `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
 
 ### Autres types et catégories
-Dans les spécifications du W3C et du WHATWG on trouvera aussi les catégories suivantes : 
+Dans les spécifications du W3C et du WHATWG on trouvera entre-autres les catégories suivantes : 
 #### Contenu palpable
 Tout élément du flow ayant du contenu (au moins un élément ou contenu texte enfant) et n'ayant pas pour attribut hidden
 #### Éléments supportant les scripts
