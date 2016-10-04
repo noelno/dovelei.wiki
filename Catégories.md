@@ -1,6 +1,6 @@
 ## Catégories HTML5
-Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu de l'élément (les balises que l'élément peut contenir ou pas).  
-Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système de classification des éléments, en sept catégories principales.
+Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu de l'élément (les balises et texte que l'élément peut contenir ou pas).  
+Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système de classification des contenus, en sept catégories principales.
 
 ### Flux (_flow_)
 La majorité des éléments HTML5 y appartiennent.
