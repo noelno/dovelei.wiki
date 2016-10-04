@@ -5,7 +5,10 @@ En HTML5 il existe 7 modèles de contenu.
 
 ##HTML5
 ### Flux (_flow_)
-####Balises flow n'entrant dans aucun autre modèle
+Modèle de la majorité des éléments HTML
+####Balises n'appartenant pas au flow
+`<area>` si hors d'un `<map>`, `<link>` et `<meta>` sans attribut `itemprop`, et `<style>` sans attribut `scoped`
+####Balises flow n'entrant dans aucun autre modèle que le flow
 `<address>`,`<blockquote>`, `<details>`,`<dialog>`,`<dl>`,`<fieldset>`,`<figure>`,`<footer>`,`<form>`, `<header>`, `<main>`,`<ol>`,`<output>`,`<p>`,`<pre>`,`<style scoped="">`, `<table>` et `<ul>`
 
 ### Métadonnées (_metadata_)
@@ -39,6 +42,6 @@ Elements qui permettent une interaction avec l'utilisateur (liens, médias, cont
 #### Les 15 balises appartenant au modèle de contenu interactif
 `<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<keygen>`, `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
 
-### Sources : 
+## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
 + [3.2.4 Content models — HTML: The Living Standard - Edition for Web Developers](https://developers.whatwg.org/content-models.html#content-models)
