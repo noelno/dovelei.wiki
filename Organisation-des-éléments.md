@@ -11,30 +11,30 @@ La majorité des éléments HTML5 y appartiennent.
 
 ### Métadonnées (_metadata_)
 Elements décrivant l'apparence ou le comportement d'un contenu, ou la relation entre le document courant et un autre document, ainsi que toute autre donnée gravitant autour de ce contenu/document.
-#### Les 9 balises appartenant au modèle de contenu métadonnées
+#### Les 9 balises appartenant au contenu métadonnées
 `<base>`, `<command>`, `<link>`, `<meta>`, `<noscript>`, `<script>`, `<style>`, `<template>` et `<title>`
 
 ### Contenu sectionnant
 Elements qui délimitent le document / l'application en zones.   
 Ces zones correspondent à la portée des headers et footers enfants.
-#### Les quatre balises de modèle de contenu sectionnant
+#### Les quatre balises de contenu sectionnant
 `<article>`, `<aside>`, `<nav>` et `<section>`
 
 ### Titraille (_headings_)
 Tous les titres, de `<h1>` à `<h6>` + `<hgroup>`
 
 ### Phrasé (_phrasing content_)
-Elements qui pour la plupart apparaissent dans un flux de texte et sont pour la plupart rendus en-ligne (`display: inline` ou `inline-block`.
+Elements qui pour la plupart apparaissent dans un flux de texte et sont pour la plupart rendus en-ligne (`display: inline` ou `inline-block`).
 
-#### Les 57 balises appartenant au modèle de contenu phrasé
+#### Les 57 balises appartenant au contenu phrasé
 + `<abbr>`, `<area>` (si `<map>` parent), `<b>`, `<bdi>`,`<bdo>`,`<br>`,`<cite>`,`<code>`,`<data>`, `<datalist>`,`<del>`,`<dfn>`,`<em>`,`<embed>`,`<i>`, `<ins>`, `<kbd>`,`<map>`, `<mark>`,`<meter>`,`<output>`, `<progress>`,`<q>`,`<ruby>`,`<s>`,`<samp>`, `<small>`,`<span>`,`<strong>`,`<sub>`,`<sup>`, `<time>`, `<u>`, `<var>`, `<wbr>` et contenu texte
-+ cinq balises du modèle métadonnées : `<noscript>`,`<script>` et `<template>` + `<link itemprop="">` et `<meta itemprop="">` 
-+ cinq balises du modèle interactif : `<a>`,`<keygen>`, `<label>`, `<select>`, `<textarea>`
-+ les neuf balises du modèle embarqué : `<audio>`, `<canvas>`, `<embed>`, `<iframe>`, `<img>`, `<math>`, `<object>`, `<svg>` et `<video>`
++ cinq balises de contenu métadonnées : `<noscript>`,`<script>` et `<template>` + `<link itemprop="">` et `<meta itemprop="">` 
++ cinq balises de contenu interactif : `<a>`,`<keygen>`, `<label>`, `<select>`, `<textarea>`
++ les neuf balises de contenu embarqué : `<audio>`, `<canvas>`, `<embed>`, `<iframe>`, `<img>`, `<math>`, `<object>`, `<svg>` et `<video>`
 
 ### Embarqué (_embedded_)
 Elements qui importent des ressources externes (non métadonnées) ou des technologies n'utilisant pas le même vocabulaire que le HTML5
-#### Les neuf balises appartenant au modèle de contenu embarqué
+#### Les neuf balises appartenant au contenu embarqué
  `<audio>`, `<canvas>`, `<embed>`, `<iframe>`, `<img>`, `<math>`, `<object>`, `<svg>` et `<video>`
 
 ### Interactif (_interactive_)
