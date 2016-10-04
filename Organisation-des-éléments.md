@@ -55,7 +55,6 @@ Quelques éléments transparents : `<a>`, `<pre>`, `<ins>`, `<object>`, `<param>
 Si un élément transparent n'a pas de parent, son modèle de contenu est celui du flux.
 #### Catégories spécifiques aux formulaires 
 
-
 ## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
 + [3.2.4 Content models — HTML: The Living Standard - Edition for Web Developers](https://developers.whatwg.org/content-models.html#content-models)
