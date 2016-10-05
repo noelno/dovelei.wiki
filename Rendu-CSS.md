@@ -15,6 +15,8 @@
 - rendu de type block
 - bénéficie des propriétés CSS list-*
 
+## Modèle tabulaire
+
 ### table et table-inline (table)
 - table : rendu de type block 
 - table-inline : rendu de type inline
@@ -22,8 +24,6 @@
 ### table-cell (td, th)
 Comme inline-block : les uns à la suite des autres, occupe la place prise par son contenu, peut être dimensionné
 Le bloc ne conserve pas sa largeur (width) si la fenêtre se réduit, il reste coûte que coûte dans le bloc parent
-
-### 
 
 #### La propriété table-layout
 Table-layout calcule la largeur des blocs enfants ayant pour rendu table-cell. 
@@ -41,6 +41,17 @@ Autres remarques :
 + Les marges ne sont pas appliquées entre les blocs
 + `vertical-align` aligne son contenu
 
+### Résumé des rendus du modèle tabulaire en HTML4
+
+    table           { display: table }
+    tr              { display: table-row }
+    thead           { display: table-header-group }
+    tbody           { display: table-row-group }
+    tfoot           { display: table-footer-group }
+    col             { display: table-column }
+    colgroup        { display: table-column-group }
+    td, th          { display: table-cell }
+    caption         { display: table-caption }
 
 ## Sources
 http://stackoverflow.com/a/15940240
