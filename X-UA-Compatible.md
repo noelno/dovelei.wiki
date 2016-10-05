@@ -30,10 +30,10 @@ La solution la plus répandue reste celle de la balise meta dans le header. Pour
 Le commentaire conditionnel ne sert qu'à la validation car les autres navigateurs qu'IE ignorent simplement cette balise.
 
 ### Valeurs possibles 
-(remplacer x par le numéro de la version de IE désirée)
+(remplacer x par le numéro de la version de IE désirée)  
 `IE=edge`       - utiliser le mode le plus avancé disponible  
 `IE=x`	        - utiliser le mode IEx  
-`IE=EmulateIEx`	- utiliser le mode IEx si le document comporte un DOCTYPE, ou le mode IE5 dans le cas contraire
+`IE=EmulateIEx`	- utiliser le mode IEx si le document comporte un DOCTYPE, ou le mode IE5 dans le cas contraire  
 D'autres valeurs sont acceptées même si fausses dans le contexte. Par exemple IE=7.5 est interprété comme IE=7, IE=100 équivaut à IE=Edge (100 étant une valeur plus élevé que le numéro de la dernière version existante)
 
 ### Exemples de déclaration
