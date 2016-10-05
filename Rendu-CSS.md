@@ -11,6 +11,8 @@
 - comme les éléments inline : les uns à la suite des autres, occupe la place prise par son contenu
 - comme les éléments block : peut être dimensionné
 
+## Listes
+
 ### list-item (li)
 - rendu de type block
 - bénéficie des propriétés CSS list-*
@@ -41,17 +43,22 @@ Autres remarques :
 + Pas de marge externe
 + `vertical-align` aligne son contenu
 
-### Résumé des rendus du modèle tabulaire en HTML4
+### table-row (tr)
+S’affiche comme une rangée de cellules
 
-    table           { display: table }
-    tr              { display: table-row }
-    thead           { display: table-header-group }
-    tbody           { display: table-row-group }
-    tfoot           { display: table-footer-group }
-    col             { display: table-column }
-    colgroup        { display: table-column-group }
-    td, th          { display: table-cell }
-    caption         { display: table-caption }
+### table-row-group (tbody), table-header-group (thead), table-footer-group (tfoot) 
+S’affiche comme une rangée de cellules.
+table-header-group s'affiche au-dessus des autres rangées
+table-header-group s'affiche sous les autres rangées
+
+### table-column (col)
+Représente une colonne de cellules.
+
+### table-column-group (col)
+Représente un groupe de colonnes.
+
+### table-caption (caption)
+Représente une légende de tableau.
 
 ## Sources
 http://stackoverflow.com/a/15940240
