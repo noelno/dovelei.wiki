@@ -6,6 +6,8 @@ Une section se crée de deux façons :
 Une section a un rôle sémantique : tout le contenu de la section est en lien avec le titre (et le footer le cas échéant).  
 Il est donc par exemple possible d'avoir plusieurs `<H1>` dans un même document HTML si ces titres appartiennent à des sections différentes. Le navigateur est capable de déterminer grâce à ces sections à quels éléments du code se rapporte chaque titre.
 
+A noter que l'ascendance entre l'élement de sectionnement et le titre n'a pas besoin d'être directe pour prendre effet : si le titre est imbriqué dans plusieurs éléments n'étant pas d'autres éléments de sectionnement ou des sectionings roots (pour ces derniers on verra plus tard ce dont il s'agit), ces éléments sont ignorés.
+
 Dans le cas d'une section implicite, tout le texte qui suivra sera considéré comme sémantiquement lié au titre qui le précède, jusqu'à ce qu'il y ait : 
 - un second titre de même niveau. Dans ce cas la section se clôt et une nouvelle s'ouvre.
 - un titre de niveau plus faible. Dans ce cas une sous-section est crée, et le périmètre de cette sous-section est considéré comme faisant aussi partie du périmètre de la section parente.
