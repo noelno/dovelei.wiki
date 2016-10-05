@@ -22,16 +22,16 @@
 - comme les éléments inline : les uns à la suite des autres, occupe la place prise par son contenu
 - comme les éléments block : peut être dimensionné
 
-	li              { display: list-item }
-	head            { display: none }
-	table           { display: table }
-	tr              { display: table-row }
-	thead           { display: table-header-group }
-	tbody           { display: table-row-group }
-	tfoot           { display: table-footer-group }
-	col             { display: table-column }
-	colgroup        { display: table-column-group }
-
-	td, th          { display: table-cell }
-	caption         { display: table-caption }
-	input, select   { display: inline-block }
+    li              { display: list-item }
+    head            { display: none }
+    table           { display: table }
+    tr              { display: table-row }
+    thead           { display: table-header-group }
+    tbody           { display: table-row-group }
+    tfoot           { display: table-footer-group }
+    col             { display: table-column }
+    colgroup        { display: table-column-group }
+    
+    td, th          { display: table-cell }
+    caption         { display: table-caption }
+    input, select   { display: inline-block }
