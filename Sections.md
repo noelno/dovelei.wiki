@@ -8,11 +8,11 @@ Il est donc par exemple possible d'avoir plusieurs `<H1>` dans un même document
 
 A noter que l'ascendance entre l'élement de sectionnement et le titre n'a pas besoin d'être directe pour prendre effet : si le titre est imbriqué dans plusieurs éléments n'étant pas d'autres éléments de sectionnement ou des sectionings roots (pour ces derniers on verra plus tard ce dont il s'agit), ces éléments sont ignorés.
 
-Dans le cas d'une section implicite, tout le texte qui suivra sera considéré comme sémantiquement lié au titre qui le précède, jusqu'à ce qu'il y ait : 
+Dans le cas d'une **section implicite**, tout le texte qui suivra sera considéré comme sémantiquement lié au titre qui le précède, jusqu'à ce qu'il y ait : 
 - un second titre de même niveau. Dans ce cas la section se clôt et une nouvelle s'ouvre.
 - un titre de niveau plus faible. Dans ce cas une sous-section est crée, et le périmètre de cette sous-section est considéré comme faisant aussi partie du périmètre de la section parente.
 
-Dans le cas d'une section explicite, tout le texte qui suivra sera considéré comme sémantiquement lié au titre qui le précède, jusqu'à ce que l'élément de sectionnement soit clôt par sa balise fermante.
+Dans le cas d'une **section explicite**, tout le texte qui suivra sera considéré comme sémantiquement lié au titre qui le précède, jusqu'à ce que l'élément de sectionnement soit clôt par sa balise fermante.
 
 Comme dit plus haut, une section explicite a un seul et unique titre. Si je crée un `<article>` avec juste un `<h1>` et des paragraphes, le navigateur considérera que tout l'`<article>` est en rapport avec le titre `<h1>`.
 Si je crée un `<article>` avec un `<h1>` et plusieurs `<h2>`, `<h3>`, le navigateur considérera toujours que l'`<article>` est en rapport avec le titre `<h1>`, et que les autres niveaux de titres sont des sous-titres se rapportant à des sous-sections, mais toujours liées au titre `<h1>`.
