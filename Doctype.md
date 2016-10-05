@@ -12,7 +12,7 @@ Sans DOCTYPE sur un vieux navigateur : rien de particulier mais la page ne passe
 Sans DOCTYPE sur un navigateur récent ou avec un DOCTYPE erroné/vieux : le navigateur passe en mode Quirks, en basculant vers un DOCTYPE plus ancien pour assurer un affichage conforme à celui des anciennes pages web.  
 
 ##Choix
-Le <!DOCTYPE html> est le seul à déclencher le mode standard sur tous les navigateurs récents à partir des années 2000. On l'utilisera donc par défaut pour les nouveaux sites.  
+Le `<!DOCTYPE html>` est le seul à déclencher le mode standard sur tous les navigateurs récents à partir des années 2000. On l'utilisera donc par défaut pour les nouveaux sites.  
 Les sites plus anciens utiliseront de préférence : 
 + la DTD XHTML1.0 Strict par défaut  
 `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">`
@@ -23,7 +23,7 @@ Les sites plus anciens utiliseront de préférence :
 
 ## Exemple de déclaration de DOCTYPE
     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">`  
-équivaut à `var doctype[]; doctype['name'] = "-//W3C//DTD HTML 4.01 Frameset//EN"; doctype['source'] = "http://www.w3.org/TR/html4/frameset.dtd";
+équivaut à `var doctype[]; doctype['name'] = "-//W3C//DTD HTML 4.01 Frameset//EN"; doctype['source'] = "http://www.w3.org/TR/html4/frameset.dtd"`;
 
 ## Exemple de syntaxe d'une DTD
      <!ENTITY %fontstyle "(tt | i | b)"> //les éléments de type "font style" sont <code>, <i> et <b> 
@@ -31,7 +31,7 @@ Les sites plus anciens utiliseront de préférence :
      <!ELEMENT div (p | %inline;)+>  //les éléments div peuvent contenir uniquement au moins un <p> et/ou au moins un élément inline
      <!ATTLIST div align (left | right | center) #IMPLIED> //les éléments div ont pour attribut align, qui peut prendre la valeur "left","right" ou "center". Cet attribut est optionnel (#IMPLIED). 
 
-La syntaxe DTD est plus fournie, cf. [DTD Attributes | W3schools](http://www.w3schools.com/xml/xml_dtd_attributes.asp)
+La syntaxe DTD est plus fournie, cf. [DTD Attributes | W3schools](http://www.w3schools.com/xml/xml_dtd_attributes.asp)  
 Un autre exemple de dtd est donné sur [la page Wikipédia de Document Type Definition](https://fr.wikipedia.org/wiki/Document_type_definition#Syntaxe|)
 
 ## Sources
