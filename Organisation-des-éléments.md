@@ -50,10 +50,10 @@ Tout élément du flow ayant du contenu (au moins un élément ou contenu texte 
 Élements non rendus qui déclenchent une fonctionnalité : les éléments `<script>` et `<template>`
 #### Élément transparent
 Élement dont le modèle de contenu est hérité du premier parent non transparent.  
-Exemple : un `<a>` dans un `<p>` a le même modèle de contenu que <p>, à savoir du contenu phrasé. 
+Exemple : un `<a>` dans un `<p>` a le même modèle de contenu que `<p>`, à savoir du contenu phrasé. 
 Quelques éléments transparents : `<a>`, `<pre>`, `<ins>`, `<object>`, `<param>`, `<map>`...
 Si un élément transparent n'a pas de parent, son modèle de contenu est celui du flux.
-#### Sectioning roots
+#### Elements _Sectioning roots_ (racine de sectionnement)
 Cf. page [Sections](https://github.com/noelno/dovelei/wiki/Sections)
 #### Catégories spécifiques aux formulaires 
 
