@@ -1,13 +1,13 @@
 ##HTML1
 Version de Tim-Berners Lee (1991)  
-24 balises, dont `<TITLE>`, `<A>`, `<P>` (à l'origine non fermante, comme un `<BR>`), `<H1>` à `<H6>`,`<UL>`,`<OL>`,`<LI>`,`<DL>`,`<DD>`,`<DT>` (source : site du CERN)  
+24 éléments, dont `<TITLE>`, `<A>`, `<P>` (à l'origine non fermante, comme un `<BR>`), `<H1>` à `<H6>`,`<UL>`,`<OL>`,`<LI>`,`<DL>`,`<DD>`,`<DT>` (source : site du CERN)  
 Navigateurs associés : WorldWideWeb, libwww, line-mode, Lynx...  
 
 ##HTML2 : première version du W3C (1994), non standard
 Nouveautés :  
-- les balises de base : `<BODY>`, `<HTML>`, `<HEAD>`, `<!DOCTYPE>`, `<META>`, `<LINK>`
-- les balises phrases : `<EM>`, `<STRONG>`, `<CODE>`, `<SAMP>`, `<KBD>`, `<VAR>`. Indiquent au navigateur le type de texte qu'il encadre : texte important, code, variable, saisie clavier...
-- les images et Maps : `<IMG>`, `<MAP>`, `<AREA>`
+- les éléments de base : `<BODY>`, `<HTML>`, `<HEAD>`, `<!DOCTYPE>`, `<META>`, `<LINK>`
+- les éléments de phrasés : `<EM>`, `<STRONG>`, `<CODE>`, `<SAMP>`, `<KBD>`, `<VAR>`. Indiquent au navigateur le type de texte qu'il encadre : texte important, code, variable, saisie clavier...
+- les images et cartes : `<IMG>`, `<MAP>`, `<AREA>`
 - les tableaux : `<TABLE>`, `<TR>`, `<TD>`, `<CAPTION>`, `<COL>`, `<COLGROUP>`, `<THEAD>`, `<TBODY>`, `<TFOOT>` (les cinq dernières n'ont pas été reprises dans la norme de HTML3)
 - les balises de mise en forme : `<B>`, `<U>`, `<BR>`, `<I>`
 - les formulaires : `<FORM>`, `<OPTION>`, `<SELECT>`, `<INPUT>`
@@ -30,14 +30,14 @@ Principales nouveautés :
 Commencé en 2004, standard depuis octobre 2014  
 Principales nouveautés : 
 - structure de la page : `<header>`, `<footer>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`
-- nouvelles balises phrasés : `<mark>`, `<details>`, `<summary>`, `<dialog>`, `<time>`, `<menuitem>` 
+- nouveaux éléments de phrasés : `<mark>`, `<details>`, `<summary>`, `<dialog>`, `<time>`, `<menuitem>` 
 - figures : `<figure>`, `<figcaption>` 
 - support des annotations Ruby : `<ruby>`, `<rp>` 
 - formulaires : `<datalist>`, `<keygen>` (menu déroulant proposant différents modes de cryptage d'un champ dans un formulaire), `<output>`
 - autres : `<progress>` (barre de progression), `<meter>` (barre de mesure), `<wbr>` (spécifie à quel endroit dans un mot très long le navigateur peut faire un retour à la ligne), `<menuitem>` (pour spécifier des éléments dans le menu déroulant que s'afiche au clic-droit - seulement Firefox), `<rt>` (retranscription littérale d'idéogrammes)
 
-Les balises sont orthographiées comme dans les normes, c'est-à-dire en majuscule pour les normes 1 à 4 et en minuscule pour la norme HTML5.
+Les éléments sont orthographiés comme dans les normes, c'est-à-dire en majuscule pour les normes 1 à 4 et en minuscule pour la norme HTML5.
 
-Les balises non standard : `<BGSOUNG>`, `<BLINK>`, `<COMMENT>`, `<EMBED>`, `<NOEMBED>`, `<COMMENT>`, `<MARQUEE>`, `<NOBR>`, `<PLAINTEXT>`
+Il n'y a pas de liste définie de navigateurs supportant HTMLx : les éditeurs implémentent rarement la totalité des balises des spécifications. 
 
-Il n'y a pas de liste définie de navigateurs supportant HTMLx : les éditeurs implémentaient rarement la totalité des balises des spécifications.
+Il leur arrive aussi d'implémenter des éléments absents des spécifications : les balises non standard. `<BGSOUNG>`, `<BLINK>`, `<COMMENT>`, `<EMBED>`, `<NOEMBED>`, `<COMMENT>`, `<MARQUEE>`, `<NOBR>`, `<PLAINTEXT>`...
