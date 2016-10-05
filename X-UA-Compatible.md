@@ -50,4 +50,4 @@ Affiche la page comme si le navigateur était un IE8, c'est à dire soit en mode
 + [Des exemples de X-UA-compatible (EN)](http://stackoverflow.com/a/14611323)
 + [Pourquoi "IE=Edge" en production est une mauvaise pratique](https://n.survol.fr/n/x-ua-compatible-ieedge)
 + [le détail des différentes valeurs de l'attribut 'content' et les fonctionnalités associées (EN)](http://stackoverflow.com/a/6771584)
-+ [Liste non exhaustive des différences d'affichage mode standard / mode Quirks](http://www.lesintegristes.net/2008/04/06/que-se-passe-t-il-en-mode-quirks-traduction/]]
++ [Liste non exhaustive des différences d'affichage mode standard / mode Quirks](http://www.lesintegristes.net/2008/04/06/que-se-passe-t-il-en-mode-quirks-traduction/)
