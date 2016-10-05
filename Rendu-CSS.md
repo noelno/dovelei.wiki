@@ -34,25 +34,10 @@ Si fixed, la largeur du bloc dépend par ordre de priorité :
 + du contenu, si sa largeur est plus élevée que celle spécifiée pour l'élément ou son parent
 + puis de la largeur de l'élément lui-même si elle est spécifiée
 
-- les marges ne sont pas appliquées
-- vertical-align aligne son contenu
-- il doit impérativement être inclus dans un élément parent ayant pour rendu table-row, cet élément ayant lui-même pour parent un élément ayant pour rendu table pour éviter de créer des éléments fantômes qui pourraient perturber la mise en page 
-- ce rendu va de pair avec table-layout, dont la valeur définit si l 
-http://stackoverflow.com/a/15940240
+Autres remarques :  
++ Les marges ne sont pas appliquées entre les blocs
++ `vertical-align` aligne son contenu
 
-    li              { display: list-item }
-    head            { display: none }
-    table           { display: table }
-    tr              { display: table-row }
-    thead           { display: table-header-group }
-    tbody           { display: table-row-group }
-    tfoot           { display: table-footer-group }
-    col             { display: table-column }
-    colgroup        { display: table-column-group }
-    
-    td, th          { display: table-cell }
-    caption         { display: table-caption }
-    input, select   { display: inline-block }
 
 ## Sources
 http://stackoverflow.com/a/15940240
