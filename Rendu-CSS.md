@@ -38,7 +38,7 @@ Si fixed, la largeur du bloc dépend par ordre de priorité :
 + puis de la largeur de l'élément lui-même si elle est spécifiée
 
 Autres remarques :  
-+ Les marges ne sont pas appliquées entre les blocs
++ Pas de marge externe
 + `vertical-align` aligne son contenu
 
 ### Résumé des rendus du modèle tabulaire en HTML4
