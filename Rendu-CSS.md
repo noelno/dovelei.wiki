@@ -15,12 +15,15 @@
 - rendu de type block
 - bénéficie des propriétés CSS list-*
 
-### table
-- 
+### table et table-inline (table)
+- table : rendu de type block 
+- table-inline : rendu de type inline
 
 ### table-cell (td, th)
 Comme inline-block : les uns à la suite des autres, occupe la place prise par son contenu, peut être dimensionné
 Le bloc ne conserve pas sa largeur (width) si la fenêtre se réduit, il reste coûte que coûte dans le bloc parent
+
+### 
 
 #### La propriété table-layout
 Table-layout calcule la largeur des blocs enfants ayant pour rendu table-cell. 
