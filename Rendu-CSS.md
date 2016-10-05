@@ -25,7 +25,9 @@
 
 ### table-cell (td, th)
 Comme inline-block : les uns à la suite des autres, occupe la place prise par son contenu, peut être dimensionné
-Le bloc ne conserve pas sa largeur (width) si la fenêtre se réduit, il reste coûte que coûte dans le bloc parent
+Le bloc ne conserve pas sa largeur (width) si la fenêtre se réduit, il reste coûte que coûte dans le bloc parent  
+La hauteur, si elle n'est pas spécifiée, est déterminée par la taille de la cellule la plus remplie.
+
 
 #### La propriété table-layout
 Table-layout calcule la largeur des blocs enfants ayant pour rendu table-cell. 
