@@ -12,9 +12,9 @@ Le mode compatibilité ayant été introduit dans IE8, http-equiv="X-UA-Compatib
  
 ## Où déclarer X-UA-Compatible ?
 
-`<meta http-equiv="X-UA-Compatible" content="IE=10" />` - dans le header de la page
-`header('x-ua-compatible: ie=edge');` - en PHP
-`header set X-UA-Compatible "IE=Edge"` - dans .htaccess
+`<meta http-equiv="X-UA-Compatible" content="IE=10" />` - dans le header de la page  
+`header('x-ua-compatible: ie=edge');` - en PHP  
+`header set X-UA-Compatible "IE=Edge"` - dans .htaccess  
 
 Pour cette dernière solution la compatibilité portera sur tous les fichiers hébergés, alors que les deux précédentes doivent être incluses dans chacune des pages en question.
 On peut alors spécifier le type de fichier sur lequel on veut que la compatibilité soit assurée ou pas :
