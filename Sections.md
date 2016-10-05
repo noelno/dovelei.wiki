@@ -18,3 +18,5 @@ Par contre si je crée un `<article>` avec plusieurs `<h1>`, le navigateur va l'
 
 Cas particulier : certains éléments (`<blockquote>`, `<body>`, `<details>`, `<dialog>`, `<fieldset>`, `<figure>` et `<td>`) font partie de la catégorie des _sectioning roots_ : leurs sous-sections ne sont pas incluses au périmètre de la section parente.
 
+## Source
+https://developers.whatwg.org/sections.html#headings
