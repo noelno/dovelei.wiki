@@ -65,5 +65,4 @@ Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs élém
 
 ## Sources
 http://stackoverflow.com/a/15940240
-http://www.alsacreations.com/tuto/lire/1523-le-modele-tabulaire-en-css.html  
-http://codepen.io/CreativeJuiz/pen/eBIdx - un exemple d'application du modèle tabulaire sur des pseudo-éléments
+http://www.alsacreations.com/tuto/lire/1523-le-modele-tabulaire-en-css.html (cf. la dernière page pour des exemples d'application concrète)
