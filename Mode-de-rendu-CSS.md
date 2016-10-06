@@ -60,8 +60,14 @@ Représente un groupe de colonnes.
 
 ### table-caption (caption)
 Représente une légende de tableau.
+Selon la valeur de la propriété `caption-size`, la légende est automatiquement affichée soit tout en haut du tableau, soit tout en bas.
 
-Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs éléments, il est tout à fait possible de "détourner" l'usage d'un mode de rendu du modèle tabulaire pour pouvoir se servir de propriétés CSS réservées à ce mode : par exemple conférer à des `<div>` un rendu `list-item` pour pouvoir leur attribuer un style de puces, ou un rendu `table-cell` pour pouvoir centrer verticalement du texte, construire un menu... 
+##Utilisation
+Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs éléments, il est tout à fait possible de "détourner" l'usage d'un mode de rendu du modèle tabulaire pour pouvoir se servir de propriétés CSS réservées à ce mode :
+- conférer à des `<div>` un rendu `list-item` pour pouvoir afficher des puces à côté
+- conférer à une `<div>` un rendu `table-cell` pour pouvoir centrer verticalement du texte à l'intérieur
+- conférer à une `<div>` un rendu 'table-caption' et à ses soeurs un rendu `table-row` pour qu'elle s'affiche soit au-dessus de ses soeurs, soit en-dessous, et ce indépendamment de sa position dans le DOM
+- conférer à des `<div>` soeurs un rendu de tableau pour pouvoir maîtriser la taille de l'ensemble des `<div>` plutôt que la taille de chaque div individuellement.
 
 ## Sources
 http://stackoverflow.com/a/15940240
