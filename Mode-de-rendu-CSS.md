@@ -23,6 +23,30 @@
 - table : rendu de type block 
 - table-inline : rendu de type inline
 
+Mode de rendu incontournable pour le conteneur parent si vous souhaitez utiliser le modèle tabulaire. 
+En effet si un élément au rendu `table-row` existe sans que celui-ci n'ait d'ancêtre direct possédant un rendu `table`, un élément anonyme de rendu `table` sera crée automatiquement par le navigateur autour de l'élément `table-row`. 
+Dans le cas où il s'agirait de plusieurs frères `table-row` sans ancêtre `table`, ces frères se retrouveraient englobés dans le même élément `table` anonyme. 
+
+### table-row (tr)
+S’affiche comme une rangée de cellules.
+
+Comme pour l'élément `table`, si vous créez des éléments au rendu `table-cell` sans que le parent ne soit de rendu `table-row`, un élément anonyme de rendu `table-row` se créera automatiquement autour de ces éléments.  
+Cela fonctionne aussi dans l'autre sens : si un `table-row` contient des éléments ayant un autre rendu que `table-cell`, un élément anonyme de rendu `table-cell` viendra englober ces éléments.  
+Dans le cas où ce `table-row` contiendrait des blocs dont certains sont `table-cell` et d'autres non, les blocs non `table-cell` adjacents seraient regroupés dans des éléments anonymes `table-cell`. 
+
+Exemple. Considérons la rangée suivante : BCBBC 
+B représente un élément rendu en bloc, C un élément rendu en `table-cell`.
+Cette rangée de cinq éléments est implicitement englobée dans un `table-row` anonyme, lui-même englobé dans un `table` anonyme.
+Les B se retrouvent alors englobés dans des éléments anonymes `table-cell` : le premier B dans l'un, les deux autres B dans un deuxième élément anonyme. 
+Cette rangée se constitue donc de quatre cellules, dont deux anonymes.  
+La deuxième cellule anonyme faisant cohabiter deux éléments de rendu bloc, ceux-ci se retrouvent donc affichés l'un sur l'autre (c'est leur comportement naturel) au lieu de l'un à côté de l'autre comme en rendu table-cell. 
+
+
+### table-row-group (tbody), table-header-group (thead), table-footer-group (tfoot) 
+S’affiche comme une rangée de cellules.
+table-header-group s'affiche au-dessus des autres rangées
+table-header-group s'affiche sous les autres rangées
+
 ### table-cell (td, th)
 Comme inline-block : les uns à la suite des autres, occupe la place prise par son contenu, peut être dimensionné
 Le bloc ne conserve pas sa largeur (width) si la fenêtre se réduit, il reste coûte que coûte dans le bloc parent  
@@ -44,19 +68,14 @@ Autres remarques :
 + Pas de marge externe
 + `vertical-align` aligne son contenu
 
-### table-row (tr)
-S’affiche comme une rangée de cellules
 
-### table-row-group (tbody), table-header-group (thead), table-footer-group (tfoot) 
-S’affiche comme une rangée de cellules.
-table-header-group s'affiche au-dessus des autres rangées
-table-header-group s'affiche sous les autres rangées
 
 ### table-column (col)
 Représente une colonne de cellules.
 
 ### table-column-group (col)
 Représente un groupe de colonnes.
+Si vous créez des éléments au rendu table-column sans que le parent ne soit de rendu table-column-group, un élément anonyme se créera automatiquement autour de ces éléments.
 
 ### table-caption (caption)
 Représente une légende de tableau.
