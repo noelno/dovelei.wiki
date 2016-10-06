@@ -28,7 +28,6 @@ Comme inline-block : les uns à la suite des autres, occupe la place prise par s
 Le bloc ne conserve pas sa largeur (width) si la fenêtre se réduit, il reste coûte que coûte dans le bloc parent  
 La hauteur, si elle n'est pas spécifiée, est déterminée par la taille de la cellule la plus remplie.
 
-
 #### La propriété table-layout
 Table-layout calcule la largeur des blocs enfants ayant pour rendu table-cell. 
 Par défaut les blocs contenant le plus de contenu sont plus larges.
@@ -62,6 +61,9 @@ Représente un groupe de colonnes.
 ### table-caption (caption)
 Représente une légende de tableau.
 
+Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs éléments, il est tout à fait possible de "détourner" l'usage d'un mode de rendu du modèle tabulaire pour pouvoir se servir de propriétés CSS réservées à ce mode : par exemple conférer à des `<div>` un rendu `list-item` pour pouvoir leur attribuer un style de puces, ou un rendu `table-cell` pour pouvoir centrer verticalement du texte, construire un menu... 
+
 ## Sources
 http://stackoverflow.com/a/15940240
-http://www.alsacreations.com/tuto/lire/1523-le-modele-tabulaire-en-css.html
+http://www.alsacreations.com/tuto/lire/1523-le-modele-tabulaire-en-css.html  
+http://codepen.io/CreativeJuiz/pen/eBIdx - un exemple d'application du modèle tabulaire sur des pseudo-éléments
