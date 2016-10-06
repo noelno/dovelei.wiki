@@ -34,12 +34,12 @@ Comme pour l'élément `table`, si vous créez des éléments au rendu `table-ce
 Cela fonctionne aussi dans l'autre sens : si un `table-row` contient des éléments ayant un autre rendu que `table-cell`, un élément anonyme de rendu `table-cell` viendra englober ces éléments.  
 Dans le cas où ce `table-row` contiendrait des blocs dont certains sont `table-cell` et d'autres non, les blocs non `table-cell` adjacents seraient regroupés dans des éléments anonymes `table-cell`. 
 
-Exemple. Considérons la rangée suivante : BCBBC 
-B représente un élément rendu en bloc, C un élément rendu en `table-cell`.
-Cette rangée de cinq éléments est implicitement englobée dans un `table-row` anonyme, lui-même englobé dans un `table` anonyme.
-Les B se retrouvent alors englobés dans des éléments anonymes `table-cell` : le premier B dans l'un, les deux autres B dans un deuxième élément anonyme. 
-Cette rangée se constitue donc de quatre cellules, dont deux anonymes.  
-La deuxième cellule anonyme faisant cohabiter deux éléments de rendu bloc, ceux-ci se retrouvent donc affichés l'un sur l'autre (c'est leur comportement naturel) au lieu de l'un à côté de l'autre comme en rendu table-cell. 
+Exemple. Considérons la rangée suivante : BCBBC  
+B représente un élément rendu en bloc, C un élément rendu en `table-cell`.  
+Cette rangée de cinq éléments est implicitement englobée dans un `table-row` anonyme, lui-même englobé dans un `table` anonyme.  
+Les B se retrouvent alors englobés dans des éléments anonymes `table-cell` : le premier B dans l'un, les deux autres B dans un deuxième élément anonyme.  
+Cette rangée se constitue donc de quatre cellules, dont deux anonymes.    
+La deuxième cellule anonyme faisant cohabiter deux éléments de rendu bloc, ceux-ci se retrouvent donc affichés l'un sur l'autre (c'est leur comportement naturel) au lieu de l'un à côté de l'autre comme en rendu table-cell.  
 
 
 ### table-row-group (tbody), table-header-group (thead), table-footer-group (tfoot) 
