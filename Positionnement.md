@@ -8,7 +8,7 @@ Un élément relatif se positionne par-rapport à son emplacement normal dans le
 
 ##Flottant
 Un élément flottant est déplacé dans le flux, il se cale à gauche ou à droite de son conteneur.  
-Le contenu qui suit cet élément dans le DOM s'écoule à côté de lui s'il y a la place.
+Le contenu qui suit cet élément dans le DOM s'écoule à côté de lui s'il y a la place, ou se place en-dessous s'il porte la propriété `clear`.  
 
 ##Absolu
 Un élément absolu se positionne par-rapport à l'emplacement du premier ancêtre en position relative, ou à défaut par-rapport à la page.
