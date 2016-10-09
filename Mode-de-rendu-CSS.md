@@ -94,5 +94,6 @@ Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs élém
 ## Sources
 * http://stackoverflow.com/a/15940240  
 * http://www.alsacreations.com/tuto/lire/608-initiation-au-positionnement-css-partie-2.html
+* http://www.alsacreations.com/astuce/lire/1432-display-inline-block-espaces-indesirables.html
 * http://www.alsacreations.com/tuto/lire/1523-le-modele-tabulaire-en-css.html (cf. la dernière page pour des exemples d'application concrète)
 * [Cross-browser inline-block | Mozilla blog](https://blog.mozilla.org/webdev/2009/02/20/cross-browser-inline-block/) 
