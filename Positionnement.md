@@ -10,6 +10,11 @@ Un élément relatif se positionne par-rapport à son emplacement normal dans le
 Un élément flottant est déplacé dans le flux, il se cale à gauche ou à droite de son conteneur.  
 Le contenu qui suit cet élément dans le DOM s'écoule à côté de lui s'il y a la place, ou se place en-dessous s'il porte la propriété `clear`.  
 
+Un récap' fait [ici](http://www.alsacreations.com/tuto/lire/588-trois-colonnes-float.html) : 
+* L'élément est d'abord placé normalement dans le flux. Donc si un autre élément bloc est placé avant lui, l'élément flottant se positionnera en dessous; et si un élément bloc le suit, ce dernier sera placé dessous. Bref, le comportement classique du positionnement en flux.
+* Ensuite l'élément qui a reçu la propriété float est "poussé" à gauche ou à droite de son conteneur.
+* Les éléments qui le suivent au sein du conteneur se placent alors autour de lui.
+
 ##Absolu
 Un élément absolu se positionne par-rapport à l'emplacement du premier ancêtre en position relative, ou à défaut par-rapport à la page.
 
