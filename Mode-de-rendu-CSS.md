@@ -10,8 +10,8 @@
 ### inline-block (input, select)
 - comme les éléments inline : les uns à la suite des autres, occupe la place prise par son contenu
 - comme les éléments block : peut être dimensionné
-- `vertical-align` fonctionne pour certaines valeurs (top, bottom)
-Quelques problèmes connus sur IE6 et 7  
+- `vertical-align` fonctionne (pour middle aussi, même si c'est un peu plus compliqué)
+Quelques problèmes de compatibilité sur IE6 et 7 peuvent être [contournés par des hacks](https://blog.mozilla.org/webdev/2009/02/20/cross-browser-inline-block/) 
 
 ## Listes
 
@@ -91,5 +91,7 @@ Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs élém
 - conférer à des `<div>` soeurs un rendu de tableau pour pouvoir maîtriser la taille de l'ensemble des `<div>` plutôt que la taille de chaque div individuellement.
 
 ## Sources
-http://stackoverflow.com/a/15940240  
-http://www.alsacreations.com/tuto/lire/1523-le-modele-tabulaire-en-css.html (cf. la dernière page pour des exemples d'application concrète)
+* http://stackoverflow.com/a/15940240  
+* http://www.alsacreations.com/tuto/lire/608-initiation-au-positionnement-css-partie-2.html
+* http://www.alsacreations.com/tuto/lire/1523-le-modele-tabulaire-en-css.html (cf. la dernière page pour des exemples d'application concrète)
+* [Cross-browser inline-block | Mozilla blog](https://blog.mozilla.org/webdev/2009/02/20/cross-browser-inline-block/) 
