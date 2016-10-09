@@ -13,7 +13,7 @@ Le contenu qui suit cet élément dans le DOM s'écoule à côté de lui s'il y 
 ##Absolu
 Un élément absolu se positionne par-rapport à l'emplacement du premier ancêtre en position relative, ou à défaut par-rapport à la page.
 
-##Fixed
+##Fixé
 Un élément fixed se positionne par-rapport à la fenêtre du navigateur.  
 Disponible à partir de IE7. Pour les navigateurs plus anciens, recourir à la technique d'utiliser des sélécteurs ignorés par MSIE pour offrir un pitfall en absolute. 
 
