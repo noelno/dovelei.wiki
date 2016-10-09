@@ -69,8 +69,8 @@ Si fixed, la largeur du bloc dépend par ordre de priorité :
 + puis de la largeur de l'élément lui-même si elle est spécifiée
 
 Autres remarques :  
-+ Pas de marge externe
-+ `vertical-align` aligne son contenu
++ Pour les marges externes, margin ne fonctionne pas. Utiliser border.
++ `vertical-align` fonctionne
 
 
 
