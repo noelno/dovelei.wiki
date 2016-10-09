@@ -10,6 +10,8 @@
 ### inline-block (input, select)
 - comme les éléments inline : les uns à la suite des autres, occupe la place prise par son contenu
 - comme les éléments block : peut être dimensionné
+- `vertical-align` fonctionne pour certaines valeurs (top, bottom)
+Quelques problèmes connus sur IE6 et 7  
 
 ## Listes
 
