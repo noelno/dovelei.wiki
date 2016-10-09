@@ -25,7 +25,7 @@ Quand il y a beaucoup de contenu, il n'est pas nécessaire de fixer la largeur d
 
 `display : table-cell` => comme inline-block, sauf que si vous spécifiez une largeur plus grande que l'espace disponible, le bloc ne sortira pas du cadre contrairement à inline-block. (il est limité à la largeur de l'élément anonyme table, cf. Mode de rends CSS.)
 
-'display : table-caption' => le bloc suivant le bloc flottant prend la largeur la plus réduite possible et se place soit en dessous, soit à côté du flottant selon la place restante. Préciser une largeur.
+`display : table-caption` => le bloc suivant le bloc flottant prend la largeur la plus réduite possible et se place soit en dessous, soit à côté du flottant selon la place restante. Préciser une largeur.
 
 `display : table` => comme inline-block
 
