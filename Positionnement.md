@@ -25,7 +25,7 @@ Garder un maximum les éléments dans le flux, utilisez position en dernier reco
 * les changements de mode de rendu pour gérer l'alignement des blocs
 * les marges internes et externes pour gérér l'espacement bloc-bloc et bloc-contenu
 Eviter les déclarations inutiles type width: 100% sur vos blocs (par défaut un bloc prend toute la largeur disponible)  
-Eviter les imbrications de <div> inutiles
+Eviter les imbrications de `<div>` inutiles
 
 #Techniques de positionnement
 (à venir : exemples en liens)
