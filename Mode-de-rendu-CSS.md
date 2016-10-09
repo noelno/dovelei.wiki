@@ -10,8 +10,9 @@
 ### inline-block (input, select)
 - comme les éléments inline : les uns à la suite des autres, occupe la place prise par son contenu
 - comme les éléments block : peut être dimensionné
-- `vertical-align` fonctionne (pour middle aussi, même si c'est un peu plus compliqué)
-Quelques problèmes de compatibilité sur IE6 et 7 peuvent être [contournés par des hacks](https://blog.mozilla.org/webdev/2009/02/20/cross-browser-inline-block/) 
+- `vertical-align` fonctionne
+- génère des espaces blancs autour des blocs ([heureusement supprimables](http://www.alsacreations.com/astuce/lire/1432-display-inline-block-espaces-indesirables.html))
+Quelques problèmes de compatibilité sur IE6 et 7 peuvent être [contournés par des hacks](https://blog.mozilla.org/webdev/2009/02/20/cross-browser-inline-block/), un autre [bug de redimensionnement existe sur IE8](http://blog.caplin.com/2013/06/07/developing-for-ie8-inline-block-resize-bug/)
 
 ## Listes
 
