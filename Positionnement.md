@@ -13,7 +13,7 @@ Un récap' fait [ici](http://www.alsacreations.com/tuto/lire/588-trois-colonnes-
 * Les éléments qui le suivent au sein du conteneur se placent alors autour de lui.
 
 ##Absolu
-Un élément absolu se positionne par-rapport à l'emplacement du premier ancêtre en position relative, ou à défaut par-rapport à la page. Il est totalement retiré du flux et s'affiche au premier-plan, devant son conteneur.
+Un élément absolu se positionne par-rapport à l'emplacement du premier ancêtre en position relative, ou à défaut par-rapport à la page. Il est totalement retiré du flux et s'affiche au premier-plan, devant son conteneur. En cela il diffère de float, qui lui reste affiché sous ses frères qui le précèdent dans le DOM, et à côté de / dessus ceux qui le suivent.
 
 ##Fixé
 Un élément fixed se positionne par-rapport à la fenêtre du navigateur.  
