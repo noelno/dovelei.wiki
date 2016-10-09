@@ -16,21 +16,24 @@ Un élément absolu se positionne par-rapport à l'emplacement du premier ancêt
 ##Fixé
 Un élément fixed se positionne par-rapport à la fenêtre du navigateur.  
 Disponible à partir de IE7. Pour les navigateurs plus anciens, recourir à la technique d'utiliser des sélécteurs ignorés par MSIE pour offrir un pitfall en absolute. 
+Quelques navigateurs mobiles ne le prennent pas en charge, ou alors avec quelques comportements inattendus (cf. Can I Use)
 
 #Techniques de positionnement
 (à venir : exemples en liens)
 
 ##Centrer
-* Center un bloc horizontalement grâce à margin: 0 auto;
-* Utiliser le modèle tabulaire pour intervertir la position de blocs (changement de rendu + media query)
-* Utiliser le modèle tabulaire pour center n'importe quel élément verticalement ET horizontalement
-* Créer un tableau de données entièrement responsive (en placant en display:none sur certaines colonnes et changeant le rendu des cellules pour prendre moins de place)
+* Centrer un bloc horizontalement grâce à margin: 0 auto; ([exemple](http://fr.learnlayout.com/margin-auto.html))
+* Utiliser le modèle tabulaire pour centrer n'importe quel élément verticalement ET horizontalement ([exemple](http://goetter.fr/lab/divers/center/))
 
 ##Layout
 * Créer un menu restant visible même en scrollant grâce à l'attribut fixed
 * Créer un layout à plusieurs colonnes en combinant float ainsi que des largeurs et des marges déclarées en pourcentage [IE6]
 * Créer un layout à trois colonnes en combinant un positionnement absolu ainsi que des largeurs et des marges déclarées en pourcentage [IE6]
 * Faire en sorte que deux colonnes aient la même hauteur (non fixe) avec un élément vide (br, hr...) portant les propriétés clear: both et visibility: hidden [IE6]
+* Utiliser le modèle tabulaire pour intervertir la position de blocs (changement de rendu + media query) ([exemple](http://goetter.fr/lab/mobile/content/9.html))
+
+##Mobile
+* Créer un tableau de données entièrement responsive, en plaçant en display:none sur certaines colonnes et changeant le rendu des cellules pour prendre moins de place ([exemple](http://goetter.fr/lab/mobile/table/2.html))
 
 #Sources
 * [Initiation au positionnement CSS (partie 2) | Alsacréations](http://www.alsacreations.com/tuto/lire/608-initiation-au-positionnement-css-partie-2.html)
