@@ -1,4 +1,4 @@
-#Types de positionnement
+#Schémas de positionnement
 
 ##Flux normal
 Les éléments s'affichent les uns au dessus des autres, ou à côté dans le cas des éléments en ligne.
@@ -31,3 +31,7 @@ Disponible à partir de IE7. Pour les navigateurs plus anciens, recourir à la t
 * Créer un layout à plusieurs colonnes en combinant float ainsi que des largeurs et des marges déclarées en pourcentage [IE6]
 * Créer un layout à trois colonnes en combinant un positionnement absolu ainsi que des largeurs et des marges déclarées en pourcentage [IE6]
 * Faire en sorte que deux colonnes aient la même hauteur (non fixe) avec un élément vide (br, hr...) portant les propriétés clear: both et visibility: hidden [IE6]
+
+#Sources
+* [Initiation au positionnement CSS (partie 2) | Alsacréations](http://www.alsacreations.com/tuto/lire/608-initiation-au-positionnement-css-partie-2.html)
+* [ Apprendre les mises en page CSS](http://fr.learnlayout.com/)
