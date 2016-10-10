@@ -100,7 +100,9 @@ En bref :
 * en ajoutant une couleur de fond
 * en supprimant les éléments autour un par un pour repérer quel élément provoque un décalage
 * supprimer toutes les marges avec le sélécteur universel : `* { margin: 0; padding: 0;}`
+
 ###Passer le code au validateur pour vérifier que le modèle de contenu est respecté
+
 ###Diagnostiquer le problème
 Il peut venir de plusieurs sources : 
 * non-respect du modèle de contenu d'un élément
