@@ -92,6 +92,21 @@ Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs élém
 - conférer à une `<div>` un rendu 'table-caption' et à ses soeurs un rendu `table-row` pour qu'elle s'affiche soit au-dessus de ses soeurs, soit en-dessous, et ce indépendamment de sa position dans le DOM
 - conférer à des `<div>` soeurs un rendu de tableau pour pouvoir maîtriser la taille de l'ensemble des `<div>` plutôt que la taille de chaque div individuellement.
 
+##Résoudre un bug d'affichage
+http://www.alsacreations.com/actu/lire/194-methodologie-pour-resoudre-les-problemes-daffichage-en-css.html
+
+En bref : 
+###Isoler l'élément problématique 
+* en ajoutant une couleur de fond
+* en supprimant les éléments autour un par un pour repérer quel élément provoque un décalage
+* supprimer toutes les marges avec le sélécteur universel : `* { margin: 0; padding: 0;}`
+###Passer le code au validateur pour vérifier que le modèle de contenu est respecté
+###Diagnostiquer le problème
+Il peut venir de plusieurs sources : 
+* non-respect du modèle de contenu d'un élément
+* non-respect du modèle de boîte pour chaque navigateur cible
+* cafouillage dans le choix du schéma de positionnement
+
 ## Sources
 * http://stackoverflow.com/a/15940240  
 * http://www.alsacreations.com/tuto/lire/608-initiation-au-positionnement-css-partie-2.html
