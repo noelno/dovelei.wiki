@@ -27,19 +27,19 @@ Garder un maximum les éléments dans le flux, utilisez position en dernier reco
 Eviter les déclarations inutiles type width: 100% sur vos blocs (par défaut un bloc prend toute la largeur disponible)  
 Eviter les imbrications de `<div>` inutiles
 
-##Résoudre un bug d'affichage
+#Résoudre un bug d'affichage
 http://www.alsacreations.com/actu/lire/194-methodologie-pour-resoudre-les-problemes-daffichage-en-css.html
 
 En bref : 
-###Isoler l'élément problématique 
+##Isoler l'élément problématique 
 * en ajoutant une couleur de fond
 * en supprimant les éléments autour un par un pour repérer quel élément provoque un décalage
 * supprimer toutes les marges avec le sélécteur universel : `* { margin: 0; padding: 0;}`
 
-###Passer le code au validateur 
+##Passer le code au validateur 
 pour vérifier que le modèle de contenu est respecté
 
-###Diagnostiquer le problème
+##Diagnostiquer le problème
 Il peut venir de plusieurs sources : 
 * non-respect du modèle de contenu d'un élément
 * non-respect du modèle de boîte pour chaque navigateur cible
