@@ -1,2 +1,2 @@
 # Bienvenue sur le wiki Dovelei.
-Il contient des notes issues de mes lectures sur le web et le design.
+J'y note ce que j'ai compris de certains concepts avancés en HTML et CSS.
