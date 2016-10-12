@@ -1,5 +1,5 @@
 #tl;dr
-Selon l'ordre d'apparition dans le HTML mais surtout selon l'utilisation de certaines propriétés CSS (qui sont loin de se limiter à `z-index` !), l'ordre d'empilement des éléments change, et tout élément ne peut pas être superposé à n'importe quel autre.
+Selon l'ordre d'apparition dans le HTML mais surtout selon l'utilisation de certaines propriétés CSS (qui sont loin de se limiter à `z-index` !), des contextes d'empilement peuvent être crées et changer l'étendue de la valeur z-index, ce qui peut provoquer des résultats déroutants pour ceux qui ne connaissent pas le principe du contexte d'empilement en HTML.
 
 #Empilement
 Dans le code HTML il arrive bien souvent que des éléments se superposent. On parle d'**empilement** des éléments. Ces éléments s'affichent selon un ordre bien défini, généralement de la racine `<html>` aux descendants.  
@@ -12,13 +12,15 @@ L'ordre d'empilement des éléments est défini dans les spécifications. Pour c
 Tous les éléments dans un contexte d'empilement se superposent dans cet ordre (fond puis bordures, dans l'ordre du DOM par défaut) :
 
 1. Élément racine (`<html>`)
-2. Elements positionnés (display différent de `static`) possédant des z-index négatifs, dans l'ordre de la valeur du `z-index`, et leurs enfants
+2. Elements positionnés (display différent de `static`) possédant des z-index négatifs et leurs enfants, dans l'ordre de la valeur du `z-index`
 3. Elements blocs non positionnés
 4. Elements flottants non positionnés
-5. Elements de type en ligne (display inline, inline-table, inline-block...) générant un contexte d'empilement ou non, et leurs enfants
-6. Éléments positionnés avec un `z-index` valant auto ou 0
+5. Elements de type en ligne (display inline, inline-table, inline-block...) générant un contexte d'empilement, et leurs enfants
+6. Éléments positionnés avec un `z-index` valant auto (valeur par défaut) ou 0, et leurs enfants
 * Si z-index vaut auto, ses descendants se comportent comme s'ils étaient dans un contexte d'empilement (VIII). S'il y a réellement un contexte d'empilement dans sa descendance, l'élément racine reste le véritable élément ayant crée le contexte et pas l'élément z-index: auto
-7. Elements de type bloc (display block, table, list-item...) générant un contexte d'empilement
+7. Elements de type bloc (display block, table, list-item...) générant un contexte d'empilement, et leurs enfants
+
+On notera que seuls les éléments non positionnés n'ont pas d'impact sur l'index d'affichage de leurs enfants, tous les autres éléments génèrent des contextes d'empilement.
 
 Les éléments ayant un z-index de même valeur dans le même contexte d'empilement sont départagés par leur ordre d'apparition dans le DOM.
 
