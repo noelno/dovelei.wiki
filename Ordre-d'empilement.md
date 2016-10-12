@@ -5,44 +5,40 @@ Le bas de la pile est le plus éloigné de l'utilisateur, juste avant le fond (*
  
 L'ordre d'empilement des éléments est défini dans les spécifications. Pour chaque élément s'affiche d'abord sa couleur d'arrière-plan (`background-color`), puis son image d'arrière-plan (`background-image`) et enfin ses bordures. Dans le cas des éléments de rendu `table`, s'affiche dans l'ordre le fond du `table`, puis celui des table-column-group`, des `table-column`, des `table-row-group`, des `table-row` et des `table-cell` (de la racine aux enfants), et à la fin les bordures de `table`.
 
-##Ordre d'empilement
-Tout élément dans un contexte d'empilement s'affiche dans cet ordre (fond puis bordures):
-### I. Element racine (`<html>`)
-### II. Elements de rendu `block`, `table` ou `list-item`
-### III. Elements positionnés (display différent de `static`) possédant des z-index négatifs, 
-dans l'ordre de la valeur du `z-index`, puis dans l'ordre naturel du DOM.
-### IV. Elements blocs enfants d'un autre bloc que `<html>` et non positionnés
-même ordre que pour "Elements bloc"
-### V. Elements flottants enfants d'un autre bloc que `<html>` et non positionnés
-dans l'ordre de la valeur du `z-index`, puis dans l'ordre naturel du DOM.
-### VI. Elements en ligne générant un contexte d'empilement
-1. Pour chaque enfant, dans l'ordre du DOM
-  2. Le `background-color` de cet élément
-  2. Le `background-image` de cet élément
-  2. Les bordures de cet élément
-  2. Et pour chaque enfant de cet élément : 
-    * si cet élément parent a un mode de rendu `inline` : 
-        * si cet enfant est un nœud texte : 
-           1. Le souligné
-           1. Le surligné
-           1. Le texte lui-même
-           1. Les lignes au travers (barré)
-        * sinon, revenir au début de ce paragraphe VI pour traiter ces éléments enfant en ligne
-    * si cet élément parent a un mode de rendu `inline-block` ou `inline-table` : revenir au début de ce paragraphe VI pour traiter ces éléments enfant
-    * si cet élément est en ligne et embarqué (par exemple `<img>`) : le contenu embarqué
-  2. Et en option, l'outline de l'élément. 
+#Ordre d'empilement
+Tous les éléments dans un contexte d'empilement se superposent dans cet ordre (fond puis bordures, dans l'ordre du DOM par défaut) :
 
-### VII. Éléments positionnés avec un `z-index` valant auto ou 0
-Dans l'ordre du DOM
+1. Élément racine (`<html>`)
+2. Elements positionnés (display différent de `static`) possédant des z-index négatifs, dans l'ordre de la valeur du `z-index`, et leurs enfants
+3. Elements blocs non positionnés
+4. Elements flottants non positionnés
+5. Elements de type en ligne (display inline, inline-table, inline-block...) générant un contexte d'empilement ou non, et leurs enfants
+6. Éléments positionnés avec un `z-index` valant auto ou 0
 * Si z-index vaut auto, ses descendants se comportent comme s'ils étaient dans un contexte d'empilement (VIII). S'il y a réellement un contexte d'empilement dans sa descendance, l'élément racine reste le véritable élément ayant crée le contexte et pas l'élément z-index: auto
-* 
+7. Elements de type bloc (display block, table, list-item...) générant un contexte d'empilement
 
-### VIII. Contextes d'empilement
-1. Éléments avec des z-index supérieurs ou égaux à 1
-  2. Background-color, -image et bordure de cet élément racine
-  2. Elements enfants positionnés avec un z-index négatif
-  2. Elements enfants non positionnés
-  2. Elements enfants positionnés avec un z-index auto
-  2. Elements enfants positionnés avec un z-index positionnés
-1. Éléments dans l'ordre du DOM 
-  2. Mêmes règles qu'au-dessus
+Les éléments ayant un z-index de même valeur dans le même contexte d'empilement sont départagés par leur ordre d'apparition dans le DOM.
+
+Pour les nœuds textes, ils s'affichent dans l'ordre suivant :
+1. Le souligné
+1. Le surligné
+1. Le texte lui-même
+1. Le barré
+
+#Contexte d'empilement
+Un **contexte d'empilement** est un périmètre bien délimité d'éléments s'empilant. Cette zone est crée par un élément, l'**élément racine**, ayant des propriétés spéciales citées plus bas.  
+La particularité du contexte d'empilement, c'est qu'il englobe l'élément racine et sa descendance à un même niveau. Des éléments hors de ce contexte peuvent se placer devant ou derrière ce contexte, mais pas en plein milieu par exemple.  
+On peut cependant changer l'ordre d'empilement d'éléments du même contexte, sauf pour l'élément racine qui reste à la racine.
+
+Les propriétés générant un contexte d'empilement sur un élément :
+* Elements positionnés + z-index (`position` différente de `static` et un `z-index` supérieur à 0)
+* Elements avec une transparence (`opacity` inférieure à 1)
+* Elements transformés (`transform` différent de none)
+* transofrm-style vaut preserve-3d
+* `filter` différent de none
+* Elements enfants de Flexbox avec un z-index différent de auto
+* Elements utilisant au moins l'une des propriétés suivantes : `clip-path`, `mask`, `mask-image`...
+
+##Sources
+* http://iamvdo.me/blog/comprendre-z-index-et-les-contextes-dempilement
+* https://developer.mozilla.org/fr/docs/Web/Guide/CSS/Visual_formatting_model
