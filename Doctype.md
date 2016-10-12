@@ -1,7 +1,8 @@
+##SGML et DTD
 Pour qu'une machine comprenne le sens / rôle de chaque élément d'un contenu texte, il a besoin d'un **marquage** (_markup_), c'est à dire du texte supplémentaire distinct du contenu, qui lui indique ce sens.  
 Il a aussi besoin de la définition du sens de ce langage de marquage. Cette définition s'appelle une **DTD** ("Document Type Declaration" - "Déclaration du type de document"), et se fait sous forme d'un document spécifiant les propriétés de chaque élément, balises et attributs de ce langage.
 
-SGML est un **méta-langage de marquage** : c'est un langage de description à balises, utilisé dans la DTD du langage HTML entre autres.
+SGML (pour _Standard Generalised Markup Language (SGML)_ - Language de Marquage Standard Généralisé) est un **méta-langage de marquage** : c'est un langage de description à balises, utilisé pour définir la DTD du langage HTML entre autres.
 
 ## Définition
 La déclaration DOCTYPE a pour rôle de spécifier quelle version de html est utilisée (HTML-3.2 «classique», HTML-4 de transition ou strict, XHTML...) et l'adresse de la DTD associée
