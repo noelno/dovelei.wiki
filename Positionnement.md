@@ -1,6 +1,6 @@
 #Schémas de positionnement
 
-##Flux normal
+##Flux normal (static)
 Les éléments s'affichent les uns au dessus des autres, ou à côté dans le cas des éléments en ligne.
 
 ##Relatif
