@@ -46,12 +46,15 @@ dans l'ordre de la valeur du `z-index`, puis dans l'ordre naturel du DOM.
            1. Le texte lui-même
            1. Les lignes au travers (barré)
         * sinon, revenir au début de ce paragraphe VI pour traiter ces éléments enfant en ligne
-    * si cet élément parent a un mode de rendu `inline-block` ou `inline-table` : 
-    * si cet élément est en ligne et embarqué (par exemple `<img>`) : le contenu embarqué 
-  
+    * si cet élément parent a un mode de rendu `inline-block` ou `inline-table` : revenir au début de ce paragraphe VI pour traiter ces éléments enfant
+    * si cet élément est en ligne et embarqué (par exemple `<img>`) : le contenu embarqué
+  2. Et en option, l'outline de l'élément. 
 
+### VII. Éléments avec la propriété `z-index`
 
+### VIII. Contextes d'empilement 
+1. Éléments avec des z-index supérieurs ou égaux à 1
+1. Éléments dans l'ordre du DOM 
 
-1. Puis le `background-color`, le background-image et les bordures de l'élément parent
 
 ###
