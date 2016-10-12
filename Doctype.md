@@ -1,5 +1,5 @@
 ##tl;dr
-La déclaration DOCTYPE a un effet sur le mode de rendu de vieux navigateurs tels qu'Internet Explorer 6. Choisissez le bon DOCTYPE et vous aurez le bon rendu.
+La déclaration DOCTYPE a un effet sur le mode de rendu de vieux navigateurs tels qu'Internet Explorer 6. Choisissez le bon DOCTYPE et vous aurez le rendu correspondant au mode que vous désirez (Quirks ou normal).
 
 ##SGML et DTD
 Pour qu'une machine comprenne le sens / rôle de chaque élément d'un contenu texte, il a besoin d'un **marquage** (_markup_), c'est à dire du texte supplémentaire distinct du contenu, qui lui indique ce sens.  
