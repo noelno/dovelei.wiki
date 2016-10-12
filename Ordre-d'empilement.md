@@ -50,11 +50,17 @@ dans l'ordre de la valeur du `z-index`, puis dans l'ordre naturel du DOM.
     * si cet élément est en ligne et embarqué (par exemple `<img>`) : le contenu embarqué
   2. Et en option, l'outline de l'élément. 
 
-### VII. Éléments avec la propriété `z-index`
+### VII. Éléments positionnés avec un `z-index` valant auto ou 0
+Dans l'ordre du DOM
+* Si z-index vaut auto, ses descendants se comportent comme s'ils étaient dans un contexte d'empilement (VIII). S'il y a réellement un contexte d'empilement dans sa descendance, l'élément racine reste le véritable élément ayant crée le contexte et pas l'élément z-index: auto
+* 
 
-### VIII. Contextes d'empilement 
+### VIII. Contextes d'empilement
 1. Éléments avec des z-index supérieurs ou égaux à 1
 1. Éléments dans l'ordre du DOM 
 
-
-###
+##Contextes d'empilement
+Les contextes d'empilement sont générés dans les cas suivants : 
+* éléments positionnés (position non static) avec la propriété `z-index` (z-index >= 1)
+* éléments ayant une opacité (opacity) inférieure à 1
+* élément `<html>`
