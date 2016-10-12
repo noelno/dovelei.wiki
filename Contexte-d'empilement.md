@@ -3,29 +3,29 @@ Le bas de la pile est le plus éloigné de l'utilisateur, juste avant le fond : 
 
 De bas en haut de la pile:
 
-### Element racine (<html>)
-- Le background-color de <html>
-- Le background-image de <html>
+### Element racine (`<html>`)
+- Le background-color de `<html>`
+- Le background-image de `<html>`
 
-### Elements bloc (excepté <html>)
-- Le background-color de tout élément de rendu bloc, table ou list-item
-- Le background-image de tout élément de rendu bloc, table ou list-item
-- Le background-color de tout élément de rendu table-column-group
-- Le background-image de tout élément de rendu table-column-group
-- Le background-color de tout élément de rendu table-column
-- Le background-image de tout élément de rendu table-column
-- Le background-color de tout élément de rendu table-row-group (table-header-group et table-footer-group inclus ?)
-- Le background-image de tout élément de rendu table-row-group (table-header-group et table-footer-group inclus ?)
-- Le background-color de tout élément de rendu table-row
-- Le background-image de tout élément de rendu table-row
-- Le background-color de tout élément de rendu table-cell
-- Le background-image de tout élément de rendu table-cell
-- La bordure de tout élément de rendu bloc, list-item ou table
+### Elements bloc (excepté `<html>`)
+- Le background-color de tout élément de rendu `block`, `table` ou `list-item`
+- Le background-image de tout élément de rendu `block`, `table` ou `list-item`
+- Le background-color de tout élément de rendu `table-column-group`
+- Le background-image de tout élément de rendu `table-column-group`
+- Le background-color de tout élément de rendu `table-column`
+- Le background-image de tout élément de rendu `table-column`
+- Le background-color de tout élément de rendu `table-row-group` (`table-header-group` et `table-footer-group` inclus ?)
+- Le background-image de tout élément de rendu `table-row-group` (`table-header-group` et `table-footer-group` inclus ?)
+- Le background-color de tout élément de rendu `table-row`
+- Le background-image de tout élément de rendu `table-row`
+- Le background-color de tout élément de rendu `table-cell`
+- Le background-image de tout élément de rendu `table-cell`
+- La bordure de tout élément de rendu `block`, `table` ou `list-item`
 
-### Elements positionnés (display différent de static) possédant des z-index négatifs, 
-dans l'ordre de la valeur du z-index, puis dans l'ordre naturel du DOM.
+### Elements positionnés (display différent de `static`) possédant des z-index négatifs, 
+dans l'ordre de la valeur du `z-index`, puis dans l'ordre naturel du DOM.
 
-###Elements blocs enfants d'un autre bloc que <html> et non positionnés
+###Elements blocs enfants d'un autre bloc que `<html>` et non positionnés
 même ordre que pour "Elements bloc"
 
 
