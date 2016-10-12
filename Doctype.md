@@ -18,7 +18,7 @@ Il sert :
 ## Comportement
 Avec un DOCTYPE conforme : navigateur en mode standard  
 Sans DOCTYPE sur un vieux navigateur : rien de particulier mais la page ne passera pas la validation W3C. En cas d'ajout d'un DOCTYPE son affichage peut s'en retrouver bouleversé.  
-Sans DOCTYPE sur un navigateur récent ou avec un DOCTYPE erroné/vieux : le navigateur passe en mode Quirks, en basculant vers un DOCTYPE plus ancien pour assurer un affichage conforme à celui des anciennes pages web.  
+Sans DOCTYPE sur un navigateur récent ou avec un DOCTYPE erroné/vieux : le navigateur passe en [mode Quirks](https://www.lesintegristes.net/2008/04/06/que-se-passe-t-il-en-mode-quirks-traduction/), en basculant vers un DOCTYPE plus ancien pour assurer un affichage conforme à celui des anciennes pages web.  
 
 ##Choix
 Le `<!DOCTYPE html>` est le seul à déclencher le mode standard sur tous les navigateurs récents à partir des années 2000. On l'utilisera donc par défaut pour les nouveaux sites.  
@@ -48,3 +48,4 @@ Un autre exemple de dtd est donné sur [la page Wikipédia de Document Type Defi
 * http://alistapart.com/article/readspec  
 * https://fr.wikipedia.org/wiki/Standard_Generalized_Markup_Language
 * https://www.freebsd.org/doc/fr/books/fdp-primer/sgml-primer.html
+* https://www.lesintegristes.net/2008/04/06/que-se-passe-t-il-en-mode-quirks-traduction/
