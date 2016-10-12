@@ -1,3 +1,6 @@
+#tl;dr
+Selon l'ordre d'apparition dans le HTML mais surtout selon l'utilisation de certaines propriétés CSS (qui sont loin de se limiter à `z-index` !), l'ordre d'empilement des éléments change, et tout élément ne peut pas être superposé à n'importe quel autre.
+
 #Empilement
 Dans le code HTML il arrive bien souvent que des éléments se superposent. On parle d'**empilement** des éléments. Ces éléments s'affichent selon un ordre bien défini, généralement de la racine `<html>` aux descendants.  
 
