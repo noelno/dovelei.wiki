@@ -1,6 +1,10 @@
+Pour qu'une machine comprenne le sens / rôle de chaque élément d'un contenu texte, il a besoin d'un **marquage** (_markup_), c'est à dire du texte supplémentaire distinct du contenu, qui lui indique ce sens.  
+Il a aussi besoin de la définition du sens de ce langage de marquage. Cette définition s'appelle une **DTD** ("Document Type Declaration" - "Déclaration du type de document"), et se fait sous forme d'un document spécifiant les propriétés de chaque élément, balises et attributs de ce langage.
+
+SGML est un **méta-langage de marquage** : c'est un langage de description à balises, utilisé dans la DTD du langage HTML entre autres.
+
 ## Définition
-"Document Type Declaration" - "Déclaration du type de document"   
-Son rôle : spécifier quelle version de html est utilisée (HTML-3.2 «classique», HTML-4 de transition ou strict, XHTML...) et l'adresse de la DTD associée, un document spécifiant les propriétés de chaque élément, balises et attributs, de ce type de (x)html
+La déclaration DOCTYPE a pour rôle de spécifier quelle version de html est utilisée (HTML-3.2 «classique», HTML-4 de transition ou strict, XHTML...) et l'adresse de la DTD associée
 
 Il sert :
 - au validateur W3C, pour qu'il puisse rendre un verdict adapté à la version de html spécifiée.
@@ -35,5 +39,7 @@ La syntaxe DTD est plus fournie, cf. [DTD Attributes | W3schools](http://www.w3s
 Un autre exemple de dtd est donné sur [la page Wikipédia de Document Type Definition](https://fr.wikipedia.org/wiki/Document_type_definition#Syntaxe|)
 
 ## Sources
-http://www.alsacreations.com/article/lire/560-dtd-doctype-html-xhtml-comment-choisir.html  
-http://alistapart.com/article/readspec  
+* http://www.alsacreations.com/article/lire/560-dtd-doctype-html-xhtml-comment-choisir.html  
+* http://alistapart.com/article/readspec  
+* https://fr.wikipedia.org/wiki/Standard_Generalized_Markup_Language
+* https://www.freebsd.org/doc/fr/books/fdp-primer/sgml-primer.html
