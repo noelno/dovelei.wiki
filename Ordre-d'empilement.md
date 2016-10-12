@@ -34,10 +34,24 @@ même ordre que pour "Elements bloc"
 dans l'ordre de la valeur du `z-index`, puis dans l'ordre naturel du DOM.
 
 ### VI. Elements en ligne générant un contexte d'empilement
-1. Pour chaque élément qu'il contient, des enfants à la racine
-2. Le `background-color` de cet élément
-2. Le `background-image` de cet élément
-2. Les bordures de cet élement
+1. Pour chaque enfant, dans l'ordre du DOM
+  2. Le `background-color` de cet élément
+  2. Le `background-image` de cet élément
+  2. Les bordures de cet élément
+  2. Et pour chaque enfant de cet élément : 
+    * si cet élément parent a un mode de rendu `inline` : 
+        * si cet enfant est un nœud texte : 
+           1. Le souligné
+           1. Le surligné
+           1. Le texte lui-même
+           1. Les lignes au travers (barré)
+        * sinon, revenir au début de ce paragraphe VI pour traiter ces éléments enfant en ligne
+    * si cet élément parent a un mode de rendu `inline-block` ou `inline-table` : 
+    * si cet élément est en ligne et embarqué (par exemple `<img>`) : le contenu embarqué 
+  
+
+
+
 1. Puis le `background-color`, le background-image et les bordures de l'élément parent
 
-
+###
