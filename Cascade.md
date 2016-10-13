@@ -25,25 +25,31 @@ Ce procédé permet d'optimiser le temps de _parsing_, en réduisant le nombre d
 
 ##II. Analyser les règles et identifier celles qui ciblent l'élément
 
-Le parseur analyse chaque règle en lisant les morceaux des sélecteurs de droite à gauche, ce qui lui permet de savoir plus rapidement si l'élément est ciblé qu'en procédant de gauche à droite.  
+Le parseur analyse chaque règle en lisant les morceaux des sélecteurs de droite à gauche, ce qui lui permet de savoir plus rapidement si l'élément est ciblé qu'en procédant de gauche à droite.
+
 Par exemple pour un élément `<div><p class="last"></p></div>`, le sélecteur `article p .last` sera analysé de droite à gauche, en commençant par .last et en remontant dans l'arbre du DOM, jusqu'à ce qu'il analyse `article` et s'aperçoive que le sélecteur ne correspond pas à l'élément.
 
 ##III. Tri des règles par poids
 
-Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive très souvent que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément, notamment dans le cas de propriétés héritées.  
+Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive très souvent que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément, notamment dans le cas de propriétés héritées.
+
 Pour déterminer quelle règle est prioritaire, on se base en priorité sur : 
   * la présence de la valeur !important dans l'une de ces règles : la propriété ayant pour valeur !important est prioritaire sur celles de toutes les autres règles
   * le poids des sélecteurs de la règle : les styles en ligne ont priorité sur les id, qui ont la priorité sur les classes, qui elles ont la priorité sur les éléments
 
 ##IV. Tri des règles par ordre d'apparition
+
 La cascade se fait dans l'ordre suivant : 
   * feuilles de style du navigateur
   * feuilles de style de l'utilisateur 
   * feuilles de style de l'auteur du site
-  * styles !important de l'auteur du site
-  * styles !important de l'utilisateur
+  * styles importants de l'auteur du site
+  * styles importants de l'utilisateur
+
+Deux règles ayant des sélecteurs de même poids se départagent selon leur ordre d'apparition dans le CSS.
 
 #Recommandations
+
 Pour des questions de performance : 
 * limiter le recours aux règles universelles
 * limiter la taille des sélecteurs (nombre de morceaux)
@@ -53,3 +59,4 @@ Pour des questions de performance :
 * Intégration web, de Corinne Schillinger
 * https://marcarea.com/tuto/css-comprendre-la-cascade/
 * http://perfectionkills.com/profiling-css-for-fun-and-profit-optimization-notes/#summary
+* http://iamvdo.me/blog/ce-que-vous-avez-toujours-voulu-savoir-sur-css
