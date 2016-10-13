@@ -35,7 +35,8 @@ Par défaut toutes les règles sont alors appliquées à l'élément. Cependant 
 
 Pour déterminer quelle règle est prioritaire, on se base en priorité sur : 
   * la présence de la valeur !important dans l'une de ces règles : la propriété ayant pour valeur !important est prioritaire sur celles de toutes les autres règles
-  * le poids des sélecteurs de la règle : les styles en ligne ont priorité sur les id, qui ont la priorité sur les classes, qui elles ont la priorité sur les éléments
+  * le poids des sélecteurs de la règle : les styles en ligne ont priorité sur les id, qui ont la priorité sur les classes, qui elles ont la priorité sur les éléments.
+  Un sélecteur avec deux classes a un poids plus élevé qu'un sélecteur avec une seule. 
 
 ##IV. Tri des règles par ordre d'apparition
 
