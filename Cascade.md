@@ -2,31 +2,46 @@
 
 Le **parseur** est un outil d'analyse du navigateur, qui lui permet notamment de parcourir et de vérifier chacun des éléments HTML, et de lui attribuer le traitement suivant : 
 
-##I. Récupérer toutes les règles CSS en filtrant les types ne correspondant pas
+##I. Récupérer toutes les règles CSS en filtrant par type de composant
 
-Le composant étant le dernier sélecteur d'une règle CSS. Par exemple pour la règle `div ul .nouveau { ... }`, les sélecteurs sont `div ul .nouveau` et le composant est `.nouveau`.
+Le composant est le dernier sélecteur d'une règle CSS. Par exemple pour la règle `div ul .nouveau { ... }`, les sélecteurs sont `div ul .nouveau` et le composant est `.nouveau`.
 
-Le parseur récupère automatiquement : 
-  * toutes les règles ciblant le bon élément (div, a, p...)
+Le parseur parcourt toutes les feuilles CSS dans l'ordre suivant : 
+  * les fichiers CSS auteur externes liés via la balise <link> ou la règle @import
+  * les styles auteur inclus dans les balises <style></style>
+  * les styles auteur « en-ligne » inclus dans l'attribut style des balises
+  * la feuille de style utilisateur
+  * la feuille de style par défaut du navigateur
+
+Puis il récupère automatiquement : 
+  * toutes les règles dont le composant cible le bon élément (div, a, p...)
   * toutes les règles universelles (*, [attribut=valeur]...). 
 
 Par contre il ignore automatiquement : 
-  * les règles ciblant un identifiant, si l'élément n'a pas d'attribut `id`
-  * les règles ciblant une classe, si l'élément n'a pas d'attribut `class`
+  * les règles dont le composant est un identifiant, si l'élément n'a pas d'attribut `id`
+  * les règles dont le composant est une classe, si l'élément n'a pas d'attribut `class`
  
 Ce procédé permet d'optimiser le temps de _parsing_, en réduisant le nombre de règles à analyser. 
 
 ##II. Analyser les règles et identifier celles qui ciblent l'élément
 
-Le parseur analyse chaque règle en lisant les morceaux des sélecteurs de droite à gauche, ce qui lui permet de savoir rapidement si l'élément est ciblé.  
-Par exemple pour un élément `<div><p class="last"></p></div>`, le sélecteur `article p .last` sera analysé de droite à gauche, en commençant par .last, jusqu'à ce qu'il analyse `article` et s'aperçoive que le sélecteur ne correspond pas à l'élément.
+Le parseur analyse chaque règle en lisant les morceaux des sélecteurs de droite à gauche, ce qui lui permet de savoir plus rapidement si l'élément est ciblé qu'en procédant de gauche à droite.  
+Par exemple pour un élément `<div><p class="last"></p></div>`, le sélecteur `article p .last` sera analysé de droite à gauche, en commençant par .last et en remontant dans l'arbre du DOM, jusqu'à ce qu'il analyse `article` et s'aperçoive que le sélecteur ne correspond pas à l'élément.
 
+##III. Tri des règles par poids
 
-##II. Tri des règles par **origine** et par **importance** (poids)
-  * Origine : !important, en-ligne, interne (en-tête), liée, importée, utilisateur, navigateur
-  * Importance : !important, auteur, utilisateur, navigateur
-1. Tri des règles par **spécificité du sélecteur** CSS. Les sélecteurs spécifiques vont prendre le dessus sur les sélecteurs plus généraux.
-1. Tri par **ordre**. Ayant la même origine, la même importance et la même spécificité, la règle déclarée en dernier (la plus proche de l'élément sélectionné) gagne.
+Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive très souvent que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément, notamment dans le cas de propriétés héritées.  
+Pour déterminer quelle règle est prioritaire, on se base en priorité sur : 
+  * la présence de la valeur !important dans l'une de ces règles : la propriété ayant pour valeur !important est prioritaire sur celles de toutes les autres règles
+  * le poids des sélecteurs de la règle : les styles en ligne ont priorité sur les id, qui ont la priorité sur les classes, qui elles ont la priorité sur les éléments
+
+##IV. Tri des règles par ordre d'apparition
+La cascade se fait dans l'ordre suivant : 
+  * feuilles de style du navigateur
+  * feuilles de style de l'utilisateur 
+  * feuilles de style de l'auteur du site
+  * styles !important de l'auteur du site
+  * styles !important de l'utilisateur
 
 #Recommandations
 Pour des questions de performance : 
