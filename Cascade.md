@@ -39,7 +39,7 @@ Pour déterminer quelle règle est prioritaire, on se base en priorité sur :
   * le [poids des sélecteurs](http://iamvdo.me/blog/ce-que-vous-avez-toujours-voulu-savoir-sur-css#specificite-des-selecteurs) de la règle : les styles en ligne ont priorité sur les id, qui ont la priorité sur les classes, qui elles ont la priorité sur les éléments. ([demo](https://jsfiddle.net/noelno/6f8on1vz/2/))
   Un sélecteur avec deux classes a un poids plus élevé qu'un sélecteur avec une seule.
 
-##IV. Tri des règles par ordre d'apparition
+##IV. Trier les règles par ordre d'apparition
 
 La cascade se fait dans l'ordre suivant : 
   * feuilles de style du navigateur
