@@ -9,5 +9,12 @@
 * `initial` : valeurs par défaut
 * `unset` : annule les styles des règles ciblant l'élément
 
+#width : auto
+Par défaut, `auto` : 
+* toute la largeur disponible pour les éléments de type bloc
+* tout l'espace disponible entre les points left et right pour les éléments positionnés en absolu et en fixe.  
+Si left et right ne sont pas définis (par défaut valent auto), le bloc prend une largeur juste suffisante pour y faire entrer le contenu (_shrink-to-fit_)
+
 #Sources
 * http://iamvdo.me/blog/la-cascade-css-avancee-all-initial-et-unset
+* https://blog.goetter.fr/2011/11/30/width-100-tu-es-le-mal/
