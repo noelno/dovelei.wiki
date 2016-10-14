@@ -38,6 +38,8 @@ Quand il y a beaucoup de contenu, il n'est pas nécessaire de fixer la largeur d
 Exemple : http://codepen.io/raphaelgoetter/full/bFqfI/
 
 ##Sources
-http://www.alsacreations.com/astuce/lire/1543-le-contexte-de-formatage-block-en-css.html
-http://www.alsacreations.com/article/lire/7-depassement-flottants-css.html
-https://www.w3.org/TR/CSS2/visudet.html#containing-block-details
+* http://www.alsacreations.com/astuce/lire/1543-le-contexte-de-formatage-block-en-css.html
+* http://www.alsacreations.com/article/lire/7-depassement-flottants-css.html
+* https://www.w3.org/TR/CSS2/visudet.html#containing-block-details
+* https://developer.mozilla.org/fr/docs/Web/Guide/CSS/Visual_formatting_model
+* http://iamvdo.me/blog/ce-que-vous-avez-toujours-voulu-savoir-sur-css#le-containing-block
