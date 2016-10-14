@@ -94,6 +94,11 @@ Un mode de rendu n'étant pas affecté obligatoirement à un ou plusieurs élém
 - conférer à une `<div>` un rendu 'table-caption' et à ses soeurs un rendu `table-row` pour qu'elle s'affiche soit au-dessus de ses soeurs, soit en-dessous, et ce indépendamment de sa position dans le DOM
 - conférer à des `<div>` soeurs un rendu de tableau pour pouvoir maîtriser la taille de l'ensemble des `<div>` plutôt que la taille de chaque div individuellement.
 
+##Interactions
+* `position` et `float` n'ont pas d'effet sur les éléments en `display: none`
+* `float` n'a pas d'effet sur les éléments en `position: absolute`, et `display` prendra la valeur calculée `table`, `block` ou `list-item` selon la valeur spécifiée
+* un élément en `float` donnera à display la valeur calculée `table`, `block` ou `list-item` selon la valeur spécifiée
+
 ## Sources
 * http://stackoverflow.com/a/15940240  
 * http://www.alsacreations.com/tuto/lire/608-initiation-au-positionnement-css-partie-2.html
