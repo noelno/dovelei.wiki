@@ -7,6 +7,7 @@ Les éléments s'affichent les uns au dessus des autres, ou à côté dans le ca
 Un élément relatif se positionne par-rapport à son emplacement normal dans le flux. Les éléments autour de lui se comportent comme s'il était toujours à la même place dans le flux.
 
 ##Flottant
+Une explication claire : https://la-cascade.io/comment-fonctionne-css-float/
 Un récap' fait [ici](http://www.alsacreations.com/tuto/lire/588-trois-colonnes-float.html) : 
 * Un élément flottant est d'abord placé normalement dans le flux. Si un autre élément bloc est placé avant lui, l'élément flottant se positionnera en dessous; et si un élément bloc le suit, ce dernier sera placé dessous. Bref, le comportement classique du positionnement en flux.
 * Ensuite l'élément qui a reçu la propriété float est "poussé" à gauche ou à droite de son conteneur.
