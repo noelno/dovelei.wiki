@@ -41,6 +41,8 @@ Pour déterminer quelle règle est prioritaire, on se base en priorité sur :
 
 ##IV. Trier les règles par ordre d'apparition
 
+Deux règles ayant des sélecteurs de même poids se départagent selon leur ordre d'apparition dans la feuille de style, et dans l'ordre de la cascade.
+
 La cascade se fait dans l'ordre suivant : 
   * feuilles de style du navigateur
   * feuilles de style de l'utilisateur 
@@ -48,7 +50,7 @@ La cascade se fait dans l'ordre suivant :
   * styles importants de l'auteur du site
   * styles importants de l'utilisateur
 
-Deux règles ayant des sélecteurs de même poids se départagent selon leur ordre d'apparition dans le CSS.
+Pour deux règles de même poids, l'une dans la feuille du navigateur, l'autre dans le style de l'auteur du site, celles de l'auteur l'emporte car apparaissant après.
 
 #Recommandations
 
