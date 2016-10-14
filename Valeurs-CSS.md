@@ -8,3 +8,6 @@
 * `inherit`: style des règles ciblant l'élément parent
 * `initial` : valeurs par défaut
 * `unset` : annule les styles des règles ciblant l'élément
+
+#Sources
+* http://iamvdo.me/blog/la-cascade-css-avancee-all-initial-et-unset
