@@ -1,3 +1,5 @@
+## Modèle de rendu
+
 ### block
 - les uns au-dessus des autres (retour à la ligne automatique)
 - par défaut, occupe 100% de la largeur du bloc parent, mais peut être dimensionné
