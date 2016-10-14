@@ -1,4 +1,4 @@
-#Règles de priorisation des règles CSS 
+Priorisation des règles CSS 
 
 Le **parseur** est un outil d'analyse du navigateur, qui lui permet notamment de parcourir et de vérifier chacun des éléments HTML, et de lui attribuer le traitement suivant : 
 
@@ -37,7 +37,11 @@ Pour déterminer quelle règle est prioritaire, on se base en priorité sur :
   * en cas d'héritage, la règle dont le sélecteur porte sur l'élément le plus proche possible de l'élément cible est prioritaire, même si un ancêtre a une règle avec la valeur !important ([demo](https://jsfiddle.net/noelno/Lrd6ptwp/))
   * la présence de la valeur !important dans l'une de ces règles : la propriété ayant pour valeur !important est prioritaire sur celles de toutes les autres règles ([demo](https://jsfiddle.net/noelno/6f8on1vz/))
   * le [poids des sélecteurs](http://iamvdo.me/blog/ce-que-vous-avez-toujours-voulu-savoir-sur-css#specificite-des-selecteurs) de la règle : les styles en ligne ont priorité sur les id, qui ont la priorité sur les classes, qui elles ont la priorité sur les éléments. ([demo](https://jsfiddle.net/noelno/6f8on1vz/2/))
-  Un sélecteur avec deux classes a un poids plus élevé qu'un sélecteur avec une seule.
+  Un sélecteur avec deux classes a un poids plus élevé qu'un sélecteur avec une seule.  
+  Le sélécteur universel, les sélecteurs d'attributs et les pseudo-classes ont le même poids que les classes, sauf `:not()` qui n'a aucun poids. Par contre le sélécteur que `:not` a entre parenthèses est compté dans le calcul.  
+  Les pseudo-elements comptent comme des éléments.  
+    
+  
 
 ##IV. Trier les règles par ordre d'apparition
 
