@@ -6,8 +6,9 @@
 
 #Valeurs globales
 * `inherit`: style des règles ciblant l'élément parent
-* `initial` : valeurs par défaut
-* `unset` : annule les styles des règles ciblant l'élément
+* `initial` : valeurs par défaut selon les spécifications CSS. Incompatible avec IE et Opera Mini.
+* `unset` : annule les styles des règles ciblant l'élément. Récupère donc les styles hérités, ou à défaut les styles des spécifications. Incompatible avec IE, Opera Mini et Safari
+* `revert` : annule les styles de la feuille de style courante. Peut récupérer ceux de la feuille utilisateur, de la feuille navigateur, ou à défaut les styles des spécifications. Supporté uniquement sur Safari à ce jour.
 
 #width : auto
 La valeur auto équivaut à : 
@@ -18,3 +19,4 @@ Si left et right ne sont pas définis (par défaut valent auto), le bloc prend u
 #Sources
 * http://iamvdo.me/blog/la-cascade-css-avancee-all-initial-et-unset
 * https://blog.goetter.fr/2011/11/30/width-100-tu-es-le-mal/
+* https://la-cascade.io/css-initial-inherit-unset-et-revert/
