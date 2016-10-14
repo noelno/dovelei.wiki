@@ -10,7 +10,7 @@
 * `unset` : annule les styles des règles ciblant l'élément
 
 #width : auto
-Par défaut, `auto` : 
+La valeur auto équivaut à : 
 * toute la largeur disponible pour les éléments de type bloc
 * tout l'espace disponible entre les points left et right pour les éléments positionnés en absolu et en fixe.  
 Si left et right ne sont pas définis (par défaut valent auto), le bloc prend une largeur juste suffisante pour y faire entrer le contenu (_shrink-to-fit_)
