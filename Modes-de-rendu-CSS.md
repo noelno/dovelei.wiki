@@ -1,4 +1,4 @@
-## Modes de rendu
+## Valeurs de display
 
 ### block
 - les uns au-dessus des autres (retour à la ligne automatique)
