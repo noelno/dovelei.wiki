@@ -4,7 +4,7 @@ http://www.alsacreations.com/astuce/lire/1543-le-contexte-de-formatage-block-en-
 Eléments “block” (block level) = rendu de type block => sont inscrits dans un contexte de formatage block  
 Eléments “inline” (inline level) = rendu de type inline => sont inscrits dans un contexte de formatage inline
 
-Le **contexte de formatage** block est généré lorsqu'au moins une des propriétés suivantes est appliquée au bloc parent :
+Le **contexte de formatage** de bloc est généré lorsqu'au moins une des propriétés suivantes est appliquée au bloc parent :
 
     float: left ou float: right
     position : absolute
@@ -18,7 +18,11 @@ Le **contexte de formatage** block est généré lorsqu'au moins une des propri�
     overflow : auto
 
 (et flexbox)  
-Ce bloc peut alors contenir des flottants et s'afficher sans s’écouler autour des flottants, ce qui est fort pratique pour créer un layout à colonne sans recourir à un clearfix. Il suffit d'attribuer au bloc suivant une de ces propriétés :
+Ce bloc peut alors contenir des flottants et s'afficher sans s’écouler autour des flottants, ce qui est fort pratique pour créer un layout à colonne sans recourir à un clearfix. 
+
+Il permet aussi d'annuler la **fusion des marges**, phénomène qui se produit lorsque deux blocs l'un au-dessus de l'autre ont leur marge adjacente ([exemple 1](https://jsfiddle.net/noelno/bdn7huw6/)), ou lorsque deux blocs imbriqués l'un dans l'autre ont leur marge supérieure (`margin-top`) adjacente ([exemple 2](https://jsfiddle.net/noelno/9khzk3qf/)). 
+
+Il suffit d'attribuer au bloc suivant une de ces propriétés :
 
 `display : inline-block` => le bloc suivant le bloc flottant prend la largeur de son contenu et se place soit en-dessous, soit à côté du flottant selon la place restante.  
 Quand il y a beaucoup de contenu, il n'est pas nécessaire de fixer la largeur du bloc suivant.
@@ -36,3 +40,4 @@ Exemple : http://codepen.io/raphaelgoetter/full/bFqfI/
 ##Sources
 http://www.alsacreations.com/astuce/lire/1543-le-contexte-de-formatage-block-en-css.html
 http://www.alsacreations.com/article/lire/7-depassement-flottants-css.html
+https://www.w3.org/TR/CSS2/visudet.html#containing-block-details
