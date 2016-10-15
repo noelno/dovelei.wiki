@@ -31,7 +31,7 @@ Par exemple pour un élément `<div><p class="last"></p></div>`, le sélecteur `
 
 ##III. Trier les règles par poids
 
-Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive très souvent que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément, notamment dans le cas de propriétés héritées.
+Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive systématiquement que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément, car toute propriété a une valeur par défaut, précisée dans les spécifications CSS.
 
 Pour déterminer quelle règle est prioritaire, on se base en priorité sur :
   * en cas d'héritage, la règle dont le sélecteur porte sur l'élément le plus proche possible de l'élément cible est prioritaire, même si un ancêtre a une règle avec la valeur !important ([demo](https://jsfiddle.net/noelno/Lrd6ptwp/))
