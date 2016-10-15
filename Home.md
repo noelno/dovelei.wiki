@@ -11,9 +11,10 @@ Condensé de mes lectures sur le développement web.
 * Deck Anki "API DOM"
 
 ###Concepts-clés
-* [[Rendu CSS (display)|Display]]
+* [[Cascade|Cascade]]
+* [[Valeurs|Valeurs-CSS]]
+* [[Rendu (display)|Display]]
 * [[Positionnement (position)|Positionnement]]
-* [[Valeurs CSS|Valeurs-CSS]]
 * [[DOCTYPE|Doctype]]
 * [[Modes de compatibilité|X-UA-Compatible]]
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
