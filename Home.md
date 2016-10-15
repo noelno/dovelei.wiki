@@ -7,8 +7,8 @@ Condensé de mes lectures sur le développement web.
 ###Vocabulaire
 * [[Historique des éléments HTML 1 à 5|Historique-des-éléments]]
 * [[Organisation des éléments HTML 4 et 5|Organisation-des-éléments]]
-* Deck Anki "HTML5 sémantique"
-* Deck Anki "API DOM"
+* Deck Anki "HTML5 sémantique" (à venir)
+* Deck Anki "API DOM" (à venir)
 
 ###Concepts-clés
 * [[Modèle de boîte|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]] (lien externe)
