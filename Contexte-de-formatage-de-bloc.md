@@ -1,10 +1,7 @@
-Pense-bête tiré de : 
-http://www.alsacreations.com/astuce/lire/1543-le-contexte-de-formatage-block-en-css.html
-
 Eléments “block” (block level) = rendu de type block => sont inscrits dans un contexte de formatage block  
 Eléments “inline” (inline level) = rendu de type inline => sont inscrits dans un contexte de formatage inline
 
-Le **contexte de formatage** de bloc est généré lorsqu'au moins une des propriétés suivantes est appliquée au bloc parent :
+Le **contexte de formatage de bloc** est généré lorsqu'au moins une des propriétés suivantes est appliquée au bloc parent :
 
     float: left ou float: right
     position : absolute
