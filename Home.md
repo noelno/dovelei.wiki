@@ -12,7 +12,7 @@ Condensé de mes lectures sur le développement web.
 
 ###Concepts-clés
 * [[Cascade et priorisation des règles CSS|Cascade]]
-* [[Valeurs|Valeurs-CSS]]
+* [[Valeurs CSS|Valeurs-CSS]]
 * [[Rendu (display)|Display]]
 * [[Positionnement (position)|Positionnement]]
 * [[DOCTYPE|Doctype]]
