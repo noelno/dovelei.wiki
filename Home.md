@@ -9,6 +9,7 @@ Condensé de mes lectures sur le développement web.
 * [[Organisation des éléments HTML 4 et 5|Organisation-des-éléments]]
 * Deck Anki "HTML5 sémantique" (à venir)
 * Deck Anki "API DOM" (à venir)
+* Deck Anki "CSS" (à venir)
 
 ###Concepts-clés
 * [[Modèle de boîte (lien externe, EN)|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]]
