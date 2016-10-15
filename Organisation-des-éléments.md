@@ -1,6 +1,6 @@
 ## En HTML5
 Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu de l'élément (les balises et texte que l'élément peut contenir ou pas).  
-Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs ont défini un système d'organisation des contenus, en sept catégories principales, et utilisent ces catégories pour spécifier les modèles de contenu.
+Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système d'organisation des contenus, en sept catégories principales, et utilisent ces catégories pour détailler les modèles de contenu.
 
 ### Flux (_flow_)
 La majorité des éléments HTML5 y appartiennent.
