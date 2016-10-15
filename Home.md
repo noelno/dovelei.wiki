@@ -11,6 +11,7 @@ Condensé de mes lectures sur le développement web.
 * Deck Anki "API DOM"
 
 ###Concepts-clés
+* [[Modèle de boîte|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]] (lien externe)
 * [[Cascade et priorisation des règles CSS|Cascade]]
 * [[Valeurs CSS|Valeurs-CSS]]
 * [[Rendu (display)|Display]]
