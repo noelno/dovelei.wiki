@@ -1,4 +1,4 @@
-Priorisation des règles CSS 
+#Priorisation des règles CSS 
 
 Le **parseur** est un outil d'analyse du navigateur, qui lui permet notamment de parcourir et de vérifier chacun des éléments HTML, et de lui attribuer le traitement suivant : 
 
