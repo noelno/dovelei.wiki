@@ -3,10 +3,11 @@
 ### block
 - les uns au-dessus des autres (retour à la ligne automatique)
 - par défaut, occupe 100% de la largeur du bloc parent, mais peut être dimensionné
+- la hauteur est déterminée par le contenu (_shrink-to-fit_)
 
 ### inline
 - les uns à la suite des autres
-- occupe la place prise par son contenu, et ne peut être dimensionné ou positionné.
+- occupe la place prise par son contenu, et ne peut être dimensionné ou positionné (`width` et `height` sans effet).
 - marges latérales applicables
 
 ### inline-block (input, select)
