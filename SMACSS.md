@@ -1,7 +1,7 @@
 I. Base
 Reset + styles par défaut. 
-Essentiellement des sélécteurs éléments. Peut inclure des sélécteurs d'attributs, des pseudo-classes, des sélécteurs d'éléments enfants ou de frères.
-Pas d'identifiants ou de !important
+Essentiellement des sélécteurs éléments. Peut inclure des sélécteurs d'attributs, des pseudo-classes, des sélécteurs d'éléments enfants ou de frères.  
+Pas d'identifiants ou de `!important`. 
 * Reset (framework ou personnalisé)
 * Taille de la titraille
 * Polices
@@ -10,7 +10,7 @@ Conseil : mettre une autre couleur d'arrière-plan que le blanc, travailler sur 
 
 II. Layout
 Divise la page en sections qui contiennent 1 à n modules. 
-Classes préfixées layout-, l-, l-grid...
+Classes préfixées `layout-`, `l-`, `l-grid`...
 Entête, pied-de-page, navigation, contenu, grille...
 
 III. Modules
