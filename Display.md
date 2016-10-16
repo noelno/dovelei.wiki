@@ -8,7 +8,7 @@
 ### inline
 - les uns à la suite des autres
 - occupe la place prise par son contenu, et ne peut être dimensionné ou positionné (`width` et `height` sans effet).
-- marges latérales applicables
+- les marges (`margin` et `padding`) s'appliquent toujours, mais seules les marges latérales (`-left` et `-right`) ont un effet sur le contenu qui l'entoure
 
 ### inline-block (input, select)
 - comme les éléments inline : les uns à la suite des autres, occupe la place prise par son contenu
