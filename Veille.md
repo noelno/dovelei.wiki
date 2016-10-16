@@ -1,8 +1,11 @@
 # WIP
 Ici je liste les médias en cours de lecture ou que je projette de lire prochainement, ainsi que les concepts à étudier.
 
-## Prochainement
+##En cours
+* _SMACSS_, de Jonathan Snook
 * _Intégration web_, de Corinne Schillinger
+
+## Prochainement
 * _La dette technique_, de Bastien Jaillot
 
 #Veille
