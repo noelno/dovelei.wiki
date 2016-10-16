@@ -24,5 +24,6 @@ Condensé de mes lectures sur le développement web.
 * [[Sections|Sections]]
 
 ###Méthodologie
+* Conventions d'écriture
 
 ###Outils
