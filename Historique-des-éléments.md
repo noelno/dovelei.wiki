@@ -40,7 +40,7 @@ Les éléments sont orthographiés comme dans les normes, c'est-à-dire en majus
 
 Il n'y a pas de liste définie de navigateurs supportant HTMLx : les éditeurs implémentent rarement la totalité des balises des spécifications. 
 
-Il leur arrive aussi d'implémenter des éléments absents des spécifications : les balises non standard ou propriétaires. `<BGSOUNG>`, `<BLINK>`, `<COMMENT>`, `<EMBED>`, `<NOEMBED>`, `<COMMENT>`, `<MARQUEE>`, `<NOBR>`, `<PLAINTEXT>`...
+Il leur arrive aussi d'implémenter des éléments absents des spécifications : les balises non standard ou propriétaires. `<BGSOUNG>`, `<BLINK>`, `<COMMENT>`, `<EMBED>`, `<NOEMBED>`, `<MARQUEE>`, `<NOBR>`, `<PLAINTEXT>`...
 
 ##Sources
 
