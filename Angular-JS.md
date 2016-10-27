@@ -11,4 +11,4 @@ angular.min.js inclut jQuery light
 `ng-init` : injecte des données directement (par exemple des variables)  
 `ng-repeat` : permet de boucler sur un tableau (comme un foreach)  
 
-Filtre : 
+**Filtre** : à utiliser {{nomvariable | ici}} pour effectuer un traitement sur les données (uppercase, filter=‘valeur’…)
