@@ -1,6 +1,6 @@
 ##HTML1
 Version de Tim-Berners Lee (1991)  
-24 éléments, dont `<TITLE>`, `<A>`, `<P>` (à l'origine non fermante, comme un `<BR>`), `<H1>` à `<H6>`,`<UL>`,`<OL>`,`<LI>`,`<DL>`,`<DD>`,`<DT>` (source : site du CERN)  
+24 éléments, dont `<TITLE>`, `<A>`, `<P>` (à l'origine non fermante, comme un `<BR>`), `<H1>` à `<H6>`,`<UL>`,`<OL>`,`<LI>`,`<DL>`,`<DD>`,`<DT>` (source : [http://info.cern.ch/hypertext/WWW/TheProject.html](site du CERN))  
 Navigateurs associés : WorldWideWeb, libwww, line-mode, Lynx...  
 
 ##HTML2 : première version du W3C (1994), non standard
