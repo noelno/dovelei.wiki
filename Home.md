@@ -16,7 +16,7 @@ Condensé de mes lectures sur le développement web.
 * [[DOCTYPE|Doctype]]
 * [[Sections|Sections]]
 
-####Notions-clés CSS
+####CSS
 * [[Modèle de boîte (lien externe, EN)|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]]
 * [[Rendu (display)|Display]]
 * [[Positionnement (position)|Positionnement]]
