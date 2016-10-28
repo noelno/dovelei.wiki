@@ -11,7 +11,7 @@ Condensé de mes lectures sur le développement web.
 * Deck Anki "API DOM" (à venir)
 * Deck Anki "CSS" (à venir)
 
-###Notions-clés 
+###Concepts
 ####HTML
 * [[DOCTYPE|Doctype]]
 * [[Sections|Sections]]
@@ -29,6 +29,8 @@ Condensé de mes lectures sur le développement web.
 * [[Valeurs CSS|Valeurs-CSS]]
 * [[Modes de compatibilité|X-UA-Compatible]]
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
+
+####JS
 
 ###Méthodologie
 * Conventions d'écriture (à venir)
