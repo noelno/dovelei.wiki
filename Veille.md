@@ -32,4 +32,5 @@ Personnes à suivre sur les réseaux sociaux
 * Vincent De Oliveira
 * Mathieu Nebra
 
-+ labnol.org
++ labnol.org  
++ http://pastebin.com/Ju2vbVsy
