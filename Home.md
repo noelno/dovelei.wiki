@@ -15,6 +15,10 @@ Condensé de mes lectures sur le développement web.
 ####HTML
 * [[DOCTYPE|Doctype]]
 * [[Sections|Sections]]
+* Cache (à venir)
+* Langues (à venir)
+* Drag & Drop (à venir)
+* Edition de texte (à venir)
 
 ####CSS
 * [[Modèle de boîte (lien externe, EN)|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]]
