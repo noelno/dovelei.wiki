@@ -1,6 +1,7 @@
 # Dovelei.
 
-Condensé de mes lectures sur le développement web.
+Condensé de mes lectures sur le développement web.  
+("à venir" = commencé mais pas terminé)
 
 ##Sommaire
 
@@ -32,6 +33,9 @@ Condensé de mes lectures sur le développement web.
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
 
 ####JS
+* Concepts de base (à venir)
+* Angular JS (à venir)
+* Ionic (à venir)
 
 ###Méthodologie
 * Conventions d'écriture (à venir)
