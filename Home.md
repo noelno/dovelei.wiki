@@ -1,7 +1,7 @@
 # Dovelei.
 
 Condensé de mes lectures sur le développement web.  
-("à venir" = commencé mais pas terminé)
+("à venir" = en cours d'étude ou de rédaction, pas pour tout de suite donc.)
 
 ##Sommaire
 
