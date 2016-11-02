@@ -30,7 +30,7 @@ Les fonctions qui ne retournent aucune valeur (pas de mot-clé `return`) retourn
 
 **Fonction anonyme** : fonction déclarée sans nom/référence. `function(){ // }`.   
 
-**IIFE **: Immediately Invoked Function Expression, fonction qui est appelée immédiatement après sa déclaration. Syntaxe `( function(){ // }() )`  
+**IIFE** : Immediately Invoked Function Expression, fonction qui est appelée immédiatement après sa déclaration. Syntaxe `( function(){ // }() )`  
 *         les parenthèses qui encadrent la déclaration en font une expression de fonction au lieu d'une simple définition
 *         la paire de parenthèses suivant le mot-clé 'function' correspond à la signature de la fonction, et contient la liste de paramètres
 *         et la deuxième paire de parenthèses (après le }) correspond aux parenthèses d'appel de la fonction, et contient la liste d'arguments
