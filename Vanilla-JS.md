@@ -7,7 +7,7 @@ Le mot-clé `var` est fortement recommandé à l'initialisation d'une nouvelle v
 **Conversions implicites** : "6" + 2 = 62 (concaténation) mais "6" * 2 = 12 et "6" * 2 = 3. D'où l'habitude de certains développeurs de multiplier par 1 un chiffre sous forme de chaîne pour le convertir en entier ou en float.  
 Par contre multiplier une chaîne qui n'est pas un chiffre retourne la valeur `NaN`  
 En cas de comparaison (< > >= <=) : les chaînes se comparent par-rapport à l'ordre alphabétique. "B" > "A" retournera `true` car B est après A dans l'ordre alphabétique.  
-Mais du coup "7" > "27" renverra aussi true car 7 arrive après 2 dans l'ordre alphabétique.  
+Mais du coup "7" > "27" renverra aussi `true` car 7 arrive après 2 dans l'ordre alphabétique.  
 **Tableaux** : une nouvelle propriété peut facilement être ajoutée dans à un objet littéral même si la clé n'était pas déclarée au départ.  
 **Commentaires** : comme en PHP `/* */`  
 
@@ -56,7 +56,7 @@ Attribuer à un objet B le prototype d'un objet A lui permet d'"hériter" des m�
 Pour initialiser une instance d'objet littéral, on peut faire un `var instance = Object.create('nomObjet')`, mais on utilisera le plus souvent un constructeur :
 
     var Eleve = function(nom){
-        this.nom = nom;
+         this.nom = nom;
     }
     var jean = new Eleve('Jean');
 
@@ -67,8 +67,8 @@ Les instances peuvent elles aussi recevoir leurs propres propriétés, qui sont 
 On peut créer l'équivalent des méthodes statiques en ajoutant une méthode directement à l'objet. Celui-ci ne sera pas hérité.  
 
     Eleve.moyenne = function(){
-	//...
-	return moyenne;
+	 //...
+	 return moyenne;
     }
 
 ## Window
@@ -87,7 +87,7 @@ En JS les instructions peuvent s'exécuter immédiatement les unes après les au
 Si je souhaite afficher la valeur de `i` dans une boucle, je peux écrire ceci :  
 
     for(var i = 0;i < 10;i++){
-	console.log(i);//ici le changement de valeur de i et son affichage sont séquentiels : la boucle reprend uniquement après que l'instruction console.log(i) soit lancée.
+	 console.log(i);//ici le changement de valeur de i et son affichage sont séquentiels : la boucle reprend uniquement après que l'instruction console.log(i) soit lancée.
     }
 
 Dans cet exemple, les valeurs de `i` de 0 à 9 s'afficheront quasi-instantanément, dans l'ordre, dans la console. 
