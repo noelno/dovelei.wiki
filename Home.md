@@ -10,6 +10,7 @@ Condensé de mes lectures sur le développement web.
 * Deck Anki "HTML5 sémantique" (à venir)
 * Deck Anki "API DOM" (à venir)
 * Deck Anki "CSS" (à venir)
+* Deck Anki "JS événements" (à venir)
 
 ###Concepts
 ####HTML
