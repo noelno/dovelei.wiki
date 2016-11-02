@@ -13,7 +13,7 @@ Mais du coup "7" > "27" renverra aussi `true` car 7 arrive après 2 dans l'ordre
 
 ### Portée des variables
 Les variables déclarées dans une fonction ne sont pas accessibles en dehors. Par contre les fonctions peuvent accéder aux variables déclarées avant leur appel (closure), et peuvent les modifier si on ne les redéclare pas avec le mot-clé `var` dans la fonction.  
-Par contre les variables déclarées dans des boucles (par exemple i) sont accessibles en dehors.  
+Par contre les variables déclarées dans des boucles (par exemple `i`) sont accessibles en dehors.  
 
 ## Structures
 Ternaire : condition ? valeur si true : valeur si false  
