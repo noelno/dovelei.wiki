@@ -42,5 +42,3 @@ Condensé de mes lectures sur le développement web.
 * Optimisation des images (à venir)
 
 ###Outils
-
-http://pastebin.com/MPATNwgZ
