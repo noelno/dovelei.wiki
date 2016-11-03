@@ -1,3 +1,5 @@
+Notes de la playlist de Grafikart : https://www.youtube.com/playlist?list=PLjwdMgw5TTLVzD9Jq_WBd1crqDwXRn4cw
+
 ## Console
 Cf onglet 'Console' dans l'inspecteur.  
 Pour effacer le contenu de la console cliquer sur le bouton ressemblant à un panneau "Stationnement interdit"
