@@ -33,7 +33,7 @@ Notes de lectures sur le développement web.
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
 
 ####JS
-* Bases (à venir)
+* [[Bases|Vanilla-JS]]
 * Node.js
 * Angular JS (à venir)
 * Ionic (à venir)
