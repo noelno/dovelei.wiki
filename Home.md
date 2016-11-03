@@ -1,6 +1,6 @@
 # Dovelei.
 
-Condensé de mes lectures sur le développement web.  
+Notes de lectures sur le développement web.  
 ("à venir" = en cours d'étude ou de rédaction, pas pour tout de suite donc.)
 
 ##Sommaire
