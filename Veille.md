@@ -33,5 +33,3 @@ Personnes à suivre sur les réseaux sociaux
 * Mathieu Nebra
 
 + labnol.org  
-+ http://pastebin.com/Ju2vbVsy
-+ http://pastebin.com/fjxqRNk8
