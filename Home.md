@@ -34,6 +34,7 @@ Notes de lectures sur le développement web.
 
 ####JS
 * [[Bases|Vanilla-JS]]
+* jQuery
 * Node.js
 * Angular.js (à venir)
 * Ionic (à venir)
