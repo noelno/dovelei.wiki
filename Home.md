@@ -35,7 +35,7 @@ Notes de lectures sur le développement web.
 ####JS
 * [[Bases|Vanilla-JS]]
 * Node.js
-* Angular JS (à venir)
+* Angular.js (à venir)
 * Ionic (à venir)
 
 ###Méthodologie
