@@ -1,5 +1,6 @@
 ## Console Chrome
-Cf onglet 'Console' dans l'inspecteur. Pour effacer le contenu de la console cliquer sur le bouton ressemblant à un panneau "Stationnement interdit"
+Cf onglet 'Console' dans l'inspecteur.  
+Pour effacer le contenu de la console cliquer sur le bouton ressemblant à un panneau "Stationnement interdit"
 
 ## Variables
 Le mot-clé `var` est fortement recommandé à l'initialisation d'une nouvelle variable mais pas obligatoire  
