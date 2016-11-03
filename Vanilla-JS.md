@@ -1,4 +1,4 @@
-## Console Chrome
+## Console
 Cf onglet 'Console' dans l'inspecteur.  
 Pour effacer le contenu de la console cliquer sur le bouton ressemblant à un panneau "Stationnement interdit"
 
