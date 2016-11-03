@@ -33,7 +33,8 @@ Condensé de mes lectures sur le développement web.
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
 
 ####JS
-* Concepts de base (à venir)
+* Bases (à venir)
+* AJAX
 * Angular JS (à venir)
 * Ionic (à venir)
 
