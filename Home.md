@@ -34,7 +34,7 @@ Notes de lectures sur le développement web.
 
 ####JS
 * Bases (à venir)
-* AJAX
+* Node.js
 * Angular JS (à venir)
 * Ionic (à venir)
 
