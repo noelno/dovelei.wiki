@@ -16,4 +16,6 @@ L'opposé des points positifs de Coda
 
 ##Brackets
 + Vue fractionnée
++ Vérification en direct des url
++ Inspecteur
 - Rafraîchit la page avec le raccourci Ctrl, et perd l'historique des modifications
