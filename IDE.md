@@ -15,6 +15,7 @@ L'opposé des points positifs de Coda
 - Messages intempestifs dans la version gratuite
 
 ##Brackets
++ Plugins
 + Vue fractionnée
 + Vérification en direct des url
 + Inspecteur
