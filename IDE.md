@@ -13,3 +13,7 @@ L'opposé des points positifs de Coda
 + Plugins
 - Pas de connexion à un serveur distant
 - Messages intempestifs dans la version gratuite
+
+##Brackets
++ Vue fractionnée
+- Rafraîchit la page avec le raccourci Ctrl, et perd l'historique des modifications
