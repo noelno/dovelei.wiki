@@ -3,7 +3,7 @@
 + Fonctionne en TLS contrairement à Dreamweaver
 + Système de navigation dans les fichiers ultra simple
 + Plugins
-+ Affiche la parenthèse ouvrante
++ Signale quelle parenthèse va avec la parenthèse séléctionnée
 + / - Payant mais licence à vie à un coût raisonnable (99$)
 
 ##Dreamweaver
