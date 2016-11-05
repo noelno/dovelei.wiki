@@ -1,0 +1,1 @@
+Les transitions sont annulées lors d'un changement de display
