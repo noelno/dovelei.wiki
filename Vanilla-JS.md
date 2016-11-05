@@ -206,4 +206,5 @@ Pour les éléments select
 `element.blur()` // retire le focus.  
 Ces actions se déclenchent automatiquement quand l’utilisateur clique dans un élément interactif ou navigue dessus grâce à tab  
 
-`document.addEventListener(‘DOMContentLoaded’, function(){ // })` // se déclenche quand la page a terminé de charger
+`document.addEventListener(‘DOMContentLoaded’, function(){ // })` // se déclenche quand la page a terminé de charger  
+`element.getAttribute( nomAttribut )` // récupère la valeur de l'attribut de l'élément  
