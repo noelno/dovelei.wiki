@@ -211,3 +211,5 @@ Ces actions se déclenchent automatiquement quand l’utilisateur clique dans un
 
 `document.addEventListener(‘DOMContentLoaded’, function(){ // })` // se déclenche quand la page a terminé de charger  
 `element.getAttribute( nomAttribut )` // récupère la valeur de l'attribut de l'élément  
+
+Note : lorsque plusieurs instructions qui modifient le DOM se suivent, le navigateur les exécute en même temps plutôt que séquentiellement. Pour contourner ce comportement, il est possible de le forcer à prendre en compte les modifications, par exemple en lui demandant la taille d'un élément (`element.offsetWidth`).
