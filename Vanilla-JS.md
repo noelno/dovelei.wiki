@@ -39,6 +39,8 @@ Les fonctions qui ne retournent aucune valeur (pas de mot-clé `return`) retourn
 *         la paire de parenthèses suivant le mot-clé 'function' correspond à la signature de la fonction, et contient la liste de paramètres
 *         et la deuxième paire de parenthèses (après le }) correspond aux parenthèses d'appel de la fonction, et contient la liste d'arguments
 
+On peut simuler le comportement du mot-clé `continue` en faisant un `return false` dans une condition.
+
 ## Hoisting
 L'exécution du JS ne se fait pas exactement de haut en bas. L'interpréteur exécute d'abord les déclarations de fonctions et de variables, puis exécute le reste.  
 Ce qui explique comment une fonction déclarée hors d'une variable peut être appelée au-dessus du bloc de déclaration sans planter.  
