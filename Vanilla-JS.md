@@ -136,6 +136,7 @@ Objet `Document` représente la page HTML sous forme d'arbre de nœuds.
 `document.getElementByClassName()` / `document.getElementByTagName()` (element)  
 `document.querySelector( selecteurCSS )` // le premier. Fonctionne avec tous les sélécteurs CSS  
 `document.querySelectorAll( selecteurCSS )` // tous, dans un tableau  
+Note : il est aussi possible de ne rechercher que dans un élément en particulier : `element.querySelector()` et `element.querySelectorAll()`  
 `document.body`  
 
 `element.className` : toutes les classes de l'élément séléctionné dans un seul champ  
