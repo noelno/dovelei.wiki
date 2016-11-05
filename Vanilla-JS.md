@@ -2,7 +2,8 @@ Notes de la playlist de Grafikart : https://www.youtube.com/playlist?list=PLjwdM
 
 ## Console
 Cf onglet 'Console' dans l'inspecteur.  
-Pour effacer le contenu de la console cliquer sur le bouton ressemblant à un panneau "Stationnement interdit"
+Pour effacer le contenu de la console cliquer sur le bouton ressemblant à un panneau "Stationnement interdit"  
+Le mot-clé `debugger` fait un point d'arrêt dans la console
 
 ## Variables
 Le mot-clé `var` est fortement recommandé à l'initialisation d'une nouvelle variable mais pas obligatoire  
