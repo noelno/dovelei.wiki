@@ -44,8 +44,11 @@ Notes de lectures sur le développement web.
 * Objet (à venir)
 * Laravel
 
+####Ruby
+
 ###Méthodologie
 * Conventions d'écriture (à venir)
 * Optimisation des images (à venir)
 
+###Outils
 ###Outils
