@@ -39,6 +39,11 @@ Notes de lectures sur le développement web.
 * Angular.js (à venir)
 * Ionic (à venir)
 
+####PHP
+* Bases (à venir)
+* Objet (à venir)
+* Laravel
+
 ###Méthodologie
 * Conventions d'écriture (à venir)
 * Optimisation des images (à venir)
