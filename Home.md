@@ -40,7 +40,6 @@ Notes de lectures sur le développement web.
 * Ionic (à venir)
 
 ####PHP
-* Bases (à venir)
 * Objet (à venir)
 * Laravel
 
