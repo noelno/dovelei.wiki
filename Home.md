@@ -50,4 +50,3 @@ Notes de lectures sur le développement web.
 * Optimisation des images (à venir)
 
 ###Outils
-###Outils
