@@ -5,7 +5,7 @@ Pas d'identifiants ou de `!important`.
 * Reset (framework ou personnalisé)
 * Taille de la titraille
 * Polices
-* Arrière-plan
+* Arrière-plan  
 Conseil : mettre une autre couleur d'arrière-plan que le blanc, travailler sur du blanc peut vous faire louper des trucs.
 
 II. Layout
