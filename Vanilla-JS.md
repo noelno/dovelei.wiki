@@ -77,6 +77,22 @@ On peut créer l'équivalent des méthodes statiques en ajoutant une méthode di
 	 return moyenne;
     }
 
+##Try catch
+La capture d'erreur permet de ne pas interrompre l'exécution de l'application en cas d'erreur.
+
+    try { //code sensible } catch(e) { // alternative } finally { //code s'exécutant quoi qu'il arrive }
+
+`catch` prend en paramètre l'erreur.
+`finally` est surtout utile quand on ne veut pas capturer l'erreur mais que l'on veut quand même pouvoir exécuter quelque chose après l'erreur
+
+On peut aussi créer ses propres objets erreur et les renvoyer quand la valeur d'une saisie n'est pas conforme à une condition avec la syntaxe `throw new Error(String)` ou dérivés de l'objet `Error` (`TypeError`...)
+ 
+Les `try...catch...finally` sont imbriquables. Si une erreur n'est pas capturée dans un `try` enfant, l'erreur remonte au `try...catch` parent, et donc le `catch` du parent est exécuté.
+
+Utile pour :
+* donner des indications précises aux utilisateurs de votre librairie.
+* proposer des alternatives à des risques précis.
+
 ## Window
 Les variables initialisées sont des propriétés de l'objet `window`.  
 En déclarant deux variables de même nom dans des fichiers .js différents, on prend le risque que l'une écrase l'autre. Pour contourner ce problème on peut écrire des IIFE, qui créent un contexte isolé de `window`.  
