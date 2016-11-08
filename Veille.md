@@ -2,10 +2,11 @@
 Ici je liste les médias en cours de lecture ou que je projette de lire prochainement, ainsi que les concepts à étudier.
 
 ##En cours
+* Playlist JS de Grafikart : https://www.youtube.com/playlist?list=PLjwdMgw5TTLVzD9Jq_WBd1crqDwXRn4cw
+
+##Prochainement
 * _SMACSS_, de Jonathan Snook
 * _Intégration web_, de Corinne Schillinger
-
-## Prochainement
 * _La dette technique_, de Bastien Jaillot
 
 #Veille
