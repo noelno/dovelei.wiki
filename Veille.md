@@ -17,6 +17,7 @@ Blogs Web et Design :
 * https://blog.goetter.fr/
 * http://www.alsacreations.com/
 * http://www.marieguillaumet.fr
+* http://lea.verou.me/
 
 Tutos vidéos
 * https://www.grafikart.fr/
