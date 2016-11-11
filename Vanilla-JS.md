@@ -238,8 +238,8 @@ Cf. Réseau dans l'inspecteur pour voir les données transmises par le navigateu
 Objet `XMLHttpRequest`  
 Cf. Ajax Premiers pas  
 
-Console : filtre XHR  
-Ajax : code prêt à l'usage pour créer un objet XMLHttpRequest. Beaucoup de fallbacks.  
+Console : filtre XHR.  
+Code prêt à l'usage pour créer un objet XMLHttpRequest : https://jsfiddle.net/wqamqoj2/  
 
 `httpRequest.open(GET ou POST, page, async ?)` //ouvre une requête  
 `httpRequest.send(//paramètres POST si nécessaire)` //envoie la requête  
