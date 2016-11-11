@@ -233,13 +233,13 @@ Note : lorsque plusieurs instructions qui modifient le DOM se suivent, le naviga
 
 ##AJAX
 
-**AJAX **: méthode, technique d'appel d'une page en JS, récupération de données, affichage des données  
+**AJAX** : méthode, technique d'appel d'une page en JS, récupération de données, affichage des données  
 Cf. Réseau dans l'inspecteur pour voir les données transmises par le navigateur  
 Objet `XMLHttpRequest`  
 Cf. Ajax Premiers pas  
 
 Console : filtre XHR  
-**Ajax** : code prêt à l'usage pour créer un objet XMLHttpRequest. Beaucoup de fallbacks.  
+Ajax : code prêt à l'usage pour créer un objet XMLHttpRequest. Beaucoup de fallbacks.  
 
 `httpRequest.open(GET ou POST, page, async ?)` //ouvre une requête  
 `httpRequest.send(//paramètres POST si nécessaire)` //envoie la requête  
