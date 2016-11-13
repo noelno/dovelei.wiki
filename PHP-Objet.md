@@ -44,9 +44,9 @@ Passage des objets par référence
 Possibilité de paramètre par défaut ( `function nomFonction($variable = null)` )  
 
 ## Visibilité des propriétés et méthodes
-**Public** : accessible de dedans et de dehors
-**Private** : accessible uniquement de l'intérieur (ou de l'extérieur avec une nouvelle fonction `get*()` qui retourne `$this->*`
-**Protected** : accessible de l'intérieur et par les classes héritières
+**Public** : accessible de dedans et de dehors  
+**Private** : accessible uniquement de l'intérieur (ou de l'extérieur avec une nouvelle fonction `get*()` qui retourne `$this->*`  
+**Protected** : accessible de l'intérieur et par les classes héritières  
 
 Pour qu'une variable soit interprétée dans une chaîne de caractère, les mettre entre `{}`
 
