@@ -75,7 +75,7 @@ Si pas besoin d'instance. Mot-clé `static` sur la propriété ou la méthode
 ## Héritage
 Mot-clé `extends`
 
-	class Archer enxtends Personnage{}
+	class Archer extends Personnage{}
 
 L'héritage offre les possibilités suivantes :
 * Propriétés supplémentaires par-rapport à la classe parente
