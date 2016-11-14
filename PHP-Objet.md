@@ -67,7 +67,7 @@ Documenter progressivement.
 ## Méthodes statiques
 Si pas besoin d'instance. Mot-clé `static` sur la propriété ou la méthode  
 `Classe::methode()`  
-`self::$propriete;` //fait appel à une propriété dans la définition de la classe (dollar obligatoire pour ne pas les confondre avec les constantes)  
-`self::methode();` //fait appel à une méthode dans la définition de la classe  
-`private static const NOM_CONSTANTE;` //déclaration de propriété constante  
-`self::propriete;` //fait appel à une propriété constante dans l'instance de classe  
+`self::$propriete;` //fait appel à une propriété statique dans la définition de la classe (dollar obligatoire pour ne pas les confondre avec les constantes) ; self fait référence au nom de la classe
+`self::methode();` //fait appel à une méthode statique dans la définition de la classe  
+`private static const NOM_CONSTANTE;` //déclaration de propriété constante statique 
+`self::propriete;` //fait appel à une propriété constante statique dans l'instance de classe  
