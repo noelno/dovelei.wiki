@@ -71,3 +71,14 @@ Si pas besoin d'instance. Mot-clé `static` sur la propriété ou la méthode
 `self::methode();` //fait appel à une méthode statique dans la définition de la classe  
 `private static const NOM_CONSTANTE;` //déclaration de propriété constante statique 
 `self::propriete;` //fait appel à une propriété constante statique dans l'instance de classe  
+
+## Héritage
+Mot-clé `extends`
+
+	class Archer enxtends Personnage{}
+
+L'héritage offre les possibilités suivantes :
+* Propriétés supplémentaires par-rapport à la classe parente
+* Redéfinition des propriétés parentes (si `public` ou `protected`, en `private` les deux propriétés cohabitent)
+* Redéfinition des méthodes (en conservant la même signature)
+* `parent::nomMethode()` //Appeler la méthode parente dans la classe héritière 
