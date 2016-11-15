@@ -83,17 +83,6 @@ L'héritage offre les possibilités suivantes :
 * Redéfinition des méthodes (en conservant la même signature)
 * `parent::nomMethode()` //Appeler la méthode parente dans la classe héritière 
 
-
-
-## Héritage
-Mot-clé extends
-
-class Archer enxtends Personnage{}
-Propriétés supplémentaires
-Redéfinition des propriétés parentes (si public ou protected, en private les deux propriétés cohabitent)
-Redéfinition des méthodes
-parent::nomMethode() //Appeler la méthode parente dans la classe héritière 
-
 ## Autoloading
 Permet de charger automatiquement une classe quand on fait un new, sans avoir besoin de faire explicitement un require.
 
