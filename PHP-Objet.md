@@ -84,7 +84,7 @@ L'héritage offre les possibilités suivantes :
 * `parent::nomMethode()` //Appeler la méthode parente dans la classe héritière 
 
 ## Autoloading
-Permet de charger automatiquement une classe quand on fait un new, sans avoir besoin de faire explicitement un require.
+Permet de charger automatiquement une classe quand on fait un `new`, sans avoir besoin de faire explicitement un `require`.
 
 	Class Autoloader{
 		static function register(){
