@@ -82,3 +82,62 @@ L'héritage offre les possibilités suivantes :
 * Redéfinition des propriétés parentes (si `public` ou `protected`, en `private` les deux propriétés cohabitent)
 * Redéfinition des méthodes (en conservant la même signature)
 * `parent::nomMethode()` //Appeler la méthode parente dans la classe héritière 
+
+
+
+## Héritage
+Mot-clé extends
+
+class Archer enxtends Personnage{}
+Propriétés supplémentaires
+Redéfinition des propriétés parentes (si public ou protected, en private les deux propriétés cohabitent)
+Redéfinition des méthodes
+parent::nomMethode() //Appeler la méthode parente dans la classe héritière 
+
+## Autoloading
+Permet de charger automatiquement une classe quand on fait un new, sans avoir besoin de faire explicitement un require.
+
+	Class Autoloader{
+		static function register(){
+			spl_autoload_register(array(__CLASS__, 'autoload'));
+		}
+		static function autoload($class_name){
+			require 'class/' . $class_name . '.php';
+		}
+	}
+
+Pour charger l'autoload : 
+
+	require 'class/Autoloader.php';
+	Autoloader::register();
+	$merlin = new Personnage(); //la classe personnage sera chargée automatiquement
+
+##Namespace
+
+Deux classes ne peuvent avoir le même nom (conflits)  
+La solution : les namespaces (équivalent du package en Java)  
+`namespace Tutoriel;` // la classe déclarée après est dans le namespace Tutoriel  
+`... extends \nomNamespace\nomClasse` //chemin d'une classe dans un autre namespace  
+Le nom de la classe récupérée automatiquement dans l'autoloader contient aussi le chemin du namespace, ce qui posera problème pour le `require` si les fichiers de classe ne sont pas dans un répertoire `/nomNamespace` (il va confondre le chemin du namespace avec l'emplacement physique du fichier.)  
+Penser à utiliser `str_replace` dans la fonction d'autoload pour virer le chemin du namespace avant l'inclusion :  
+
+	static function autoload($class){
+		$class = str_replace(__NAMESPACE__ . '\\' , '',$class); //retire le chemin du namespace ainsi que son antislash final
+		$class = str_replace(__NAMESPACE__ . '\\' , '/',$class); //remplace les antislashes par des slashes /
+		require 'class/' . $class_name . '.php';
+	}
+
+Ce code ne fonctionne que si vous précédez la déclaration de la classe d'une déclaration du namespace à utiliser (`__NAMESPACE__` vaut le namespace utilisé)  
+
+On peut rendre cette fonction encore plus spécifique, en ajoutant comme condition que la classe doit appartenir à un namespace particulier pour charger :
+
+	static function autoload($class){
+		if(strpos($class, __NAMESPACE__ . '\\') === 0){//si la classe appartient au namespace utilisé par mon Autoload
+			$class = str_replace(__NAMESPACE__ . '\\' , '',$class); //retire le chemin du namespace ainsi que son antislash final
+			$class = str_replace(__NAMESPACE__ . '\\' , '/',$class); //remplace les antislashes par des slashes /
+			require 'class/' . $class_name . '.php';
+		}
+	}
+
+Dans un fichier .php on peut écrire `$merlin = new \chemin\du\namespace\Personnage();` ou `\chemin\du\namespace\Personnage::methodeStatique();` pour qu'il trouve la classe dans un autre namespace. Mais il est plus simple de spécifier en début de fichier quelle classe de quel namespace utiliser par défaut, grâce à l'instruction `use \chemin\du\namespace\nomClasse;`  
+Pour continuer à utiliser les classes générales de PHP (par exemple `Date`), on fera précéder le le nom de la classe par un antislash : `$date = new \Date();`
