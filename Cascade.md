@@ -1,21 +1,21 @@
 #Priorisation des règles CSS 
 
-Le **parseur** est un outil d'analyse du navigateur, qui lui permet notamment de parcourir et de vérifier chacun des éléments HTML, et de lui attribuer le traitement suivant : 
+Le **parseur** est un outil d'analyse du navigateur, qui lui permet notamment de parcourir, de vérifier chacun des éléments HTML, et de leur attribuer le traitement suivant : 
 
 ##I. Récupérer toutes les règles CSS en filtrant par type de composant
 
-Le composant est le dernier sélecteur d'une règle CSS. Par exemple pour la règle `div ul .nouveau { ... }`, les sélecteurs sont `div ul .nouveau` et le composant est `.nouveau`.
+Le **composant** est le dernier sélecteur d'une règle CSS. Par exemple pour la règle `div ul .nouveau { ... }`, les sélecteurs sont `div ul .nouveau` et le composant est `.nouveau`.
 
 Le parseur parcourt toutes les feuilles CSS dans l'ordre suivant : 
-  * les fichiers CSS auteur externes liés via la balise <link> ou la règle @import
-  * les styles auteur inclus dans les balises <style></style>
-  * les styles auteur « en-ligne » inclus dans l'attribut style des balises
-  * la feuille de style utilisateur
-  * la feuille de style par défaut du navigateur
+  * les fichiers CSS auteur externes liés via la balise `<link>` ou la règle `@import`
+  * les styles auteur inclus dans les balises `<style></style>`
+  * les styles auteur « en-ligne » inclus dans l'attribut `style` des balises
+  * la [[feuille de style utilisateur|http://blog.webnaute.net/2003/11/06/CSS-utilisateur/]], installable dans les binaries du navigateur par l'utilisateur
+  * la feuille de style par défaut du navigateur, installée par défaut ([[IE|http://www.iecss.com/]], [[Firefox|http://hg.mozilla.org/mozilla-central/file/tip/layout/style/res/html.css]], [[Webkit|http://trac.webkit.org/browser/trunk/Source/WebCore/css/html.css]]...)
 
 Puis il récupère automatiquement : 
-  * toutes les règles dont le composant cible le bon élément (div, a, p...)
-  * toutes les règles universelles (*, [attribut=valeur]...). 
+  * toutes les règles dont le composant cible le bon élément (`div`, `a`, `p`...)
+  * toutes les règles universelles (`*`, `[attribut=valeur]`...). 
 
 Par contre il ignore automatiquement : 
   * les règles dont le composant est un identifiant, si l'élément n'a pas d'attribut `id`
@@ -27,13 +27,13 @@ Ce procédé permet d'optimiser le temps de _parsing_, en réduisant le nombre d
 
 Le parseur analyse chaque règle en lisant les morceaux des sélecteurs de droite à gauche, ce qui lui permet de savoir plus rapidement si l'élément est ciblé qu'en procédant de gauche à droite.
 
-Par exemple pour un élément `<div><p class="last"></p></div>`, le sélecteur `article p .last` sera analysé de droite à gauche, en commençant par .last et en remontant dans l'arbre du DOM, jusqu'à ce qu'il analyse `article` et s'aperçoive que le sélecteur ne correspond pas à l'élément.
+Par exemple pour un élément `<div><p class="last"></p></div>`, le sélecteur `article p .last` sera analysé de droite à gauche, en commençant par `.last` et en remontant dans l'arbre du DOM, jusqu'à ce qu'il analyse `article` et s'aperçoive que le sélecteur ne correspond pas à l'élément.
 
 ##III. Trier les règles par poids
 
-Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive systématiquement que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément, car toute propriété a une valeur par défaut, précisée dans les spécifications CSS.
+Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément. De plus toute propriété a une valeur par défaut, précisée dans les spécifications CSS.
 
-Pour déterminer quelle règle est prioritaire, on se base en priorité sur :
+Pour déterminer quelle règle est prioritaire, on se base sur :
   * en cas d'héritage, la règle dont le sélecteur porte sur l'élément le plus proche possible de l'élément cible est prioritaire, même si un ancêtre a une règle avec la valeur !important ([demo](https://jsfiddle.net/noelno/Lrd6ptwp/))
   * la présence de la valeur !important dans l'une de ces règles : la propriété ayant pour valeur !important est prioritaire sur celles de toutes les autres règles ([demo](https://jsfiddle.net/noelno/6f8on1vz/))
   * le [poids des sélecteurs](http://iamvdo.me/blog/ce-que-vous-avez-toujours-voulu-savoir-sur-css#specificite-des-selecteurs) de la règle : les styles en ligne ont priorité sur les id, qui ont la priorité sur les classes, qui elles ont la priorité sur les éléments. ([demo](https://jsfiddle.net/noelno/6f8on1vz/2/))
@@ -54,7 +54,7 @@ La cascade se fait dans l'ordre suivant :
   * styles importants de l'auteur du site
   * styles importants de l'utilisateur
 
-Pour deux règles de même poids, l'une dans la feuille du navigateur, l'autre dans le style de l'auteur du site, celles de l'auteur l'emporte car apparaissant après.
+Pour deux règles de même poids, l'une dans la feuille du navigateur, l'autre dans le style de l'auteur du site, celles de l'auteur l'emportent car apparaissant après.
 
 #Recommandations
 
