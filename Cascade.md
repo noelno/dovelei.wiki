@@ -27,7 +27,9 @@ Ce procédé permet d'optimiser le temps de _parsing_, en réduisant le nombre d
 
 Le parseur analyse chaque règle en lisant les morceaux des sélecteurs de droite à gauche, ce qui lui permet de savoir plus rapidement si l'élément est ciblé qu'en procédant de gauche à droite.
 
-Par exemple pour un élément `<div><p class="last"></p></div>`, le sélecteur `article p .last` sera analysé de droite à gauche, en commençant par `.last` et en remontant dans l'arbre du DOM, jusqu'à ce qu'il analyse `article` et s'aperçoive que le sélecteur ne correspond pas à l'élément.
+Par exemple pour un élément `<p class="last"></p>` imbriqué dans plusieurs div dont une div ancêtre d'id `home`, le sélecteur `#home div article .last` sera analysé de droite à gauche, en commençant par `.last` et en remontant dans l'arbre du DOM, jusqu'à ce qu'il analyse `article` et s'aperçoive que le sélecteur ne correspond pas à l'élément. 
+
+Si le parseur lisait de gauche à droite, il aurait à analyser plus de mots pour se rendre compte que le sélécteur ne convient pas. Par exemple il analyserait `#home div article .first` jusqu'au `.first`.
 
 ##III. Trier les règles par poids
 
