@@ -1,7 +1,25 @@
-Eléments “block” (block level) = rendu de type block => sont inscrits dans un contexte de formatage block  
-Eléments “inline” (inline level) = rendu de type inline => sont inscrits dans un contexte de formatage inline
+# Vocabulaire
+En CSS on apprend assez rapidement que les éléments prennent leur dimension par-rapport à leur élément bloc parent. La définition exacte serait plutôt que ces éléments prennent leur dimension par-rapport à leur premier ancêtre ayant un **contexte de formatage bloc**. La différence étant que ce n'est pas l'élément lui-même qui est de niveau bloc mais son mode de rendu. 
 
-Le **contexte de formatage de bloc** est généré lorsqu'au moins une des propriétés suivantes est appliquée au bloc parent :
+En effet en HTML4 on avait deux catégories d'éléments : les éléments de **niveau inline** (éléments pouvant apparaître dans un flux de texte, par exemple `<b>`, `<i>`, `<img>`...) et les éléments de **niveau block**.  
+En CSS on a des modes de rendu qui pour la plupart peuvent être regroupés dans deux catégories : les **rendus block** et assimilés, et les **rendus inline** et assimilés. Ces modes de rendus créent un **contexte de formatage**, dans lequel les éléments enfants viennent s'inscrire d'une façon différente si ce contexte est de type bloc ou de type inline.
+
+Avant HTML5 il était donc courant de faire le raccourci suivant :   
+
+Eléments “block” (_block level_) => rendu de type block => contexte de formatage block  
+Eléments “inline” (_inline level_) => rendu de type inline => contexte de formatage inline
+
+Mais c'était uniquement vrai par défaut, tant que l'on ne modifiait pas les valeurs des propriétés `display`, `float`, `position` et `overflow` ciblant ces éléments. 
+
+Aujourd'hui en HTML5 le modèle "Elements blocs" et "Elements inline" n'est plus appliqué (cf. [[Organisation des éléments|Organisation-des-éléments]]), ce qui évite désormais la confusion niveau et mode de rendu, et s'inscrit dans le principe de la séparation du contenu (HTML) et de la présentation (CSS).
+
+# Générer un contexte de formatage bloc
+
+Un contexte de formatage est crée par l'utilisation de certaines valeurs de
+_display_ sur le bloc parent : `inline-block`, `table-cell`, `table-caption`, `table` (indirectement via création d’un élément anonyme `table-cell`), mais pas `block` contrairement à ce que l'on pourrait penser.
+
+
+n'est pas la seule propriété pouvant créer un contexte de formatage spécifique :
 
     float: left ou float: right
     position : absolute
