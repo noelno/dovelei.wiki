@@ -6,7 +6,7 @@ Dans le code HTML il arrive bien souvent que des éléments se superposent. On p
 
 Le bas de la pile est le plus éloigné de l'utilisateur, juste avant le fond (**canvas**). Le haut de la pile est la plus en avant. Plus la valeur de l'indice z d'un élément est élevée, plus l'élément est en haut de la pile. 
  
-L'ordre d'empilement des éléments est défini dans les spécifications. Pour chaque élément s'affiche d'abord sa couleur d'arrière-plan (`background-color`), puis son image d'arrière-plan (`background-image`) et enfin ses bordures. Dans le cas des éléments de rendu `table`, s'affiche dans l'ordre le fond du `table`, puis celui des table-column-group`, des `table-column`, des `table-row-group`, des `table-row` et des `table-cell` (de la racine aux enfants), et à la fin les bordures de `table`.
+L'ordre d'empilement des éléments est défini dans les spécifications. Pour chaque élément s'affiche d'abord sa couleur d'arrière-plan (`background-color`), puis son image d'arrière-plan (`background-image`) et enfin ses bordures. Dans le cas des éléments de rendu `table`, s'affiche dans l'ordre le fond du `table`, puis celui des `table-column-group`, des `table-column`, des `table-row-group`, des `table-row` et des `table-cell` (de la racine aux enfants), et à la fin les bordures de `table`.
 
 #Ordre d'empilement
 Tous les éléments dans un contexte d'empilement se superposent dans cet ordre (fond puis bordures, dans l'ordre du DOM par défaut) :
