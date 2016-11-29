@@ -1,5 +1,5 @@
 #tl;dr
-Selon l'ordre d'apparition dans le HTML mais surtout selon l'utilisation de certaines propriétés CSS (qui sont loin de se limiter à `z-index` !), des contextes d'empilement peuvent être crées et changer l'étendue de la valeur z-index, ce qui peut provoquer des résultats déroutants pour ceux qui ne connaissent pas le principe du contexte d'empilement en HTML.
+Selon l'ordre d'apparition dans le HTML mais surtout selon l'utilisation de certaines propriétés CSS (qui sont loin de se limiter à `z-index` !), des contextes d'empilement peuvent être crées et changer l'étendue de la valeur `z-index`, ce qui peut provoquer des résultats déroutants pour ceux qui ne connaissent pas le principe du contexte d'empilement en HTML.
 
 #Empilement
 Dans le code HTML il arrive bien souvent que des éléments se superposent. On parle d'**empilement** des éléments. Ces éléments s'affichent selon un ordre bien défini, généralement de la racine `<html>` aux descendants.  
