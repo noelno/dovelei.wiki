@@ -8,10 +8,7 @@ Notes de lectures sur le développement web.
 ###Vocabulaire
 * [[Historique des éléments HTML 1 à 5|Historique-des-éléments]]
 * [[Organisation des éléments HTML 4 et 5|Organisation-des-éléments]]
-* Deck Anki "HTML5 sémantique" (à venir)
-* Deck Anki "API DOM" (à venir)
-* Deck Anki "CSS" (à venir)
-* Deck Anki "JS événements" (à venir)
+* Deck Anki "Dev" (à venir)
 
 ###Concepts
 ####HTML
