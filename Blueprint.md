@@ -7,6 +7,7 @@
 ####Bases du langage
 * Procédural
 * Orienté Objet
+* PHP7
 
 ####Framework (au choix)
 * **Laravel**
@@ -20,6 +21,14 @@
 * Drupal
 * Joomla
 * Moodle
+
+####Workflow
+* **Xdebug**
+* **Composer**
+* Homestead
+
+###HTML
+* Foundation
 
 ##Concepts
 * Modèle-Vue-Contrôleur
