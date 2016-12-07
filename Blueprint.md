@@ -1,18 +1,14 @@
-#Blueprint
+#Sommaire
 
-Tout un programme. Vingt heures par semaine.
+##Stack
 
-##Sommaire
+###PHP
 
-###Stack
-
-####PHP
-
-#####Bases du langage
+####Bases du langage
 * Procédural
 * Orienté Objet
 
-#####Framework (au choix)
+####Framework (au choix)
 * **Laravel**
 * Symfony
 * CodeIgniter
@@ -25,7 +21,7 @@ Tout un programme. Vingt heures par semaine.
 * Joomla
 * Moodle
 
-###Concepts
+##Concepts
 * Modèle-Vue-Contrôleur
 * API REST
 * 
