@@ -5,15 +5,16 @@
 ###PHP
 
 ####Bases du langage
-* Procédural
-* Orienté Objet
-* PHP7
+* **Procédural**
+* **Orienté Objet**
+* **PHP7**
 
 ####Framework (au choix)
 * **Laravel**
-* Symfony
+* Symfony2
 * CodeIgniter
 * CakePHP
+* Slim Framework
 
 ####CMS (au choix)
 * **Wordpress**
@@ -25,7 +26,7 @@
 ####Workflow
 * **Xdebug**
 * **Composer**
-* Homestead
+* **PHPunit**
 
 ###HTML
 * Foundation
@@ -33,4 +34,3 @@
 ##Concepts
 * Modèle-Vue-Contrôleur
 * API REST
-* 
