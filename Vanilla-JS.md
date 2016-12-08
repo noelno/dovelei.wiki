@@ -239,7 +239,7 @@ Objet `XMLHttpRequest`
 Cf. "Ajax Premiers pas" sur MDN
 
 Console : filtre XHR.  
-Code prêt à l'usage pour créer un objet XMLHttpRequest : https://jsfiddle.net/wqamqoj2/  
+Code prêt à l'usage pour créer un objet XMLHttpRequest compatible avec les anciens navigateurs : https://jsfiddle.net/wqamqoj2/  
 
 `httpRequest.open(GET ou POST, page, async ?)` //ouvre une requête  
 `httpRequest.send(//paramètres POST si nécessaire)` //envoie la requête  
