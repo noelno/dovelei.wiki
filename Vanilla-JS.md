@@ -236,7 +236,7 @@ Note : lorsque plusieurs instructions qui modifient le DOM se suivent, le naviga
 **AJAX** : méthode, technique d'appel d'une page en JS, récupération de données, affichage des données  
 Cf. Réseau dans l'inspecteur pour voir les données transmises par le navigateur  
 Objet `XMLHttpRequest`  
-Cf. Ajax Premiers pas  
+Cf. "Ajax Premiers pas" sur MDN
 
 Console : filtre XHR.  
 Code prêt à l'usage pour créer un objet XMLHttpRequest : https://jsfiddle.net/wqamqoj2/  
