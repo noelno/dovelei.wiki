@@ -28,8 +28,20 @@
 * **Composer**
 * **PHPunit**
 
+***
+
 ###HTML
 * Foundation
+
+***
+
+###JavaScript
+
+####Bases
+* **Vanilla JS**
+
+####Bibliothèques
+* Lodash
 
 ##Concepts
 * Modèle-Vue-Contrôleur
