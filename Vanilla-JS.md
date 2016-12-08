@@ -238,7 +238,7 @@ Cf. Réseau dans l'inspecteur pour voir les données transmises par le navigateu
 Objet `XMLHttpRequest`  
 Cf. "Ajax Premiers pas" sur MDN
 
-Console : filtre XHR.  
+Console : filtre XHR dans l'onglet "Réseaux".  
 Code prêt à l'usage pour créer un objet XMLHttpRequest compatible avec les anciens navigateurs : https://jsfiddle.net/wqamqoj2/  
 
 `httpRequest.open(GET ou POST, page, async ?)` //ouvre une requête  
