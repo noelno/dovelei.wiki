@@ -238,13 +238,14 @@ Cf. Réseau dans l'inspecteur pour voir les données transmises par le navigateu
 Objet `XMLHttpRequest`  
 Cf. "Ajax Premiers pas" sur MDN
 
-Console : filtre XHR dans l'onglet "Réseaux".  
+Console : filtre XHR dans l'onglet "Réseaux" => n'affiche que les requêtes AJAX
 Code prêt à l'usage pour créer un objet XMLHttpRequest compatible avec les anciens navigateurs : https://jsfiddle.net/wqamqoj2/  
 
 `httpRequest.open(GET ou POST, page, async ?)` //ouvre une requête  
-`httpRequest.send(//paramètres POST si nécessaire)` //envoie la requête  
-`httpRequest.onreadystatechange` //propriété à laquelle on assigne une fonction  
-`httpRequest.readyState `//retourne un chiffre allant de 0 à 4 selon le statut de la requête (4 étant la fin de la requête)  
+`httpRequest.send(//paramètres POST si nécessaire)` //envoie la requête 
+`httpRequest.readyState `//retourne un chiffre allant de 0 à 4 selon le statut de la requête (4 étant la fin de la requête)   
+`httpRequest.onreadystatechange` //propriété à laquelle on assigne une fonction qui se lancera à chaque changement de readyState
+`httpRequest.responseText` //retourne le texte brut du fichier appelé
 
 **Throttling** : simule une connexion internet à bas débit  
 Interdiction d'appels d'AJAX de domaines externes sauf pour les serveurs embarquant un CORS  
