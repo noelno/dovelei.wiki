@@ -280,5 +280,4 @@ Pour les navigateurs récents, l'objet `FormData` permet de faire la même chose
     data.append('marque', 'Ben & Jerry');//je peux faire autant de append que de valeurs à passer
     httpRequest.send(data);
 
-
-Cette dernière méthode est particulièrement pratique avec les soumissions de formulaires : il suffit de passer le formulaire en paramètre du constructeur de FormData pour que celui-ci récupère en une seule fois toutes les données postées via le formulaire.
+Cette dernière méthode est particulièrement pratique avec les soumissions de formulaires ( `monFormulaire.submit()` ) : il suffit de passer le formulaire en paramètre du constructeur de `FormData` pour que celui-ci récupère en une seule fois toutes les données postées via le formulaire.
