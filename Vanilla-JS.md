@@ -260,6 +260,7 @@ On peut accessoirement envoyer des données :
 * en méthode **GET**, il suffit de communiquer les paramètres dans l'url de la page demandée, dans .open()  
 * en méthode **POST**, les paramètres sont envoyés via la méthode .send, associée à .setRequestHeader() pour que la page cible comprenne quel type de données lui sont envoyés.
 
+Exemple : 
 
     httpRequest.open('POST', '/demo.php', true)
     httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
