@@ -262,20 +262,23 @@ On peut accessoirement envoyer des données :
 
 Exemple : 
 
-    httpRequest.open('POST', '/demo.php', true)
-    httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
-    httpRequest.send("city=Montpellier&nom=Henry")
+    httpRequest.open('POST', '/demo.php', true);
+    httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    httpRequest.send("city=Montpellier&nom=Henry");
 
 La méthode `encodeURIComponent()` permet d'échapper les caractères spéciaux d'une chaîne (`&`, `=`...) avant qu'ils ne soient injectés dans l'url.
 
 Exemple : je dois envoyer un paramètre qui contient un &
 
-    var marque = "Ben & Jerry's"
-    httpRequest.send("marque=" + encodeURIComponent(marque) )
+    var marque = "Ben & Jerry's";
+    httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    httpRequest.send("marque=" + encodeURIComponent(marque) );
 
 Pour les navigateurs récents, l'objet `FormData` permet de faire la même chose plus simplement : 
 
     var data = new FormData();
-    data.append('marque', 'Ben & Jerry');
+    data.append('marque', 'Ben & Jerry');//je peux faire autant de append que de valeurs à passer
+    httpRequest.send(data);
 
 
+Cette dernière méthode est particulièrement pratique avec les soumissions de formulaires : il suffit de passer le formulaire en paramètre du constructeur de FormData pour que celui-ci récupère en une seule fois toutes les données postées via le formulaire.
