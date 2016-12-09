@@ -266,3 +266,5 @@ Exemple :
     httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
     httpRequest.send("city=Montpellier&nom=Henry")
 
+La méthode `encodeURIComponent()` permet de convertir les caractères spéciaux d'une chaîne (`&`, `=`...) avant qu'ils ne soient injectés dans l'url
+
