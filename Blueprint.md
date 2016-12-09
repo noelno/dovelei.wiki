@@ -27,6 +27,7 @@
 * **Xdebug**
 * **Composer**
 * **PHPunit**
+* GrumPHP
 
 ***
 
@@ -39,6 +40,7 @@
 
 ####Bases
 * **Vanilla JS**
+* **ECMAScript 2015** + 2016
 
 ####Bibliothèques
 * Lodash
