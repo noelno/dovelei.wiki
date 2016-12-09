@@ -266,5 +266,16 @@ Exemple :
     httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
     httpRequest.send("city=Montpellier&nom=Henry")
 
-La méthode `encodeURIComponent()` permet de convertir les caractères spéciaux d'une chaîne (`&`, `=`...) avant qu'ils ne soient injectés dans l'url
+La méthode `encodeURIComponent()` permet d'échapper les caractères spéciaux d'une chaîne (`&`, `=`...) avant qu'ils ne soient injectés dans l'url.
+
+Exemple : je dois envoyer un paramètre qui contient un &
+
+    var marque = "Ben & Jerry's"
+    httpRequest.send("marque=" + encodeURIComponent(marque) )
+
+Pour les navigateurs récents, l'objet `FormData` permet de faire la même chose plus simplement : 
+
+    var data = new FormData();
+    data.append('marque', 'Ben & Jerry');
+
 
