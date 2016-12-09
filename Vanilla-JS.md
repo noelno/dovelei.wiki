@@ -244,11 +244,17 @@ Code prêt à l'usage pour créer un objet XMLHttpRequest compatible avec les an
 `httpRequest.open(GET ou POST, page, async ?)` //ouvre une requête  
 `httpRequest.send(//paramètres POST si nécessaire)` //envoie la requête 
 `httpRequest.readyState `//retourne un chiffre allant de 0 à 4 selon le statut de la requête (4 étant la fin de la requête)   
-`httpRequest.onreadystatechange` //propriété à laquelle on assigne une fonction qui se lancera à chaque changement de readyState  
-`httpRequest.responseText` //retourne le texte brut du fichier appelé
+`httpRequest.onreadystatechange` //propriété à laquelle on assigne une fonction qui se lancera à chaque changement de readyState.
+`httpRequest.responseText` //retourne le texte du fichier appelé
 
 **Throttling** : simule une connexion internet à bas débit  
 
 Interdiction d'appels d'AJAX de domaines externes sauf pour les serveurs embarquant un CORS  
 
-Fonctionne avec d'autres formats que le texte brut : HTML, JSON...
+Fonctionne avec d'autres formats que le texte brut : HTML, **JSON**...  
+Il existe un objet JSON qui permet de parser du JSON brut en tableau d'objets : `JSON.parse(httpRequest.responseText)`
+Dans la fonction affectée à `httpRequest.onreadystatechange`, on peut vérifier avant traitement des données reçues que ces données ont justement bien été reçues en regardant le statut : `httpRequest.status` (200 = réussi)
+
+
+
+
