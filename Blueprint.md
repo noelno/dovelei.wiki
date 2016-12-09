@@ -2,6 +2,11 @@
 
 ##Stack
 
+###HTML
+* Foundation
+
+***
+
 ###PHP
 
 ####Bases du langage
@@ -28,11 +33,6 @@
 * **Composer**
 * **PHPunit**
 * GrumPHP
-
-***
-
-###HTML
-* Foundation
 
 ***
 
