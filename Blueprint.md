@@ -11,7 +11,7 @@
 
 ####Framework (au choix)
 * **Laravel**
-* Symfony2
+* **Symfony2**
 * CodeIgniter
 * CakePHP
 * Slim Framework
@@ -43,7 +43,10 @@
 * **ECMAScript 2015** + 2016
 
 ####Bibliothèques
+* jQuery
+* Backbone.js
 * Lodash
+* Socket.io
 
 ##Concepts
 * Modèle-Vue-Contrôleur
