@@ -39,7 +39,7 @@
 ###JavaScript
 
 ####Bases
-* **Vanilla JS**
+* **[[Vanilla JS|vanilla-js]]**
 * **ECMAScript 2015** + 2016
 
 ####Bibliothèques
