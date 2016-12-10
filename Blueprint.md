@@ -2,11 +2,6 @@
 
 ##Stack
 
-###HTML
-* Foundation
-
-***
-
 ###PHP
 
 ####Langage
@@ -47,6 +42,13 @@
 * Backbone.js
 * Lodash
 * Socket.io
+
+***
+
+###HTML
+* Foundation
+
+***
 
 ##Concepts
 * Modèle-Vue-Contrôleur
