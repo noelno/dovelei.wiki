@@ -286,6 +286,15 @@ Si je souhaite réaliser une requête AJAX en synchrone, toutes les instructions
 
 Côté PHP :  
 `$_SERVER['HTTP_X_REQUESTED_WITH'] == 'xmlhttprequest'` //est vrai si une requête Ajax a été envoyée. Nécessite d'envoyer le header `X-Requested-With` dans la requête Ajax via la méthode `.setRequestHeader('X-Requested-With', 'xmlhttprequest')`  
-`echo json_encode($content);` //formate une variable en JSON.  
+`echo json_encode($content);` //formate une variable en JSON. Côté navigateur penser à utiliser `JSON.parse(httpRequest.responseText)` pour convertir le résultat
 header('Content-type: application/json'); //le serveur PHP renvoie un header définissant que le contenu envoyé est du json  
 `http_response_code(400);` //le serveur PHP renvoie un header status de type 400   
+
+Côté JS : 
+`Object.keys($tableau);` //récupère les clés d'un objet dans un tableau. Utile pour itérer sur toutes les propriétés d'un objet : 
+
+    for(var i; i < objet.length; i++){
+        var key = objet[i];
+        echo objet[key]
+    }
+
