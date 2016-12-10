@@ -9,7 +9,7 @@
 
 ###PHP
 
-####Bases du langage
+####Langage
 * **Procédural**
 * **Orienté Objet**
 * **PHP7**
@@ -38,7 +38,7 @@
 
 ###JavaScript
 
-####Bases
+####Langage
 * **[[Vanilla JS|vanilla-js]]**
 * **ECMAScript 2015** + 2016
 
