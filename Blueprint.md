@@ -64,6 +64,7 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 
 ###HTML/CSS
 * API HTML5
+* CSS3
 * Bootstrap
 * Sass
 
@@ -72,3 +73,36 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * Accessibilité
 * Amélioration progressive
 * Dégradation gracieuse
+
+***
+
+###Autres
+
+####Git + Github
+* Gestion des versions
+* Déploiement
+* Gestion des bugs 
+* Documentation
+
+####Bases de données
+* SQL
+* Merise
+* MySQL
+* Maria DB
+* Mongo
+* Redis
+
+####Moteur de recherche
+* ElasticSearch
+
+####Sysadmin
+* Hardware
+* OS Linux
+* Installation et configuration d'un serveur LAMP
+* Shell
+* VIM
+* Virtualisation (Vagrant, Docker)
+* Dépannage réseau
+* Tests de pénétration
+* Dimensionnement
+
