@@ -257,8 +257,8 @@ Dans la fonction affectée à `httpRequest.onreadystatechange`, on peut vérifie
 
 En AJAX, on récupère des données en provenance d'une page web en lui envoyant une requête sous forme de requête GET ou POST. 
 On peut accessoirement envoyer des données : 
-* en méthode **GET**, il suffit de communiquer les paramètres dans l'url de la page demandée, dans .open()  
-* en méthode **POST**, les paramètres sont envoyés via la méthode .send, associée à .setRequestHeader() pour que la page cible comprenne quel type de données lui sont envoyés.
+* en méthode **GET**, il suffit de communiquer les paramètres dans l'url de la page demandée, dans `.open()`  
+* en méthode **POST**, les paramètres sont envoyés via la méthode `.send()`, associée à `.setRequestHeader()` pour que la page cible comprenne quel type de données lui sont envoyés.
 
 Exemple : 
 
@@ -283,3 +283,9 @@ Pour les navigateurs récents, l'objet `FormData` permet de faire la même chose
 Cette dernière méthode est particulièrement pratique avec les soumissions de formulaires ( `monFormulaire.submit()` ) : il suffit de passer le formulaire en paramètre du constructeur de `FormData` pour que celui-ci récupère en une seule fois toutes les données postées via le formulaire.
 
 Si je souhaite réaliser une requête AJAX en synchrone, toutes les instructions après le `.send()` ne s'exécutent que si des données ont été reçues, il est donc inutile d'écrire des conditions `httpRequest.readyState === 4` ou `httpRequest.status === 200`
+
+Côté PHP :  
+`$_SERVER['HTTP_X_REQUESTED_WITH'] == 'xmlhttprequest'` //est vrai si une requête Ajax a été envoyée. Nécessite d'envoyer le header `X-Requested-With` dans la requête Ajax via la méthode `.setRequestHeader('X-Requested-With', 'xmlhttprequest')`  
+`echo json_encode($content);` //formate une variable en JSON.  
+header('Content-type: application/json'); //le serveur PHP renvoie un header définissant que le contenu envoyé est du json  
+`http_response_code(400);` //le serveur PHP renvoie un header status de type 400   
