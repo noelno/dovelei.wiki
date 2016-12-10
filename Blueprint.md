@@ -1,6 +1,6 @@
 #Sommaire
 
-##Stack
+##Dev Stack
 
 ###JavaScript
 
@@ -48,6 +48,9 @@
 * Foundation
 
 ***
+###Java
+* Procédural
+* Orienté Objet
 
 ##Concepts
 * Modèle-Vue-Contrôleur
