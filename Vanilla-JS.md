@@ -156,6 +156,7 @@ Objet `Document` représente la page HTML sous forme d'arbre de nœuds.
 `document.querySelectorAll( selecteurCSS )` // tous, dans un tableau  
 Note : il est aussi possible de ne rechercher que dans un élément en particulier : `element.querySelector()` et `element.querySelectorAll()`  
 `document.body`  
+Note 2 : il est possible de cumuler les sélécteurs dans `document.querySelectorAll( selecteurCSS )`. Par exemple `document.querySelectorAll('h1,h2')` sélectionne tous les éléments `h1` et `h2`
 
 `element.className` : toutes les classes de l'élément séléctionné dans un seul champ  
 `element.classList` : toutes les classes de l'élément séléctionné dans un tableau DOMtoken // `contains()`, `add()`, `remove()`, `toggle()`  
@@ -289,12 +290,17 @@ Côté PHP :
 `echo json_encode($content);` //formate une variable en JSON. Côté navigateur penser à utiliser `JSON.parse(httpRequest.responseText)` pour convertir le résultat
 header('Content-type: application/json'); //le serveur PHP renvoie un header définissant que le contenu envoyé est du json  
 `http_response_code(400);` //le serveur PHP renvoie un header status de type 400   
+`sleep(1)`; //le serveur attend 1 seconde avant d'exécuter la suite
 
-Côté JS : 
+Côté JS :  
 `Object.keys($tableau);` //récupère les clés d'un objet dans un tableau. Utile pour itérer sur toutes les propriétés d'un objet : 
 
-    for(var i; i < objet.length; i++){
-        var key = objet[i];
-        echo objet[key]
+    var objetKeys = Object.keys(objet);
+    for(var i; i < objetKeys.length; i++){
+        var key = objetKeys[i];
+        echo objet[key];
     }
 
+`ElementInput.value` //le contenu du champ, que l'on peut changer en lui attribuant une nouvelle valeur  
+`ElementBoutonSubmit.disabled` //lui affecter true pour le désactiver, le temps du traitement AJAX.  
+Astuce en sus : changer la valeur du texte du bouton (bouton.innerText ou .textContent) par 'Chargement...' pour que l'utilisateur ait un retour visuel du processus de chargement
