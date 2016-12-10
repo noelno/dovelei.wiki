@@ -1,20 +1,6 @@
 #Sommaire
 
 ##Dev Stack
-
-###JavaScript
-
-####Langage
-* **[[Vanilla JS|vanilla-js]]**
-* **ECMAScript 2015** + 2016
-
-####Bibliothèques
-* jQuery
-* Backbone.js
-* Lodash
-* Socket.io
-
-***
 ###PHP
 
 ####Langage
@@ -28,6 +14,7 @@
 * CodeIgniter
 * CakePHP
 * Slim Framework
+* Twig
 
 ####CMS (au choix)
 * **Wordpress**
@@ -44,13 +31,28 @@
 
 ***
 
-###HTML
-* Foundation
+###JavaScript
+
+####Langage
+* **[[Vanilla JS|vanilla-js]]**
+* **ECMAScript 2015** + 2016
+
+####Framework
+* **Angular**
+
+####Bibliothèques
+* **jQuery**
+* Backbone.js
+* Lodash
+* Socket.io
 
 ***
-###Java
-* Procédural
-* Orienté Objet
+
+###HTML/CSS
+* API HTML5
+* Bootstrap
+* Sass
+* Foundation
 
 ##Concepts
 * Modèle-Vue-Contrôleur
