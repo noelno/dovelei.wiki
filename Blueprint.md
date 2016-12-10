@@ -1,6 +1,12 @@
+Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
+
 #Sommaire
 
-##Dev Stack
+##Concepts
+* Modèle-Vue-Contrôleur
+* API REST
+
+##Stack
 ###PHP
 
 ####Langage
@@ -25,7 +31,7 @@
 
 ####Workflow
 * **Xdebug**
-* **Composer**
+* Composer
 * **PHPunit**
 * GrumPHP
 
@@ -39,12 +45,14 @@
 
 ####Framework
 * **Angular**
+* Ember
+* React
+* Backbone.js
+* Socket.io
 
 ####Bibliothèques
 * **jQuery**
-* Backbone.js
 * Lodash
-* Socket.io
 
 ***
 
@@ -52,8 +60,3 @@
 * API HTML5
 * Bootstrap
 * Sass
-* Foundation
-
-##Concepts
-* Modèle-Vue-Contrôleur
-* API REST
