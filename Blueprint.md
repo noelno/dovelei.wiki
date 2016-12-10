@@ -2,6 +2,19 @@
 
 ##Stack
 
+###JavaScript
+
+####Langage
+* **[[Vanilla JS|vanilla-js]]**
+* **ECMAScript 2015** + 2016
+
+####Bibliothèques
+* jQuery
+* Backbone.js
+* Lodash
+* Socket.io
+
+***
 ###PHP
 
 ####Langage
@@ -28,20 +41,6 @@
 * **Composer**
 * **PHPunit**
 * GrumPHP
-
-***
-
-###JavaScript
-
-####Langage
-* **[[Vanilla JS|vanilla-js]]**
-* **ECMAScript 2015** + 2016
-
-####Bibliothèques
-* jQuery
-* Backbone.js
-* Lodash
-* Socket.io
 
 ***
 
