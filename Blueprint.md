@@ -1,10 +1,7 @@
-Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
+Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.  
+**En gras** : incontournable.
 
 #Sommaire
-
-##Concepts
-* Modèle-Vue-Contrôleur
-* API REST
 
 ##Stack
 ###PHP
@@ -14,13 +11,20 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * **Orienté Objet**
 * **PHP7**
 
+####Concepts
+* **Modèle-Vue-Contrôleur**
+* **Designs patterns**
+* **API REST**
+* **TDD**
+* **Refactoring**
+
 ####Framework (au choix)
 * **Laravel**
 * **Symfony2**
+* Twig
+* Slim Framework
 * CodeIgniter
 * CakePHP
-* Slim Framework
-* Twig
 
 ####CMS (au choix)
 * **Wordpress**
@@ -43,16 +47,18 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * **[[Vanilla JS|vanilla-js]]**
 * **ECMAScript 2015** + 2016
 
+####Bibliothèques
+* **jQuery**
+* Lodash
+* D3.js
+
 ####Framework
 * **Angular**
 * Ember
 * React
 * Backbone.js
 * Socket.io
-
-####Bibliothèques
-* **jQuery**
-* Lodash
+* Ionic Cordova
 
 ***
 
@@ -60,3 +66,9 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * API HTML5
 * Bootstrap
 * Sass
+
+####Concepts
+* Adaptative & responsive design
+* Accessibilité
+* Amélioration progressive
+* Dégradation gracieuse
