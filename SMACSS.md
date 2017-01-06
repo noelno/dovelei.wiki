@@ -24,7 +24,7 @@ Représente des composants plus petits : carousels, barre de navigation...
 Sélécteurs : seulement des classes (pour la réutilisation) et des éléments enfants dont la balise porte une sémantique (pas span ou div donc). Mais idéalement se cantonner aux classes (pour l'évolutivité).  
 
 # IV. Etats
-Description de l'apparence du layout ou du module dans un état particulier (actif, masqué, déplié, sur petit écran...). Classes préfixées `is-`.  
+Description de l'apparence du layout ou du module dans un état particulier (actif, masqué, déplié, désactivé, sur petit écran...). Classes préfixées `is-`.  
 
 # V. Thèmes
 Déclinaisons du style de base. Préfixé avec le nom du module.  
