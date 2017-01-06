@@ -12,7 +12,11 @@ Conseil : mettre une autre couleur d'arrière-plan que le blanc, travailler sur 
 # II. Layout
 Divise la page en sections qui contiennent 1 à n modules.  
 Classes préfixées `layout-`, `l-`, `l-grid`...  
-Entête, pied-de-page, navigation, contenu, grille...  
+* Entête 
+* Pied-de-page
+* Navigation
+* Contenu
+* Grille
 
 # III. Modules
 Parties modulaires (réutilisables) plaçables facilement (sans casser) dans le layout, ou au sein d'autres modules.
@@ -20,7 +24,7 @@ Représente des composants plus petits : carousels, barre de navigation...
 Sélécteurs : seulement des classes (pour la réutilisation) et des éléments enfants dont la balise porte une sémantique (pas span ou div donc). Mais idéalement se cantonner aux classes (pour l'évolutivité).  
 
 # IV. Etats
-description de l'apparence du layout ou du module dans un état particulier (actif, masqué, déplié, sur petit écran...). Classes préfixées `is-`.  
+Description de l'apparence du layout ou du module dans un état particulier (actif, masqué, déplié, sur petit écran...). Classes préfixées `is-`.  
 
 # V. Thèmes
-déclinaisons du style de base. Préfixé avec le nom du module.  
+Déclinaisons du style de base. Préfixé avec le nom du module.  
