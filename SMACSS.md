@@ -30,3 +30,13 @@ Exemple : `.btn.is-btn-disabled`, `.menu-item.is-menu-item-selected`
 ## V. Thèmes
 Déclinaisons du style de base (fêtes, hommage)... On utilisera une classe portant le nom du module pour redéfinir les règles existantes.  
 Exemple : `.voeux2017 .main-content-heading`
+
+## Ordre de déclaration
+
+1. Dimensions et positionnement : `display`, `float`, `position`, `left`, `top`, `height`, `width`...
+1. Bordures : `border`, `border-image`, `border-radius`...
+1. Arrière-plan : `background`, `background-color`, `background-image`, `background-size`...
+1. Texte : `font-family`, `font-size`, `text-transform`, `letter-spacing`...
+1. Autres
+
+Les couleurs sont déclarées en hexadécimal, de préference sur 3 chiffres.
