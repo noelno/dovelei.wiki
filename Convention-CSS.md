@@ -9,7 +9,7 @@ Convention perso inspirée de nombreuses méthodes populaires.
 Cf. la section base du framework [Knacss](https://github.com/alsacreations/KNACSS/blob/master/css/knacss-unminified.css#L392) ou la base éditoriale de la [méthodologie Daisy](http://daisy.tetue.net/#edito)
         * _(optionnel)_ les classes **utilitaires** (ex : [KNACSS](http://knacss.com/KNACSS-cheatsheet.pdf) ou [clear.css](https://github.com/tetue/tinytypo/blob/master/css/clear.css))
     * la structure : 
-        * une **grille**
+        * _(optionnel)_ une **grille**
         * la disposition (**layout**) des principaux blocs, dont les éléments de **navigation**
     * les modules + les états : 
         * un fichier par **module**, ses sous-éléments et ses états
