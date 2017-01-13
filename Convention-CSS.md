@@ -11,8 +11,8 @@ Cf. la section base du framework [Knacss](https://github.com/alsacreations/KNACS
     * la structure : 
         * _(optionnel)_ une **grille**
         * la disposition (**layout**) des principaux blocs, dont les éléments de **navigation**
-    * les modules + les états : 
-        * un fichier par **module**, ses sous-éléments et ses états
+    * les modules + les états + les surcharges Modernizer (ie, no-js...) : 
+        * un fichier par **module**, ses sous-éléments, ses états et ses dégradations gracieuses
         * styles des **plugins** externes utilisés sur plusieurs pages
     * _(optionnel)_ les thèmes, un fichier par **thème**. Peut être inclus temporairement ou directement sur les quelques pages concernées.
     * _(optionnel)_ les styles d'**impression** print.css
