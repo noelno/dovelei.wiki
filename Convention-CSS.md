@@ -2,7 +2,7 @@ Convention perso inspirée de nombreuses méthodes populaires.
 
 # Fichiers
 * En dessous de 500 lignes environ : un fichier CSS unique
-* \+ de 500 lignes : fractionnement des fichiers CSS, ensuite importés et minifiés en un seul fichier
+* \+ de 500 lignes : fractionnement des fichiers CSS, ensuite importés et minifiés en un seul fichier avec Sass
     * les styles de base :
         * un **reset** customisé (ex : [normalize.css](https://necolas.github.io/normalize.css/) ou [reset.css](http://meyerweb.com/eric/tools/css/reset/)) + éventuel reset des éléments d'interaction
         * les styles **globaux** (modèle de boîte, texte - polices, icônes, titraille et principaux éléments éditoriaux - et éléments embarqués courants).   
@@ -14,5 +14,5 @@ Cf. la section base du framework [Knacss](https://github.com/alsacreations/KNACS
     * les modules + les états : 
         * un fichier par **module**, ses sous-éléments et ses états
         * styles des **plugins** externes utilisés sur plusieurs pages
-    * les thèmes, un fichier par **thème**. Peut être inclus temporairement ou directement sur les quelques pages concernées.
+    * _(optionnel)_ les thèmes, un fichier par **thème**. Peut être inclus temporairement ou directement sur les quelques pages concernées.
     * _(optionnel)_ les styles d'**impression** print.css
