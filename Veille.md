@@ -1,12 +1,3 @@
-# WIP
-Ici je liste les médias en cours de lecture ou que je projette de lire prochainement, ainsi que les concepts à étudier.
-
-##En cours
-* _Intégration web_, de Corinne Schillinger
-
-##Prochainement
-* _La dette technique_, de Bastien Jaillot
-
 #Veille
 
 Blogs Web et Design : 
@@ -51,11 +42,6 @@ Kevin Rocher
 Ire Aderinokun
 Romy tetue
 hteumeuleu
-
-a lire
-Integration web
-CSS3 a book apart
-Raphaël Goetter
 
 Twitter
 goetter
