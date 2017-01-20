@@ -1,5 +1,3 @@
-#Veille
-
 Blogs Web et Design : 
 * http://www.blogduwebdesign.com/
 * http://www.presse-citron.net/
