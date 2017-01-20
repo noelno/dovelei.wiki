@@ -32,4 +32,48 @@ Personnes à suivre sur les réseaux sociaux
 * Vincent De Oliveira
 * Mathieu Nebra
 
-+ labnol.org  
+#A voir
+Css tricks
+Raphaël
+De Oliveira
+Smashing Magazine
+A list apart
+Alsacreations
+Pompage.net
+La cascade
+
+Openweb
+Le train de 13h37
+24 ways
+Bzrtrand Keller
+Nicolas Hoffman
+Kevin Rocher
+Ire Aderinokun
+Romy tetue
+hteumeuleu
+
+a lire
+Integration web
+CSS3 a book apart
+Raphaël Goetter
+
+Twitter
+goetter
+hteumeuleu
+cssyren
+schillingee
+jeremiepat
+nico3333fr
+smashingmag
+LeaVerou
+stubornella
+paul_irish
+RWD
+Thierrykoblenz
+necolas
+csswizardry
+Csshumor
+brucel
+thesassway
+chriseppstein
+zeldman
