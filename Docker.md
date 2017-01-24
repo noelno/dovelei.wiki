@@ -8,3 +8,11 @@ Installez "[Docker Toolbox](https://www.docker.com/products/docker-toolbox)", Ki
 * `docker version` pour vérifier que l'installation s'est bien déroulée.
 * `docker run nom-de-l-image` pour charger une image dans le conteneur en cours d'utilisation.
 * `docker ps` pour afficher la liste des conteneurs actifs. Ajouter le paramètre `-a` pour afficher aussi les inactifs.
+
+# Recettes
+
+    FROM docker/whalesay:latest
+    RUN apt-get -y update && apt-get install -y fortunes
+    CMD /usr/games/fortune -a | cowsay
+
+Charge l'image `whalesay`, lui ajoute un programme `fortunes`, lance la commande `fortune` et envoie la sortie de `fortune` à la commande `cowsay`.
