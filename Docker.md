@@ -1,0 +1,10 @@
+# Installation
+Pas la peine d'essayer d'installer "Docker for Windows" sur un vieux PC, il faut un processeur compatible avec la virtualisation et Hyper V, sinon vous aurez [ce message](http://stackoverflow.com/questions/39684974/docker-for-windows-error-hardware-assisted-virtualization-and-data-execution-p) en boucle et ce même si vous activez bien la virtualisation et réinstallez Hyper V. 
+
+Installez "[Docker Toolbox](https://www.docker.com/products/docker-toolbox)", Kitematic est facultatif. Si vous devez installer VirtualBox, vérifiez qu'il s'agit bien de la dernière version.
+
+# Commandes
+
+* `docker version` pour vérifier que l'installation s'est bien déroulée.
+* `docker run nom-de-l-image` pour charger une image dans le conteneur en cours d'utilisation.
+* `docker ps` pour afficher la liste des conteneurs actifs. Ajouter le paramètre `-a` pour afficher aussi les inactifs.
