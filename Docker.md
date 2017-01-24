@@ -7,7 +7,7 @@ Installez "[Docker Toolbox](https://www.docker.com/products/docker-toolbox)", Ki
 
 * `docker version` pour vérifier que l'installation s'est bien déroulée.
 * `docker run nom-de-l-image` pour charger une image dans le conteneur en cours d'utilisation.
-* `docker images` pour voir la liste des images téléchargées.
+* `docker images` pour voir la liste des images.
 * `docker ps` pour afficher la liste des conteneurs actifs. Ajouter le paramètre `-a` pour afficher aussi les inactifs.
 
 # Recettes
