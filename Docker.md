@@ -16,4 +16,5 @@ Installez "[Docker Toolbox](https://www.docker.com/products/docker-toolbox)", Ki
     RUN apt-get -y update && apt-get install -y fortunes
     CMD /usr/games/fortune -a | cowsay
 
-Charge l'image `whalesay`, lui ajoute un programme `fortunes`, lance la commande `fortune` et envoie la sortie de `fortune` à la commande `cowsay`.
+Charge l'image `whalesay`, lui ajoute un programme `fortunes`, lance la commande `fortune` (qui génère une prédiction) et envoie la sortie de `fortune` à la commande `cowsay`.
+Cette recette doit être enregistrée dans un fichier appelé `dockerfile`. Elle permet, grâce à la commande `docker build -t docker-whale .` de construire une image appelée `docker-whale`. Le paramètre `-t` attribue un tag à cette nouvelle image, et le point indique que build doit chercher le fichier `dockerfile` dans le répertoire courant.
