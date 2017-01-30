@@ -21,7 +21,7 @@ Ces zones correspondent à la portée des headers et footers enfants.
 `<article>`, `<aside>`, `<nav>` et `<section>`
 
 ### Titraille (_headings_)
-Tous les titres, de `<h1>` à `<h6>` + `<hgroup>`
+Tous les titres, de `<h1>` à `<h6>`
 
 ### Phrasé (_phrasing content_)
 Elements qui pour la plupart apparaissent dans un flux de texte et sont pour la plupart rendus en-ligne (`display: inline` ou `inline-block`).
@@ -29,7 +29,7 @@ Elements qui pour la plupart apparaissent dans un flux de texte et sont pour la 
 #### Les 57 balises appartenant au contenu phrasé
 + `<abbr>`, `<area>` (si `<map>` parent), `<b>`, `<bdi>`,`<bdo>`,`<br>`,`<cite>`,`<code>`,`<data>`, `<datalist>`,`<del>`,`<dfn>`,`<em>`,`<embed>`,`<i>`, `<ins>`, `<kbd>`,`<map>`, `<mark>`,`<meter>`,`<output>`, `<progress>`,`<q>`,`<ruby>`,`<s>`,`<samp>`, `<small>`,`<span>`,`<strong>`,`<sub>`,`<sup>`, `<time>`, `<u>`, `<var>`, `<wbr>` et contenu texte
 + cinq balises de contenu métadonnées : `<noscript>`,`<script>` et `<template>` + `<link itemprop="">` et `<meta itemprop="">` 
-+ cinq balises de contenu interactif : `<a>`,`<keygen>`, `<label>`, `<select>`, `<textarea>`
++ quatre balises de contenu interactif : `<a>`,`<label>`, `<select>`, `<textarea>`
 + les neuf balises de contenu embarqué : `<audio>`, `<canvas>`, `<embed>`, `<iframe>`, `<img>`, `<math>`, `<object>`, `<svg>` et `<video>`
 
 ### Embarqué (_embedded_)
@@ -39,8 +39,8 @@ Elements qui importent des ressources externes (non métadonnées) ou des techno
 
 ### Interactif (_interactive_)
 Elements qui permettent une interaction avec l'utilisateur (liens, médias, contrôles de formulaire)
-#### Les 15 balises appartenant au modèle de contenu interactif
-`<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<keygen>`, `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
+#### Les 14 balises appartenant au modèle de contenu interactif
+`<a>`, `<audio controls="">`, `<button>`, `<details>`, `<embed>`, `<iframe>`, `<img usemap="">`, `<input>` sauf si type="hidden", `<label>`, `<object usemap="">`, `<select>`, `<textarea>`, `<th>`, `<video controls="">` et toute balise portant l'attribut `tabindex`
 
 ### Autres types et catégories
 Dans les spécifications du W3C et du WHATWG on trouvera entre-autres les catégories suivantes : 
