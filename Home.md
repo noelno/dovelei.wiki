@@ -7,7 +7,7 @@ Notes de lectures sur le développement web.
 ###Vocabulaire
 * [[Historique des éléments HTML 1 à 5|Historique-des-éléments]]
 * [[Organisation des éléments HTML 4 et 5|Organisation-des-éléments]]
-* [[Sémantique des éléments |Sémantique-des-éléments]]
+* [[Sémantique des éléments HTML |Sémantique-des-éléments]]
 
 ###Concepts
 ####HTML
