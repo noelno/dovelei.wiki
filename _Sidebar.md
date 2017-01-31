@@ -1,4 +1,3 @@
 * Vocabulaire
 * Concepts
 * Méthodologie
-* Outils
