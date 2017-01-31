@@ -2,7 +2,7 @@ Mémo des éléments à utiliser pour contenir un certain type de données.
 
 ## Blocs
 * `<section>` : regroupement thématique. Assez générale, peut-être utilisée aussi bien pour des ensembles d'articles que pour un simple titre + paragraphe. Le titre est essentiel à la sémantique de la section (cf. page [[Sections]]).
-* `<article>` : regroupement thématique se suffisant à lui-même, qui peut être récupéré hors du site dans un flux RSS sans perdre son sens.
+* `<article>` : regroupement thématique se suffisant à lui-même, qui peut être récupéré hors du site dans un flux RSS sans perdre son sens : articles, previews/extraits d'articles, objets media, commentaires...
 * `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
 
 ## Phrasé
