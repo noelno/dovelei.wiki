@@ -11,7 +11,7 @@ aside : globalement - définition, biographie, glossaire, chronologie, autre éc
 * `<address>` : informations de contact relatives à l'auteur du contenu de la section, ou au site dans son entièreté.
 * `<h1>` à `<h6>` : plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 
-## Phrasé
+## Listes
 * `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
 
 ## Phrasé
