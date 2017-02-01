@@ -9,7 +9,7 @@ A noter qu'il peut y avoir un `<header>` sans nécessairement qu'il y ait un `<f
 * `<nav>` : navigation (svt header et footer)
 aside : globalement - définition, biographie, glossaire, chronologie, autre éclaircissement, astuce, note... localement - citation, remarque, ressources complémentaires...
 * `<address>` : informations de contact relatives à l'auteur du contenu de la section, ou au site dans son entièreté.
-* `<h1>` à <h6>` : plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
+* `<h1>` à `<h6>` : plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 
 
 * `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
