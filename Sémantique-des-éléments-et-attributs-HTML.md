@@ -1,4 +1,4 @@
-Mémo des éléments à utiliser pour contenir un certain type de données.
+Mémo des éléments et attributs à utiliser pour contenir un certain type de données.
 
 ## Sections
 * `<section>` : ensemble d'articles ou un simple titre + paragraphe, regroupés par thématique. Le titre est essentiel à la sémantique de la section (cf. page [[Sections]]).
