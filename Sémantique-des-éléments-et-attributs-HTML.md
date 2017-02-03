@@ -17,12 +17,20 @@ Dans un article, peut contenir une citation, une remarque, des ressources compl�
 Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 * `<hr>` : séparation thématique
 
-## Listes
-* `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
-
 ## Phrasé
 * `<abbr>` : abréviation. 
 * `<cite>` : titre d'une « œuvre de l'esprit » : titre d'un livre, d'un poème, d'un essai, d'un article de presse, d'une oeuvre d'art, d'une pièce de théâtre, d'une affaire juridique, d'un logiciel, d'un script, d'un film, d'une série télé, d'un jeu, d'un spectacle, d'une **page web** etc...
 * `<small>` : petits caractères (= conditions) : copyright, mentions légales, licence et attribution, avertissement, précision sur ce qui est inclus ou non dans le prix...
 * `<time>` : date et/ou heure. Utilisé dans un élément `<article>` avec l'attribut `pubdate`, elle devient la date de publication de l'article.
 * `<q>` : citation courte.
+* `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
+
+###Systèmes informatiques
+* `<code>` : fragment de code informatique
+* `<pre> > <code>` : bloc de code informatique
+* `<var>` : variable informatique ou mathématique
+* `<kbd>` : saisie clavier
+* `<samp> > <kbd>` : option retournée par le système
+* `<kbd> > <kbd>` : touche clavier
+* `<samp>` : message retourné par le système (sortie système)
+* `<pre> > <samp>` : idem sous forme de bloc
