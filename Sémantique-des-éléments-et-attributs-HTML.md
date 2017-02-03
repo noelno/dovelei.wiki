@@ -34,3 +34,9 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<kbd> > <kbd>` : touche clavier
 * `<samp>` : message retourné par le système (sortie système)
 * `<pre> > <samp>` : idem sous forme de bloc
+
+###Langues étrangères
+* `<ruby>`, `<rp>` et `<rt>` : annotations Ruby (annotations au-dessus des kanjis pour donner leur prononciation).
+* `<bdo>` surcharge le sens de lecture
+* `<bdi>`
+* `<span lang=en>` à spécifier sur le texte dont la langue diffère du reste du document
