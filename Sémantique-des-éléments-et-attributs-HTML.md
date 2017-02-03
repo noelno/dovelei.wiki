@@ -1,15 +1,21 @@
 Mémo des éléments et attributs à utiliser pour contenir un certain type de données.
 
-## Sections
-* `<section>` : ensemble d'articles ou un simple titre + paragraphe, regroupés par thématique. Le titre est essentiel à la sémantique de la section (cf. page [[Sections]]).
-* `<article>` : articles, previews/extraits d'articles, objets media, commentaires... Le titre est essentiel à la sémantique (cf. page [[Sections]]).
-* `<header>` : entête du site, de section ou d'article. Peut englober un titre, des métadonnées, une navigation locale, une table des matières… Doit être le premier enfant de l'élément qui l'englobe.
-* `<footer>` : pied de page du site ou d'article (englobe des métadonnées complémentaires comme les étiquettes, la catégorie, le nombre de commentaires)… Doit être le dernier enfant de l'élément qui l'englobe.
-A noter qu'il peut y avoir un `<header>` sans nécessairement qu'il y ait un `<footer>` et vice-versa.
-* `<nav>` : navigation (svt header et footer)
-aside : globalement - définition, biographie, glossaire, chronologie, autre éclaircissement, astuce, note... localement - citation, remarque, ressources complémentaires...
+## Par thématique (cf. [[Sections]])
+* `<section>` : ensemble d'articles ou un simple titre + paragraphe, regroupés par thématique.  
+**Note** : Le titre est essentiel à la sémantique de la section (cf. page [[Sections]]).
+* `<article>` : articles, previews/extraits d'articles, objets media, commentaires...
+* `<header>` : entête du site, de section ou d'article. Peut englober un titre, des métadonnées, une navigation locale, une table des matières…  
+**Note** : doit être le premier enfant de l'élément qui l'englobe.
+* `<footer>` : pied de page du site ou d'article. Peut englober des métadonnées complémentaires comme les étiquettes, la catégorie, le nombre de commentaires…  
+**Note** : doit être le dernier enfant de l'élément qui l'englobe.  
+**Note 2** : il peut y avoir un `<header>` sans nécessairement qu'il y ait un `<footer>` et vice-versa.
+* `<nav>` : navigation (souvent `<header>` et `<footer>`)
+* `<aside>` : peut contenir une définition, biographie, glossaire, chronologie, autre éclaircissement, astuce, note...  
+Dans un article, peut contenir une citation, une remarque, des ressources complémentaires...
 * `<address>` : informations de contact relatives à l'auteur du contenu de la section, ou au site dans son entièreté.
-* `<h1>` à `<h6>` : plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
+* `<h1>` à `<h6>` : titre de section.  
+Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
+* `<hr>` : séparation thématique
 
 ## Listes
 * `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
