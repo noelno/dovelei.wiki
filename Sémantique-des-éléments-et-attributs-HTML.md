@@ -86,14 +86,14 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 ###Autres
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
-##Microformats composées
+##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
 * `<div itemprop>` nom des champs
 * `<div itemref>` rattache des balises hors du scope au format
-* `<div itemtype>` url du format
+* `<div itemtype>` url du type de format
 * `<div itemid>` id du format
 
-
+###Types courant
 * XFN : relations entre le propriétaire du site lié et l'auteur du lien  
 Note : rajouter dans l'entête `<head profile="http://gmpg.org/xfn/11">`
 * hCard : adresse postale
