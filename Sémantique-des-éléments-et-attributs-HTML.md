@@ -34,7 +34,7 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a hreflang="">` langue du lien
 
 ## Phrasé
-* `<abbr title="" class="">` : abréviation (abbr design pattern). 
+* `<abbr title="">` : abréviation (abbr design pattern). 
 * `<cite>` : titre d'une « œuvre de l'esprit » : titre d'un livre, d'un poème, d'un essai, d'un article de presse, d'une oeuvre d'art, d'une pièce de théâtre, d'une affaire juridique, d'un logiciel, d'un script, d'un film, d'une série télé, d'un jeu, d'un spectacle, d'une **page web** etc...
 * `<small>` : petits caractères (= conditions) : copyright, mentions légales, licence et attribution, avertissement, précision sur ce qui est inclus ou non dans le prix...
 * `<time>` : date et/ou heure. Utilisé dans un élément `<article>` avec l'attribut `pubdate`, elle devient la date de publication de l'article.
