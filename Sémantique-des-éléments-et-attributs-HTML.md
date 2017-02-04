@@ -86,12 +86,9 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 ###Autres
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
-##Microformats
-* `<span itemid="">` 
-* `<hidden itemref="">` 
-* `<hidden itemscope="">`
-* `<hidden itemtype="">` 
-* `<hidden itemprop="">` 
+##Autres microformats
+* XFN : relations entre le propriétaire du site lié et l'auteur du lien  
+Note : rajouter dans l'entête `<head profile="http://gmpg.org/xfn/11">`
 
 ##ARIA
 * `<hidden>` 
