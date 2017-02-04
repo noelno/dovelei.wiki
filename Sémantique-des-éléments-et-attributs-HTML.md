@@ -75,9 +75,9 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 ###Embarqué
 * Contenu de l'attribut alt `<img alt="">`  
 Image d'illustration : description de l'image  
-Image à texte: le texte  
+Image à texte : le texte  
 Image à graphique : description du graphique, ses resultats etc  
-Lien / bouton contenant juste une image : role du lien / bouton  
+Lien / bouton contenant juste une image : rôle du lien / bouton  
 Image faisant suite a un texte descriptif : rien  
 Image décorative : rien  
 Image découpée en plusieurs : seule la première doit comporter une image alternative
@@ -93,6 +93,4 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `<hidden itemprop="">` 
 
 ##ARIA
-* `<hidden>` 
-* `<hidden>` 
 * `<hidden>` 
