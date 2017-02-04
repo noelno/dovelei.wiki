@@ -38,16 +38,17 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<ins>` : texte inséré après publication (edit)
 * `<del>` : texte retiré après publication
 * `<s>` : texte obsolète
+* `<figure>` > `<figcaption>` : légende
 
 ###Systèmes informatiques
 * `<code>` : fragment de code informatique
-* `<pre> > <code>` : bloc de code informatique
+* `<pre>` > `<code>` : bloc de code informatique
 * `<var>` : variable informatique ou mathématique
 * `<kbd>` : saisie clavier
-* `<samp> > <kbd>` : option retournée par le système
-* `<kbd> > <kbd>` : touche clavier
+* `<samp>` > `<kbd>` : option retournée par le système
+* `<kbd>` > `<kbd>` : touche clavier
 * `<samp>` : message retourné par le système (sortie système)
-* `<pre> > <samp>` : idem sous forme de bloc
+* `<pre>` > `<samp>` : idem sous forme de bloc
 
 ###Langues étrangères
 * `<ruby>`, `<rp>` et `<rt>` : annotations Ruby (annotations au-dessus des kanjis pour donner leur prononciation).
