@@ -29,6 +29,7 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a rel="license">` licence d'utilisation
 * `<a rel="nofollow">` non approuvé par le posteur (n'améliorera pas le référencement du lien)
 * `<a rel="prefetch">` moteur de recherche
+* `<a rel="tag">` étiquette
 * `<a download="">` fichier téléchargeable
 * `<a hreflang="">` langue du lien
 
