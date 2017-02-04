@@ -93,7 +93,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `<div itemtype>` url du type de format
 * `<div itemid>` id du format
 
-###Types courants (schema.org)
+###Types courants
 * XFN : relations entre le propriétaire du site lié et l'auteur du lien  
 Note : rajouter dans l'entête `<head profile="http://gmpg.org/xfn/11">`
 * hCard : adresse postale
@@ -101,4 +101,11 @@ Note : rajouter dans l'entête `<head profile="http://gmpg.org/xfn/11">`
 * hReview : commentaires et avis utilisateurs
 
 ##ARIA
-* `aria-hidden` 
+* `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
+* `role` : 
+* `aria-labelledby` : 
+* `aria-describedby` : 
+* `aria-` : 
+* `aria-` : 
+* `aria-` : 
+* `aria-hidden` : masque l'élément
