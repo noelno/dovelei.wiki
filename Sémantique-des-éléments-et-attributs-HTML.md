@@ -86,6 +86,11 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 ###Autres
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
+##ARIA
+* `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
+* `role` : type de zone du document
+* `aria-hidden` : masque l'élément
+
 ##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
 * `<div itemprop>` nom des champs
@@ -98,8 +103,3 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * hCard : adresse postale
 * hAtom : article pour syndication
 * hReview : commentaires et avis utilisateurs
-
-##ARIA
-* `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
-* `role` : type de zone du document
-* `aria-hidden` : masque l'élément
