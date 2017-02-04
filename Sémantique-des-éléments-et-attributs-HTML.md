@@ -52,13 +52,9 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a rel="index">` table des matières 
 * `<a rel="license">` licence d'utilisation
 * `<a rel="nofollow">` non approuvé par le posteur (n'améliorera pas le référencement du lien)
-* `<a rel="noreferrer">` n'envoie pas d'entête HTTP
-* `<a rel="">` 
-* `<a rel="">` 
-* `<a rel="">` 
-* `<a rel="">` 
-* `<a rel="">` 
-* `<a rel="">` 
+* `<a rel="prefetch">` moteur de recherche
+* `<a download="">` fichier téléchargeable
+* `<a hreflang="">` langue du lien
 
 ###Systèmes informatiques
 * `<code>` : fragment de code informatique
