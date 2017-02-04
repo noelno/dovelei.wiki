@@ -72,6 +72,16 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<span lang=en>` à spécifier sur le texte dont la langue diffère du reste du document
 * `<span dir=rtl>` à spécifier sur le texte dont le sens de lecture diffère du reste du document
 
+###Embarqué
+* Contenu de l'attribut alt `<img alt="">`  
+Image d'illustration : description de l'image  
+Image à texte: le texte  
+Image à graphique : description du graphique, ses resultats etc  
+Lien / bouton contenant juste une image : role du lien / bouton  
+Image faisant suite a un texte descriptif : rien  
+Image décorative : rien  
+Image découpée en plusieurs : seule la première doit comporter une image alternative
+
 ###Autres
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
