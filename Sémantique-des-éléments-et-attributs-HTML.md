@@ -46,9 +46,13 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a rel="author">` auteur du document (site perso ou mail)
 * `<a rel="bookmark">` permalien de la section
 * `<a rel="external">` lien externe au site
-* `<a rel="first">`, `last>`, `prev>`, `next>`, `up>` liens séquentiels pour les contenus sur plusieurs pages
-* `<a rel="">` 
-* `<a rel="">` 
+* `<a rel="first">`, `last>`, `prev>`, `next>` et `up>` liens séquentiels pour les contenus sur plusieurs pages
+* `<a rel="help">` aide contextuelle 
+* `<link rel="icon">` favicon
+* `<a rel="index">` table des matières 
+* `<a rel="license">` licence d'utilisation
+* `<a rel="nofollow">` non approuvé par le posteur (n'améliorera pas le référencement du lien)
+* `<a rel="noreferrer">` n'envoie pas d'entête HTTP
 * `<a rel="">` 
 * `<a rel="">` 
 * `<a rel="">` 
