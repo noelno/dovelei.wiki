@@ -26,6 +26,18 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<blockquote>` : bloc de citation. Peut contenir un footer avec la référence de la citation
 * `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
 * `<dl>` : liste de définitions
+* `<strong>` : texte important. un texte imbriqué dans 2 strong est plus important que celui dans un seul
+* `<em>` : texte emphasé
+* `<b>` : mise en valeur d'un terme sans lui conférer d'importance. mots clés, nom d´un produit, chapeau d'un article
+* `<i>` : terme technique, designation taxonomique, expression d'une autre langue, pensée, nom de vaisseau
+* `<mark>` : surlignage (texte sur lequel on souhaite attirer l'attention)
+* `<dfn>` : terme défini plus loin dans le document
+* `<sub>` : indice
+* `<sup>` : exposant ou notes de bas de page
+* `<wbr>` : opportunité de coupure de ligne
+* `<ins>` : texte inséré après publication (edit)
+* `<del>` : texte retiré après publication
+* `<s>` : texte obsolète
 
 ###Systèmes informatiques
 * `<code>` : fragment de code informatique
