@@ -89,6 +89,10 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 ##Autres microformats
 * XFN : relations entre le propriétaire du site lié et l'auteur du lien  
 Note : rajouter dans l'entête `<head profile="http://gmpg.org/xfn/11">`
+* hCard : adresse postale
+* hAtom : article pour syndication
+* hReview : commentaires et avis utilisateurs
+* hResume : CV
 
 ##ARIA
 * `<hidden>` 
