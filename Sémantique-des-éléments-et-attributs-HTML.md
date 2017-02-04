@@ -77,5 +77,11 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
 ##Microformats
+* `<hidden>` 
+* `<hidden>` 
+* `<hidden>` 
 
 ##ARIA
+* `<hidden>` 
+* `<hidden>` 
+* `<hidden>` 
