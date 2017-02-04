@@ -102,10 +102,5 @@ Note : rajouter dans l'entête `<head profile="http://gmpg.org/xfn/11">`
 
 ##ARIA
 * `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
-* `role` : 
-* `aria-labelledby` : 
-* `aria-describedby` : 
-* `aria-` : 
-* `aria-` : 
-* `aria-` : 
+* `role` : type de zone du document
 * `aria-hidden` : masque l'élément
