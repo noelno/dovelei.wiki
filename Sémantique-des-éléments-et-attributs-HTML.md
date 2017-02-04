@@ -40,6 +40,18 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<s>` : texte obsolète
 * `<figure>` > `<figcaption>` : légende
 
+###Liens
+* `<a rel="alternate">` version alternative du document courant
+* `<a rel="archives">` archives
+* `<a rel="author">` auteur du document (site perso ou mail)
+* `<a rel="bookmark">` permalien de la section
+* `<a rel="external">` lien externe au site
+* `<a rel="first">` 
+* `<a rel="">` 
+* `<a rel="">` 
+* `<a rel="">` 
+* `<a rel="">` 
+
 ###Systèmes informatiques
 * `<code>` : fragment de code informatique
 * `<pre>` > `<code>` : bloc de code informatique
