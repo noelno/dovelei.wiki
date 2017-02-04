@@ -46,7 +46,11 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a rel="author">` auteur du document (site perso ou mail)
 * `<a rel="bookmark">` permalien de la section
 * `<a rel="external">` lien externe au site
-* `<a rel="first">` 
+* `<a rel="first">`, `last>`, `prev>`, `next>`, `up>` liens séquentiels pour les contenus sur plusieurs pages
+* `<a rel="">` 
+* `<a rel="">` 
+* `<a rel="">` 
+* `<a rel="">` 
 * `<a rel="">` 
 * `<a rel="">` 
 * `<a rel="">` 
