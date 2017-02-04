@@ -55,3 +55,4 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<bdo>` surcharge le sens de lecture
 * `<bdi>`
 * `<span lang=en>` à spécifier sur le texte dont la langue diffère du reste du document
+* `<span dir=rtl>` à spécifier sur le texte dont le sens de lecture diffère du reste du document
