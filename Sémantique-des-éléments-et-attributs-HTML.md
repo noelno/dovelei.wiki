@@ -56,3 +56,6 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<bdi>`
 * `<span lang=en>` à spécifier sur le texte dont la langue diffère du reste du document
 * `<span dir=rtl>` à spécifier sur le texte dont le sens de lecture diffère du reste du document
+
+###Autres
+* `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
