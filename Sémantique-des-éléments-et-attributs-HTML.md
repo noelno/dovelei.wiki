@@ -17,6 +17,22 @@ Dans une section, peut contenir une citation, une remarque, des ressources compl
 Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 * `<hr>` : séparation thématique
 
+##Liens
+* `<a rel="alternate">` version alternative du document courant
+* `<a rel="archives">` archives
+* `<a rel="author">` auteur du document (site perso ou mail)
+* `<a rel="bookmark">` permalien de la section
+* `<a rel="external">` lien externe au site
+* `<a rel="first">`, `last>`, `prev>`, `next>` et `up>` liens séquentiels pour les contenus sur plusieurs pages
+* `<a rel="help">` aide contextuelle 
+* `<link rel="icon">` favicon
+* `<a rel="index">` table des matières 
+* `<a rel="license">` licence d'utilisation
+* `<a rel="nofollow">` non approuvé par le posteur (n'améliorera pas le référencement du lien)
+* `<a rel="prefetch">` moteur de recherche
+* `<a download="">` fichier téléchargeable
+* `<a hreflang="">` langue du lien
+
 ## Phrasé
 * `<abbr title="">` : abréviation. 
 * `<cite>` : titre d'une « œuvre de l'esprit » : titre d'un livre, d'un poème, d'un essai, d'un article de presse, d'une oeuvre d'art, d'une pièce de théâtre, d'une affaire juridique, d'un logiciel, d'un script, d'un film, d'une série télé, d'un jeu, d'un spectacle, d'une **page web** etc...
@@ -39,22 +55,6 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<del>` : texte retiré après publication
 * `<s>` : texte obsolète
 * `<figure>` > `<figcaption>` : légende
-
-###Liens
-* `<a rel="alternate">` version alternative du document courant
-* `<a rel="archives">` archives
-* `<a rel="author">` auteur du document (site perso ou mail)
-* `<a rel="bookmark">` permalien de la section
-* `<a rel="external">` lien externe au site
-* `<a rel="first">`, `last>`, `prev>`, `next>` et `up>` liens séquentiels pour les contenus sur plusieurs pages
-* `<a rel="help">` aide contextuelle 
-* `<link rel="icon">` favicon
-* `<a rel="index">` table des matières 
-* `<a rel="license">` licence d'utilisation
-* `<a rel="nofollow">` non approuvé par le posteur (n'améliorera pas le référencement du lien)
-* `<a rel="prefetch">` moteur de recherche
-* `<a download="">` fichier téléchargeable
-* `<a hreflang="">` langue du lien
 
 ###Systèmes informatiques
 * `<code>` : fragment de code informatique
