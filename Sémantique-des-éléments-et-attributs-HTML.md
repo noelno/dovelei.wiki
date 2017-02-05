@@ -89,7 +89,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 ##Accessibilité (ARIA)
 
 * `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
-* `role` : zone du document (_landmark role_), type de widget…
+* `role` : zone du document (_landmark role_), structure de document, widget…
 * `aria-hidden` : masque l'élément
 * `aria-live` : indique qu'un élément s'actualise dans la page (live region)
 * `aria-atomic` : indique s'il faut décrire la live region en entier ou juste la partie qui a changé
@@ -162,6 +162,23 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `tree` Une liste contenant une arborescence de groupes pouvant être réduits et redéployés (conteneur).
 * `treegrid` Une grille dont les lignes peuvent être réduites et redéployées (conteneur).
 * `treeitem` Un élément d’arborescence, pouvant en contenir d’autres
+
+###Interface
+ariaautocomplete Indique que des suggestions d’autocomplétion sont fournies à l’utilisateur (en ligne dans le champ, en liste, les
+deux, ou aucune).
+aria-checked Statut coché ou décoché (état).
+aria-disabled Indique que l’élément est perceptible mais désactivé (état).
+aria-expanded Indique que l’élément est déployé ou réduit (état).
+aria-haspopup Indique que l’élément possède un menu contextuel.
+aria-hidden Indique que l’élément n’est pas perceptible pour l’utilisateur (état).
+aria-invalid Indique que la valeur entrée ne correspond pas à ce qui est attendu (état).
+aria-label Étiquette associée à l’élément fournissant un nom reconnaissable pour l’utilisateur.
+aria-level Définit le niveau d’un élément au sein de sa structure, par exemple dans les arborescences (tree) ou les imbrications.
+aria-multiline Spécifie que le champ d’entrée texte accepte (ou non) plusieurs lignes.
+ariamultiselectable Spécifie que l’utilisateur peut sélectionner (ou non) plusieurs valeurs parmi un ensemble.
+aria-orientation Indique l’orientation d’un élément, tel qu’une barre de défilement.
+aria-pressed Statut « pressé » d’un bouton (état).
+aria-readonly Indique que l’élément est utilisable, mais qu’il n’est pas éditable.
 
 ##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
