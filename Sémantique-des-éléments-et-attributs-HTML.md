@@ -97,7 +97,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-relevant` : type de changement dans la région (ajout de contenu, suppression…)
 * `<div tabindex="">` : rend focusable n'importe quel élément
 
-###Landmark role
+###Landmark roles
 * `article` Un article formant une partie indépendante du document.
 * `columnheader` Un en-tête de colonne.
 * `definition` Une définition.
