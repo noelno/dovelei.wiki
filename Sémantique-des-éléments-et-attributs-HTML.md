@@ -98,6 +98,16 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `<div tabindex="">` : rend focusable n'importe quel élément
 
 ###Landmark roles
+* `application` Région correspondant à une application web (à l’inverse d’un document statique).
+* `banner` Typiquement, l’en-tête comprenant un logo et éventuellement un outil de recherche.
+* `complementary` Section complémentaire à la section principale (main), de même niveau, qui peut rester pertinente lorsqu’elle en est détachée.
+* `contentinfo` Région contenant des informations relatives au document.
+* `form` Région contenant des objets qui dans leur ensemble constituent un formulaire.
+* `main` Contenu principal.
+* `navigation` Ensemble de liens de navigation.
+* `search` Une région contenant des objets qui dans leur ensemble constituent un outil de recherche.
+
+###Structure de document
 * `article` Un article formant une partie indépendante du document.
 * `columnheader` Un en-tête de colonne.
 * `definition` Une définition.
