@@ -164,21 +164,28 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `treeitem` Un élément d’arborescence, pouvant en contenir d’autres
 
 ###Interface
-ariaautocomplete Indique que des suggestions d’autocomplétion sont fournies à l’utilisateur (en ligne dans le champ, en liste, les
-deux, ou aucune).
-aria-checked Statut coché ou décoché (état).
-aria-disabled Indique que l’élément est perceptible mais désactivé (état).
-aria-expanded Indique que l’élément est déployé ou réduit (état).
-aria-haspopup Indique que l’élément possède un menu contextuel.
-aria-hidden Indique que l’élément n’est pas perceptible pour l’utilisateur (état).
-aria-invalid Indique que la valeur entrée ne correspond pas à ce qui est attendu (état).
-aria-label Étiquette associée à l’élément fournissant un nom reconnaissable pour l’utilisateur.
-aria-level Définit le niveau d’un élément au sein de sa structure, par exemple dans les arborescences (tree) ou les imbrications.
-aria-multiline Spécifie que le champ d’entrée texte accepte (ou non) plusieurs lignes.
-ariamultiselectable Spécifie que l’utilisateur peut sélectionner (ou non) plusieurs valeurs parmi un ensemble.
-aria-orientation Indique l’orientation d’un élément, tel qu’une barre de défilement.
-aria-pressed Statut « pressé » d’un bouton (état).
-aria-readonly Indique que l’élément est utilisable, mais qu’il n’est pas éditable.
+* `ariaautocomplete` Indique que des suggestions d’autocomplétion sont fournies à l’utilisateur (en ligne dans le champ, en liste, les deux, ou aucune).
+* `aria-checked` Statut coché ou décoché (état).
+* `aria-disabled` Indique que l’élément est perceptible mais désactivé (état).
+* `aria-expanded` Indique que l’élément est déployé ou réduit (état).
+* `aria-haspopup` Indique que l’élément possède un menu contextuel.
+* `aria-hidden` Indique que l’élément n’est pas perceptible pour l’utilisateur (état).
+* `aria-invalid` Indique que la valeur entrée ne correspond pas à ce qui est attendu (état).
+* `aria-label` Étiquette associée à l’élément fournissant un nom reconnaissable pour l’utilisateur.
+* `aria-level` Définit le niveau d’un élément au sein de sa structure, par exemple dans les arborescences (tree) ou les imbrications.
+* `aria-multiline` Spécifie que le champ d’entrée texte accepte (ou non) plusieurs lignes.
+* `ariamultiselectable` Spécifie que l’utilisateur peut sélectionner (ou non) plusieurs valeurs parmi un ensemble.
+* `aria-orientation` Indique l’orientation d’un élément, tel qu’une barre de défilement.
+* `aria-pressed` Statut « pressé » d’un bouton (état).
+* `aria-readonly` Indique que l’élément est utilisable, mais qu’il n’est pas éditable.
+* `aria-required` Indique que l’élément est requis pour la validation du formulaire.
+* `aria-selected` Spécifie que l’élément est sélectionné (état).
+* `aria-sort` Indique l’ordre de tri des éléments dans une grille.
+* `aria-valuemax` Spécifie la valeur maximale d’un contrôle d’intervalle.
+* `aria-valuemin` Spécifie la valeur minimale d’un contrôle d’intervalle.
+* `aria-valuenow` Spécifie la valeur actuelle d’un contrôle d’intervalle. 
+* `aria-valuetext` Spécifie la valeur texte alternative d’`aria-valuenow` lisible par un humain.
+
 
 ##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
