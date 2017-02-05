@@ -127,6 +127,41 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `separator` Un séparateur de contenu ou de groupes d’éléments de menus.
 * `toolbar` Une collection de contrôles fréquemment utilisés représentés sous une forme compacte.
 
+###Widgets
+* `alert` Un message d’alerte.
+* `alertdialog` Un dialogue contenant un message d’alerte.
+* `button` Un contrôle d’entrée (un bouton) destiné à déclencher des actions lorsqu’il est cliqué ou pressé.
+* `checkbox` Une case à cocher possédant trois états : vrai, faux ou mixte.
+* `combobox` Une liste de choix (conteneur).
+* `dialog` Une fenêtre de dialogue, usuellement modale, demandant un choix ou une information à l’utilisateur.
+* `grid` Une grille (un tableau) pouvant contenir des cellules organisées en colonnes et en lignes (conteneur).
+* `gridcell` Une cellule appartenant à une grille.
+* `link` Une référence à une ressource externe qui provoque la navigation vers cette ressource lorsqu’elle est activée.
+* `listbox` Une liste déroulante autorisant l’utilisateur à choisir un ou plusieurs éléments parmi une liste de choix (conteneur).
+* `log` Une région contenant des informations ajoutées au fur et à mesure dont les plus anciennes peuvent disparaître.
+* `marquee` Une région dynamique contenant des informations non essentielles qui changent fréquemment.
+* `menu` Un contrôle offrant une liste de choix à l’utilisateur (conteneur).
+* `menubar` Un menu qui est destiné à rester visible et qui est usuellement présenté à l’horizontale (conteneur).
+* `menuitem` Une option parmi un groupe contenu dans menu ou menubar.
+* `menuitemcheckbox` Un élément de menu pouvant être coché et possédant trois états : vrai, faux, mixte.
+* `menuitemradio` Un élément de menu parmi un groupe d’autres congénères, dont un seul peut être coché à la fois.
+* `option` Un élément sélectionnable dans une liste.
+* `progressbar` Une barre de progression pour les tâches qui peuvent nécessiter un certain temps.
+* `radiogroup` Un groupe de boutons radio (conteneur).
+* `radio` Un élément de bouton radio parmi un groupe d’autres congénères, dont un seul peut être coché à la fois.
+* `scrollbar` Un contrôle graphique permettant de faire défiler le contenu dans la zone visible
+* `slider` Un contrôle permettant à l’utilisateur de sélectionner une valeur parmi un intervalle donné.
+* `spinbutton` Un contrôle permettant à l’utilisateur de sélectionner une valeur à intervalles réguliers, parmi un intervalle donné.
+* `status` Un conteneur recueillant une information d’état dont l’importance ne justifie pas l’emploi d’une alerte.
+* `tab Un onglet parmi un ensemble.
+* `tablist` Une liste d’onglets (tab) qui sont des références respectives à des conteneurs (tabpanel).
+* `tabpanel` Un conteneur pour les ressources associées à un onglet.
+* `textbox` Un champ d’entrée texte libre.
+* `timer` Un conteneur doté d’un compteur numérique indiquant la quantité de temps écoulé depuis une date, ou restant jusqu’à une date fixée.
+* `tooltip` Un pop-up contextuel affichant la description d’un autre élément.
+* `tree` Une liste contenant une arborescence de groupes pouvant être réduits et redéployés (conteneur).
+* `treegrid` Une grille dont les lignes peuvent être réduites et redéployées (conteneur).
+* `treeitem` Un élément d’arborescence, pouvant en contenir d’autres
 
 ##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
