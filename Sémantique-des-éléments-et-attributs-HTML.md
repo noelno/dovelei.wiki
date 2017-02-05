@@ -87,6 +87,16 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
 ##Accessibilité (ARIA)
+
+* `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
+* `role` : zone du document (_landmark role_), type de widget…
+* `aria-hidden` : masque l'élément
+* `aria-live` : indique qu'un élément s'actualise dans la page (live region)
+* `aria-atomic` : indique s'il faut décrire la live region en entier ou juste la partie qui a changé
+* `aria-busy` : suspend l'annonce de `aria-live` tant que sa valeur est true
+* `aria-relevant` : type de changement dans la région (ajout de contenu, suppression…)
+* `<div tabindex="">` : rend focusable n'importe quel élément
+
 ###Landmark role
 * `article` Un article formant une partie indépendante du document.
 * `columnheader` Un en-tête de colonne.
@@ -107,14 +117,6 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `separator` Un séparateur de contenu ou de groupes d’éléments de menus.
 * `toolbar` Une collection de contrôles fréquemment utilisés représentés sous une forme compacte.
 
-* `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
-* `role` : [text](https://www.w3.org/TR/wai-aria/roles#widget_roles) de zone du document, type de widget…
-* `aria-hidden` : masque l'élément
-* `aria-live` : indique qu'un élément s'actualise dans la page (live region)
-* `aria-atomic` : indique s'il faut décrire la live region en entier ou juste la partie qui a changé
-* `aria-busy` : suspend l'annonce de `aria-live` tant que sa valeur est true
-* `aria-relevant` : type de changement dans la région (ajout de contenu, suppression…)
-* `<div tabindex="">` : rend focusable n'importe quel élément
 
 ##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
