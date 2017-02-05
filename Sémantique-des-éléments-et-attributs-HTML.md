@@ -167,7 +167,9 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `ariaautocomplete` Indique que des suggestions d’autocomplétion sont fournies à l’utilisateur (en ligne dans le champ, en liste, les deux, ou aucune).
 * `aria-checked` Statut coché ou décoché (état).
 * `aria-disabled` Indique que l’élément est perceptible mais désactivé (état).
+* `aria-dropeffect` Indique quelles fonctions sont déclenchées lorsqu’un objet est déposé sur la cible.
 * `aria-expanded` Indique que l’élément est déployé ou réduit (état).
+* `aria-grabbed` Indique l’état de l’élément saisi, dans une opération de glisser-déposer (état)
 * `aria-haspopup` Indique que l’élément possède un menu contextuel.
 * `aria-hidden` Indique que l’élément n’est pas perceptible pour l’utilisateur (état).
 * `aria-invalid` Indique que la valeur entrée ne correspond pas à ce qui est attendu (état).
@@ -186,6 +188,15 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-valuenow` Spécifie la valeur actuelle d’un contrôle d’intervalle. 
 * `aria-valuetext` Spécifie la valeur texte alternative d’`aria-valuenow` lisible par un humain.
 
+##Relations
+* `ariaactivedescendant` Identifie le descendant actif d’un composant.
+* `aria-controls` Identifie les autres éléments dont la présence ou le contenu sont contrôlés par cet élément.
+* `ariadescribedby` Identifie le ou les éléments qui décrivent l’objet (complémentaire à `aria-labelledby`).
+* `aria-flowto` Identifie le ou les éléments suivants pour l’ordre de lecture, autorisant la technologie d’assistance à prendre le pas sur la hiérarchie naturelle du DOM.
+* `arialabelledby` Identifie le ou les éléments qui confèrent une étiquette à l’objet (similaire à `aria-label`).
+* `aria-owns` Établit des relations de parenté lorsque le DOM ne permet pas de le faire. Note : un élément ne peut avoir qu’un seul « possesseur ».
+* `aria-posinset` Définit la position d’un élément dans un ensemble d’autres éléments de type listitem ou treeitem.
+* `aria-setsize` Définit le nombre total d’éléments dans l’ensemble courant de type listitem ou treeitem.
 
 ##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
