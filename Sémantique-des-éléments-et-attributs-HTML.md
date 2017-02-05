@@ -188,7 +188,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-valuenow` Spécifie la valeur actuelle d’un contrôle d’intervalle. 
 * `aria-valuetext` Spécifie la valeur texte alternative d’`aria-valuenow` lisible par un humain.
 
-##Relations
+###Relations
 * `ariaactivedescendant` Identifie le descendant actif d’un composant.
 * `aria-controls` Identifie les autres éléments dont la présence ou le contenu sont contrôlés par cet élément.
 * `ariadescribedby` Identifie le ou les éléments qui décrivent l’objet (complémentaire à `aria-labelledby`).
