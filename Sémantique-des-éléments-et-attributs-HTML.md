@@ -86,14 +86,34 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 ###Autres
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
-##Accessibilité
+##Accessibilité (ARIA)
+###Landmark role
+* `article` Un article formant une partie indépendante du document.
+* `columnheader` Un en-tête de colonne.
+* `definition` Une définition.
+* `directory` Une liste de références aux membres d’un groupe (une table des matières).
+* `document` Une région correspondant à un document (à l’inverse d’une application).
+* `group` Un ensemble d’objets qui ne sont pas destinés à être inclus dans un résumé du document ou dans sa table des matières.
+* `heading` Un en-tête de section.
+* `img` Un conteneur pour un ensemble d’éléments qui forment une image.
+* `list` Une liste d’éléments non interactifs.
+* `listitem` Un élément dans une liste ou une table des matières (directory).
+* `math` Une expression mathématique.
+* `note` Une note annexe au contenu principal.
+* `presentation` Un élément de présentation dont les rôles implicites ne seront pas relayés à l’API d’accessibilité.
+* `region` Une grande partie du document assez importante pour être incluse dans le résumé ou la table des matières.
+* `row` Une ligne de cellules dans une grille.
+* `rowheader` Un en-tête de ligne de cellules dans une grille.
+* `separator` Un séparateur de contenu ou de groupes d’éléments de menus.
+* `toolbar` Une collection de contrôles fréquemment utilisés représentés sous une forme compacte.
+
 * `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
 * `role` : [text](https://www.w3.org/TR/wai-aria/roles#widget_roles) de zone du document, type de widget…
 * `aria-hidden` : masque l'élément
 * `aria-live` : indique qu'un élément s'actualise dans la page (live region)
 * `aria-atomic` : indique s'il faut décrire la live region en entier ou juste la partie qui a changé
 * `aria-busy` : suspend l'annonce de `aria-live` tant que sa valeur est true
-* `aria-channel` : …
+* `aria-relevant` : type de changement dans la région (ajout de contenu, suppression…)
 * `<div tabindex="">` : rend focusable n'importe quel élément
 
 ##Microformats composés
