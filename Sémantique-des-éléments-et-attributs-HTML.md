@@ -88,9 +88,9 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 
 ##Accessibilité
 * `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
-* `role` : type de zone du document
+* `role` : [text](https://www.w3.org/TR/wai-aria/roles#widget_roles) de zone du document, type de widget…
 * `aria-hidden` : masque l'élément
-* `<div tabindex="0">` : rend focusable n'importe quel élément
+* `<div tabindex="">` : rend focusable n'importe quel élément
 
 ##Microformats composés
 * `<div itemscope>` encadre les contenus balisés
