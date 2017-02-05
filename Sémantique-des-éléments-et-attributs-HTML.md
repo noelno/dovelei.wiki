@@ -56,6 +56,7 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<s>` : texte obsolète
 * `<figure>` > `<figcaption>` : légende
 * `<table>` > `<caption>` : légende de tableau
+* `<data>` : donnée sous un format non compréhensible pour un ordinateur, par exemple des chiffres écrits en toutes lettres (l'équivalent de `<time>` pour tout type de données)
 
 ###Systèmes informatiques
 * `<code>` : fragment de code informatique
@@ -190,16 +191,16 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-valuetext` Spécifie la valeur texte alternative d’`aria-valuenow` lisible par un humain.
 
 ###Relations
-* `ariaactivedescendant` Identifie le descendant actif d’un composant.
+* `aria-activedescendant` Identifie le descendant actif d’un composant.
 * `aria-controls` Identifie les autres éléments dont la présence ou le contenu sont contrôlés par cet élément.
-* `ariadescribedby` Identifie le ou les éléments qui décrivent l’objet (complémentaire à `aria-labelledby`).
+* `aria-describedby` Identifie le ou les éléments qui décrivent l’objet (complémentaire à `aria-labelledby`).
 * `aria-flowto` Identifie le ou les éléments suivants pour l’ordre de lecture, autorisant la technologie d’assistance à prendre le pas sur la hiérarchie naturelle du DOM.
-* `arialabelledby` Identifie le ou les éléments qui confèrent une étiquette à l’objet (similaire à `aria-label`).
+* `aria-labelledby` Identifie le ou les éléments qui confèrent une étiquette à l’objet (similaire à `aria-label`).
 * `aria-owns` Établit des relations de parenté lorsque le DOM ne permet pas de le faire. Note : un élément ne peut avoir qu’un seul « possesseur ».
 * `aria-posinset` Définit la position d’un élément dans un ensemble d’autres éléments de type listitem ou treeitem.
 * `aria-setsize` Définit le nombre total d’éléments dans l’ensemble courant de type listitem ou treeitem.
 
-##Microformats composés
+##Microdata
 * `<div itemscope>` encadre les contenus balisés
 * `<div itemprop>` nom des champs
 * `<div itemref>` rattache des balises hors du scope au format
