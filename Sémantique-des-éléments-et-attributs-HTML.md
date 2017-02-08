@@ -55,6 +55,7 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<del>` : texte retiré après publication
 * `<s>` : texte obsolète
 * `<figure>` > `<figcaption>` : légende
+* `<details>` > `<summary>` : légende du contenu
 * `<table>` > `<caption>` : légende de tableau
 * `<data>` : donnée sous un format non compréhensible pour un ordinateur, par exemple des chiffres écrits en toutes lettres (l'équivalent de `<time>` pour tout type de données)
 
