@@ -13,6 +13,7 @@ Mémo des éléments et attributs à utiliser pour contenir un certain type de d
 * `<aside>` : peut contenir une définition, biographie, glossaire, chronologie, autre éclaircissement, astuce, note...  
 Dans une section, peut contenir une citation, une remarque, des ressources complémentaires...
 * `<address>` : informations de contact relatives à l'auteur du contenu de la section, ou au site dans son entièreté.
+* `<details>` : spécifications techniques
 * `<h1>` à `<h6>` : titre de section.  
 Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 * `<hr>` : séparation thématique
