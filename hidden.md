@@ -1,7 +1,3 @@
-(en cours)
-Ces attributs peuvent être utilisés sur tout élément HTML.
-
-###hidden
 Booléen. Spéficie que l'élément n'a pas besoin de l'attention de l'utilisateur à ce stade (signale une étape passée ou à venir). Une sorte de `display: none` avec une sémantique.  
 
 Quelques règles d'utilisation :
