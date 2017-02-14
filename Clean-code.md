@@ -27,3 +27,58 @@ DON'T
  * préfixer les variables relevant de certaines catégories, par exemple les paramètres d'une méthode ("the_"  comme "the_name"), pour les variables locales ("a_" comme "a_name") ou pour les champs d'un objet ("_"). Les IDE modernes vous permettent de le savoir sans avoir besoin de préfixe. 
  * les noms issus d'une private joke, de références culturelles, d'argot etc…
  * utiliser les mêmes noms de méthode d'une classe à une autre alors que celles-ci n'effectuent en réalité pas le même type de traitement.
+
+#Fonctions
+
+DO
+ * Faire de très petites fonctions : 3 lignes d'instructions voire moins (les structures conditionnelles comptent pour une ligne).
+ * Le niveau d'indentation doit rester de deux maxi.
+ * « une fonction ne doit faire qu'une chose » : techniquement une fonction fait toujours plusieurs choses puisqu'il s'agit d'une suite d'instructions. L'astuce est de déterminer si une partie des traitements peut être déléguée a une deuxième fonction donc le nom n'est pas qu'une reformulation de la première.
+ * Les structures conditionnelles qui effectuent des traitements différents selon le type de l'objet devraient rester confinées dans les factories.
+ * Donner aux fonctions des noms descriptifs, quitte à ce qu'ils soient longs.
+ * Garder le même vocabulaire en nommant les entités, pour que l'« histoire » soit plus facile à comprendre
+ * Utiliser un nombre réduit de paramètres. A chaque appel de fonction dans le code, on doit deviner ce que la fonction va faire de ces paramètres. Plus il y en a, plus c'est difficile à deviner.  
+   S'il y en a zéro, aucun travail de réflexion, tout est dans le nom de la fonction.  
+   S'il y en a un, c'est soit qu'un booléen d'information sur le paramètre est attendu, soit que le paramètre est transformé en autre chose (nouvelle valeur de retour). Plus rarement c'est qu'il s'agit d'un événement.  
+   S'il y en a deux, c'est déjà plus difficile, sauf s'il s'agit de paramètres qu'on a l'habitude de voir en binôme (par ex. des coordonnées)  
+   Idéalement embarquez dans un champ de l'objet la valeur que vous vouliez passer en paramètre.  
+   Si ce n'est pas possible, regroupez en un seul paramètre tous les paramètres si cela a du sens de les regrouper ensemble (toujours l'exemple des coordonnées, qui peuvent être regroupées dans un objet Coord aux propriétés x et y)  
+ * Une fonction à un paramètre devrait se lire comme une phrase simple verbe-complément : `write(name);`
+ * Une fonction à plusieurs paramètres devrait comporter l'ordre des arguments dans son nom : `assertExpectedEqualsActual(expected, actual)`
+ * Privilégier les exceptions aux codes d'erreur
+ * Mettre chaque `try catch` dans une fonction dédiée (la fonction fait donc plusieurs choses ? Non, elle fait de la gestion d'erreur).
+ * Idealement les fonctions ne devraient avoir qu'une sortie. Si vous le pouvez, ne faites qu'un seul `return` et n'utilisez pas `break` et `continue`.  
+ * Écrivez vos fonctions comme si vous jetiez un brouillon, puis reformulez les progressivement 
+  
+DON'T 
+ * mélanger différents niveaux d'abstraction : le code doit se lire comme ceci "Pour faire A, il faut faire B, C et D", puis "Pour faire B, il faut faire E et F" etc...  
+ * passer un booléen en paramètre : cela implique qu'il y a plus d'un rôle dans la fonction.  
+ * les effets de bord : la fonction fait quelque chose que son nom n'indique pas, par exemple initialiser une session pour récupérer une valeur. Renommez la fonction pour laisser apparaître cet effet, ou mieux si c'est possible, séparez les traitements.  
+ * Les fonctions qui renvoient un booléen après avoir effectué un traitement. Une fonction répond à quelque chose (renvoie une info sur l'objet) ou fait quelque chose (change un état de l'objet), jamais les deux, sinon la condition devient difficile à lire.  
+ * se répéter. Les répétitions sont sources d'erreur, et c'est l'utilité des fonctions d'être répétées.  
+ 
+ #Commentaires
+ 
+DON'T : commenter.  
+Si un commentaire est nécessaire c'est que le développeur a échoué à rendre la portion de code suffisamment claire pour qu'elle s'explique d'elle-même.  
+Pire encore :  
+ * les commentaires inutiles : pas clairs, redondants, ajoutés uniquement « parce qu'il fallait bien commenter quelque chose »
+ * les commentaires trompeurs, pas actualisés, qui ne reflètent pas exactement ce qu'il y a dans l'entité.
+ * l'historique des modifications. les auteurs des différentes modifications : utiliser Github
+ * les marqueurs de position ( `/* Shortcodes */`, `/* Configuration globale */`…)
+ * les commentaires à la parenthèse fermante. Si vous en avez besoin c'est que vos fonctions sont trop longues.
+ * les commentaires localisés au mauvais endroit
+ * les commentaires avec trop d'informations
+ * les commentaires dont on a du mal à comprendre le lien avec le code qui suit  
+Tous ces types de commentaires ajoutent du bruit à la page et compliquent la tache au lecteur.
+ 
+DO  
+Quelques cas où il est raisonnable de commenter :  
+ * si la licence d'utilisation oblige à préciser le copyright et/ou le nom de l'auteur
+ * décrire le format attendu par la regex (ou mieux, faire une classe utilitaire de regex)
+ * la valeur de retour (si son nom n'est pas suffisamment explicite)
+ * décrire une intention (pourquoi j'ai besoin que ce bloc fasse ça)
+ * avertir des potentielles conséquences de l'utilisation de cette entité
+ * TODO - Noter pour mémo ce qui ne va pas dans la fonction et ce qui est prévu pour l'arranger
+ * Attirer l'attention sur un élément important qui pourrait passer inaperçu
+ * si votre programme est ou comporte une API publique (PHPdoc, Javadoc…)
