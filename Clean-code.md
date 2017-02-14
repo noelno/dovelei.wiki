@@ -81,4 +81,4 @@ Quelques cas où il est raisonnable de commenter :
  * avertir des potentielles conséquences de l'utilisation de cette entité
  * TODO - Noter pour mémo ce qui ne va pas dans la fonction et ce qui est prévu pour l'arranger
  * Attirer l'attention sur un élément important qui pourrait passer inaperçu
- * si votre programme est ou comporte une API publique (PHPdoc, Javadoc…)
+ * si le programme est ou comporte une API publique (PHPdoc, Javadoc…)
