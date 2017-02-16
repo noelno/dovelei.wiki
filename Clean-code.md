@@ -82,3 +82,18 @@ Quelques cas où il est raisonnable de commenter :
  * TODO - Noter pour mémo ce qui ne va pas dans la fonction et ce qui est prévu pour l'arranger
  * Attirer l'attention sur un élément important qui pourrait passer inaperçu
  * si le programme est ou comporte une API publique (PHPdoc, Javadoc…)
+
+#Formatage
+
+* de 200 à 500 lignes par fichier
+* de 80 à 120 caractères par ligne
+* la métaphore du journal : le nom du module doit être suffisamment parlant pour savoir immédiatement si l'on est au bon endroit, les concepts de haut niveau apparaître en premier et ceux de bas niveau en dernier. La plupart des articles sont tous très petits.
+* les sauts de ligne délimitent le passage d'un concept à un autre
+* les fonctions qui ont un rapport entre elles doivent rester proches dans le fichier
+* les fonctions s'appelant les unes les autres doivent être placées les unes au-dessus des autres (l'appelant au-dessus de l'appelé)
+* déclarer les variables locales au plus près de leur utilisation. Si ce n'est pas possible, utiliser une autre variable locale pour récupérer cette valeur et continuer les traitements
+* déclarer les variables d'instance en début de fichier
+* espacer les opérateurs de comparaison, les + et les - des deux côtés
+* ne pas espacer les arguments de fonction dans la parenthèse
+* aligner les déclarations de variables d'instance est inutile et cache souvent un autre problème : si vous avez besoin d'aligner, c'est que votre classe est trop grosse et que vous devez la fractionner
+* conserver la même convention d'écriture sur tout le fichier
