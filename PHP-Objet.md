@@ -112,7 +112,7 @@ Penser à utiliser `str_replace` dans la fonction d'autoload pour virer le chemi
 
 	static function autoload($class){
 		$class = str_replace(__NAMESPACE__ . '\\' , '',$class); //retire le chemin du namespace ainsi que son antislash final
-		$class = str_replace(__NAMESPACE__ . '\\' , '/',$class); //remplace les antislashes par des slashes /
+		$class = str_replace( '\\' , '/',$class); //remplace les antislashes (deux antislashes à la suite = un antislash échappé) par des slashes
 		require 'class/' . $class_name . '.php';
 	}
 
@@ -123,7 +123,7 @@ On peut rendre cette fonction encore plus spécifique, en ajoutant comme conditi
 	static function autoload($class){
 		if(strpos($class, __NAMESPACE__ . '\\') === 0){//si la classe appartient au namespace utilisé par mon Autoload
 			$class = str_replace(__NAMESPACE__ . '\\' , '',$class); //retire le chemin du namespace ainsi que son antislash final
-			$class = str_replace(__NAMESPACE__ . '\\' , '/',$class); //remplace les antislashes par des slashes /
+			$class = str_replace('\\' , '/',$class); //remplace les antislashes par des slashes
 			require 'class/' . $class_name . '.php';
 		}
 	}
