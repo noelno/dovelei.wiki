@@ -7,7 +7,6 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 ###PHP
 
 ####Langage
-* **Procédural**
 * **Orienté Objet**
 * **PHP7**
 
