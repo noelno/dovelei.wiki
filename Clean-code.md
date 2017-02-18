@@ -97,3 +97,13 @@ Quelques cas où il est raisonnable de commenter :
 * ne pas espacer les arguments de fonction dans la parenthèse
 * aligner les déclarations de variables d'instance est inutile et cache souvent un autre problème : si vous avez besoin d'aligner, c'est que votre classe est trop grosse et que vous devez la fractionner
 * conserver la même convention d'écriture sur tout le fichier
+
+#Objets
+Les **structures de données** montrent leur implémentation mais ne font rien de particulier. Les objets cachent leur implémentation de leur donnée mais font plein de traitements dessus.  
+En procédural (avec des structures de données), on peut facilement rajouter des fonctions sans avoir à modifier les structures de données, contrairement à l'objet où l'ajout d'une fonction abstraite oblige a modifier tous les héritiers et les implémentations.   
+A l'inverse, en oop on peut facilement ajouter de nouvelles classes sans impacter les fonctions existantes, mais on ne peut pas traiter de nouvelles structures de données en procédural sans avoir à adapter toutes les fonctions existantes.  
+Les deux sont antinomiques, l'un n'est meilleur que l'autre qu'en fonction du besoin.
+
+* Ne pas laisser transparaître les détails d'implémentation d'un objet de l'extérieur, utiliser des noms reposant sur l'abstraction de l'objet plutôt qu'un `getChamp()`.  
+* Une méthode f d'une instance de classe C ne devrait pouvoir appeler que les méthodes de sa classe ou les méthodes d'un objet de n'importe quelle classe s'il l'a reçue en paramètre, s'il l'a lui-même crée ou s'il le stocke en lui même. A partir du moment où l'objet est sorti de lui-même, il ne doit plus pouvoir appeler ses fonctions. (loi de Demeter). La loi de Demeter ne s'applique qu'aux structures de données  
+* Eviter les variables protégées  
