@@ -99,7 +99,7 @@ Quelques cas où il est raisonnable de commenter :
 * conserver la même convention d'écriture sur tout le fichier
 
 #Objets
-Les **structures de données** montrent leur implémentation mais ne font rien de particulier. Les objets cachent leur implémentation de leur donnée mais font plein de traitements dessus.  
+Les **structures de données** montrent leur implémentation mais ne font rien de particulier. Les **objets** cachent leur implémentation de leur donnée mais font plein de traitements dessus.  
 
 En procédural (avec des structures de données), on peut facilement rajouter des fonctions sans avoir à modifier les structures de données, contrairement à l'objet où l'ajout d'une fonction abstraite oblige a modifier tous les héritiers et les implémentations.  
  
