@@ -4,7 +4,7 @@
 * _Variable_ : "boîte de stockage" d'une valeur
 * _Valeur littérale_ : valeur hors d'une variable. `Ex : var a = 2; //2 est une valeur littérale`
 * _Opérateur_ : signe permettant d'exécuter des calculs et des assignations sur les valeurs 
-* Expression : référence à une variable ou à une valeur. Elle peut être l'expression :
+* `Expression` : référence à une variable ou à une valeur. Elle peut être l'expression :
      * d'une valeur littérale (`2`)
      * de variable (`a`)
      * arithmétique (`a*2`)
