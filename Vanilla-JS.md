@@ -12,8 +12,8 @@ Le mot-clé `var` est fortement recommandé à l'initialisation d'une nouvelle v
 Par contre multiplier une chaîne qui n'est pas un chiffre retourne la valeur `NaN`  
 En cas de comparaison (< > >= <=) : les chaînes se comparent par-rapport à l'ordre alphabétique. "B" > "A" retournera `true` car B est après A dans l'ordre alphabétique.  
 Mais du coup "7" > "27" renverra aussi `true` car 7 arrive après 2 dans l'ordre alphabétique.  
-**Tableaux** : une nouvelle propriété peut facilement être ajoutée dans à un objet littéral même si la clé n'était pas déclarée au départ.  
-**Commentaires** : comme en PHP `/* */`  
+**Tableaux** : il n'existe pas à proprement parler de tableaux en JS, juste des objets littéraux. A noter que contrairement au PHP, les deux syntaxes `objet.cle` et `objet['cle']` fonctionnent pour accéder aux propriétés de l'objet. Une nouvelle propriété peut facilement être ajoutée dans à un objet littéral même si la clé n'était pas déclarée au départ.  
+**Commentaires** : comme en PHP `/* */` ou `//`
 
 ### Portée des variables
 Les variables déclarées dans une fonction ne sont pas accessibles en dehors. Par contre les fonctions peuvent accéder aux variables déclarées avant leur appel (closure), et peuvent les modifier si on ne les redéclare pas avec le mot-clé `var` dans la fonction.  
