@@ -7,14 +7,17 @@ Le mot-clé `debugger` fait un point d'arrêt dans la console
 
 ## Variables
 Le mot-clé `var` est fortement recommandé à l'initialisation d'une nouvelle variable mais pas obligatoire  
+
 **Caractères autorisés** : &_ et a-z 0-9  
+
 **Conversions implicites** : "6" + 2 = 62 (concaténation) mais "6" * 2 = 12 et "6" * 2 = 3. D'où l'habitude de certains développeurs de multiplier par 1 un chiffre sous forme de chaîne pour le convertir en entier ou en float.  
 Par contre multiplier une chaîne qui n'est pas un chiffre retourne la valeur `NaN`  
 En cas de comparaison (< > >= <=) : les chaînes se comparent par-rapport à l'ordre alphabétique. "B" > "A" retournera `true` car B est après A dans l'ordre alphabétique.  
-L'opérateur `==` peut aussi réaliser des conversions implicites si l'un des opérandes est un booléen : le deuxième sera converti en booléen.  
-Les valeurs suivantes seraient converties en `false` : `0`, `-0`, `""`, `NaN`, `null`, `undefined` et `false` (un tableau ou un objet vide retournent `true` !).
 Mais du coup "7" > "27" renverra aussi `true` car 7 arrive après 2 dans l'ordre alphabétique.  
+L'opérateur `==` réalise une conversion implicite si l'un des opérandes est un booléen : le deuxième sera converti en booléen. En `false` s'il s'agit d'une valeurs suivantes : `0`, `-0`, `""`, `NaN`, `null`, `undefined` et `false`, ou en true par défaut. Un tableau ou un objet vide valent donc `true` !  
+
 **Objets** : A noter que contrairement au PHP, les deux syntaxes `objet.cle` et `objet['cle']` fonctionnent pour accéder aux propriétés de l'objet. Une nouvelle propriété peut facilement être ajoutée dans à un objet littéral même si la clé n'était pas déclarée au départ.  
+
 **Commentaires** : comme en PHP `/* */` ou `//`  
 
 ### Portée des variables
