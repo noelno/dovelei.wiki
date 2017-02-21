@@ -3,4 +3,4 @@
 * _Instruction_ : groupe de mots, de nombres et d'opérateurs indiquant la tâche à réaliser
 * _Variable_ : "boîte de stockage" d'une valeur
 * _Valeur littérale_ : valeur hors d'une variable. `Ex : var a = 2; //2 est une valeur littérale`
-* `Opérateur` : signe permettant d'exécuter des calculs et des assignations sur les valeurs 
+* _Opérateur_ : signe permettant d'exécuter des calculs et des assignations sur les valeurs 
