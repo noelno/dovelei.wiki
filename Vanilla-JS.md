@@ -19,6 +19,9 @@ Mais du coup "7" > "27" renverra aussi `true` car 7 arrive après 2 dans l'ordre
 Les variables déclarées dans une fonction ne sont pas accessibles en dehors. Par contre les fonctions peuvent accéder aux variables déclarées avant leur appel (closure), et peuvent les modifier si on ne les redéclare pas avec le mot-clé `var` dans la fonction.  
 Par contre les variables déclarées dans des boucles (par exemple `i`) sont accessibles en dehors.  
 
+### Constantes (ES6)
+Depuis la version ES6, il est possible de déclarer des constantes avec le mot-clé `const`.
+
 ## Structures
 Ternaire : condition ? valeur si true : valeur si false  
 Priorité de l'opérateur `&` sur `|` dans une comparaison  
