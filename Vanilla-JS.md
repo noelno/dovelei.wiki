@@ -13,7 +13,8 @@ Par contre multiplier une chaîne qui n'est pas un chiffre retourne la valeur `N
 En cas de comparaison (< > >= <=) : les chaînes se comparent par-rapport à l'ordre alphabétique. "B" > "A" retournera `true` car B est après A dans l'ordre alphabétique.  
 Mais du coup "7" > "27" renverra aussi `true` car 7 arrive après 2 dans l'ordre alphabétique.  
 **Objets** : A noter que contrairement au PHP, les deux syntaxes `objet.cle` et `objet['cle']` fonctionnent pour accéder aux propriétés de l'objet. Une nouvelle propriété peut facilement être ajoutée dans à un objet littéral même si la clé n'était pas déclarée au départ.  
-**Commentaires** : comme en PHP `/* */` ou `//`
+**Commentaires** : comme en PHP `/* */` ou `//`  
+**Nul** : `0`, `-0`, `""`, `NaN`, `null`, `undefined` et `false` (un tableau ou un objet vide ne sont pas nuls)
 
 ### Portée des variables
 Les variables déclarées dans une fonction ne sont pas accessibles en dehors. Par contre les fonctions peuvent accéder aux variables déclarées avant leur appel (closure), et peuvent les modifier si on ne les redéclare pas avec le mot-clé `var` dans la fonction.  
