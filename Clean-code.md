@@ -112,17 +112,19 @@ Les deux sont antinomiques, l'un n'est meilleur que l'autre qu'en fonction du be
 
 Si vous le pouvez, ne donnez pas de fonction aux structures de données (DTO). Active record est une DTO spéciale
 
-#En attente de mise en forme
 #Erreurs
-methode tryToShutDown() throws ...Error
-* La méthode a risque contient le try / catch sendShutDown()
+* Encapsuler le `try...catch` dans une fonction au nom évocateur et l'appeler dans la partie du code où risque de se déclencher l'erreur
 * Préciser le contexte de l'erreur : quelle opération a échoué, quel type d'erreur, éventuellement tenir un log des erreurs
 * Encapsuler les API est une bonne pratique
-* Retourner un element vide plutot que `null` (cf. [Special Case Pattern](https://martinfowler.com/eaaCatalog/specialCase.html) de Fowler)
+* Retourner un élément vide du type attendu plutôt que `null` (cf. [Special Case Pattern](https://martinfowler.com/eaaCatalog/specialCase.html) de Fowler)
 * En général une seule classe suffit pour lister les exceptions
 * Ecrire le `try...catch` avant l'implémentation de la fonction (TDD)
 
+#Code tiers
+A venir
 
+#TDD
+A venir
 
-Classes
-Constantes statiques publiques en 1er, puis les privées, puis les variables statiques privées, puis
+#Classes
+* Déclarations en début en fichier : les constantes statiques publiques en 1er, puis les privées, puis les variables statiques privées, puis
