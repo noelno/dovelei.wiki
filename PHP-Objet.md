@@ -130,3 +130,28 @@ On peut rendre cette fonction encore plus spécifique, en ajoutant comme conditi
 
 Dans un fichier .php on peut écrire `$merlin = new \chemin\du\namespace\Personnage();` ou `\chemin\du\namespace\Personnage::methodeStatique();` pour qu'il trouve la classe dans un autre namespace. Mais il est plus simple de spécifier en début de fichier quelle classe de quel namespace utiliser par défaut, grâce à l'instruction `use \chemin\du\namespace\nomClasse;`  
 Pour continuer à utiliser les classes générales de PHP (par exemple `Date`), on fera précéder le nom de la classe par un antislash : `$date = new \Date();`
+
+#TP blog
+Nouvelle instance :
+
+    $pdo = new PDO('mysql:dbname=nomdemabase;host=localhost','root','');
+
+Activation des erreurs :
+
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
+
+Requêtes courantes :
+
+    $pdo->exec('INSERT INTO * articles SET maColonne:"valeur1", col2:"valeur2"');//retourne le nombre de lignes affectées
+    $stmt = $pdo->query('SELECT * FROM maTable');
+
+Formats de retour :
+
+    $data = $stmt->fetchAll(PDO::FETCH_OBJ); //permet de récupérer le tout sous forme d'objet
+    $data = $stmt->fetchAll(PDO::FETCH_CLASS, $class_name); //permet de récupérer le tout sous forme d'instance d'une classe particulière
+
+Syntaxe alternative foreach : 
+
+    <?php foreach ($db->query("SELECT * FROM articles","App\Table\Article") as $post) : ?>
+    …
+    <?php endforeach; ?>
