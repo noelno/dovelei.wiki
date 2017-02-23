@@ -131,7 +131,7 @@ On peut rendre cette fonction encore plus spécifique, en ajoutant comme conditi
 Dans un fichier .php on peut écrire `$merlin = new \chemin\du\namespace\Personnage();` ou `\chemin\du\namespace\Personnage::methodeStatique();` pour qu'il trouve la classe dans un autre namespace. Mais il est plus simple de spécifier en début de fichier quelle classe de quel namespace utiliser par défaut, grâce à l'instruction `use \chemin\du\namespace\nomClasse;`  
 Pour continuer à utiliser les classes générales de PHP (par exemple `Date`), on fera précéder le nom de la classe par un antislash : `$date = new \Date();`
 
-#TP blog
+##TP blog
 Nouvelle instance :
 
     $pdo = new PDO('mysql:dbname=nomdemabase;host=localhost','root','');
