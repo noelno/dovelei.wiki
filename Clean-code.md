@@ -126,7 +126,20 @@ Si vous le pouvez, ne donnez pas de fonction aux structures de données (DTO). A
 * Si ce code tiers n'existe pas encore, on peut quand même coder une "interface" en fonction de ce qui est attendu du futur code tiers.
 
 #TDD
+Les tests permettent de modifier le programme sans craindre de casser quelque chose plus loin sans s'en apercevoir.
 
+* Les test sont écrits dans l'ordre suivant :  
+A. Ecrire un code de test  
+B. Ecrire un code de production tout juste suffisant pour passer le test  
+* Les tests doivent être aussi lisibles que le reste du programme
+* Les tests ne sont utilisés qu'en développement, pas en production, donc la problématique des performances ne se pose plus
+* Chaque test doit être séparé en trois blocs : Build -> Operate -> Test
+* Utiliser le moins d'`assert` possible
+* Un test : un concept
+* Le test doit pouvoir s'exécuter rapidement
+* Le test fonctionne indépendamment des autres tests
+* Les tests fonctionnent sur n'importe quel environnement de test
+* Ils retournent obligatoirement `true` ou `false` 
 
 #Classes
-* Déclarations en début en fichier : les constantes statiques publiques en 1er, puis les privées, puis les variables statiques privées, puis
+* Déclarations en début en fichier : les constantes statiques publiques en 1er, puis les constantes statiques privées, puis les variables statiques privées
