@@ -121,12 +121,12 @@ Si vous le pouvez, ne donnez pas de fonction aux structures de données (DTO). A
 * Ecrire le `try...catch` avant l'implémentation de la fonction (TDD)
 
 #Code tiers
-A venir
-
-#TDD
 * Masquer ce code derrière une interface codée par soi-même
 * Coder des "tests d'apprentissage" pour vérifier que le comportement que vous attendez de l'API est bien le sien, et et pour vérifier rapidement que l'API fonctionne toujours comme prévu aux futures udpates
 * Si ce code tiers n'existe pas encore, on peut quand même coder une "interface" en fonction de ce qui est attendu du futur code tiers.
+
+#TDD
+
 
 #Classes
 * Déclarations en début en fichier : les constantes statiques publiques en 1er, puis les privées, puis les variables statiques privées, puis
