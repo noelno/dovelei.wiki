@@ -109,4 +109,20 @@ Les deux sont antinomiques, l'un n'est meilleur que l'autre qu'en fonction du be
 
 * Ne pas laisser transparaître les détails d'implémentation d'un objet de l'extérieur, utiliser des noms reposant sur l'abstraction de l'objet plutôt qu'un `getChamp()`.  
 * Une méthode f d'une instance de classe C ne devrait pouvoir appeler que les méthodes de sa classe ou les méthodes d'un objet de n'importe quelle classe s'il l'a reçue en paramètre, s'il l'a lui-même crée ou s'il le stocke en lui même. A partir du moment où l'objet est sorti de lui-même, il ne doit plus pouvoir appeler ses fonctions. (loi de Demeter). La loi de Demeter ne s'applique qu'aux structures de données  
-* Eviter les variables protégées  
+
+Si vous le pouvez, ne donnez pas de fonction aux structures de données (DTO). Active record est une DTO spéciale
+
+#En attente de mise en forme
+#Erreurs
+methode tryToShutDown() throws ...Error
+* La méthode a risque contient le try / catch sendShutDown()
+* Préciser le contexte de l'erreur : quelle opération a échoué, quel type d'erreur, éventuellement tenir un log des erreurs
+* Encapsuler les API est une bonne pratique
+* Retourner un element vide plutot que `null` (cf. [Special Case Pattern](https://martinfowler.com/eaaCatalog/specialCase.html) de Fowler)
+* En général une seule classe suffit pour lister les exceptions
+* Ecrire le `try...catch` avant l'implémentation de la fonction (TDD)
+
+
+
+Classes
+Constantes statiques publiques en 1er, puis les privées, puis les variables statiques privées, puis
