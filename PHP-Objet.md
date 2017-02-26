@@ -1,6 +1,3 @@
-Intérêt de l'objet au lieu du procédural : plus clair, mieux organisé.  
-Par convention, un fichier par classe.  
-
 ## Appel
 `$instance = new Classe();` //nouvelle instance de classe  
 `$instance->propriete;` //accès à une propriété (sans le `$`)  
@@ -155,3 +152,12 @@ Syntaxe alternative foreach :
     <?php foreach ($db->query("SELECT * FROM articles","App\Table\Article") as $post) : ?>
     …
     <?php endforeach; ?>
+
+Méthode magique `__get` : se déclenche lors de l'appel d'une propriété inaccessible, par exemple une propriété inexistante.
+
+	public function __get($key){
+		$method = 'get' . ucfirst($key);
+		$this->$key = $this->$method();
+		return $this->$key;
+	}
+Avec cette méthode, si je souhaite par exemple afficher la propriété `url` alors qu'elle n'a pas été déclarée dans la classe, c'est `getUrl()` qui est appelée.
