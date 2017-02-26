@@ -150,3 +150,7 @@ Cette responsabilité peut être décrite en quelques mots (25 max) sans conjonc
 Si certaines variables ne sont utilisées que par quelques méthodes, c'est le signe que vous devriez plutôt fractionner votre classe en plusieurs autres.
 * Si vous savez d'avance que votre classe sera amenée à grossir avec le temps (par exemple une classe SQL qui n'implémente pas encore les requêtes UPDATE parce que pas encore eu besoin) c'est aussi le signe que chaque nouvelle entrée devrait plutôt faire partie d'une sous-classe => hériter plutôt que modifier l'existant.
 * Une classe concrète (opposé d'abstraite) peut dépendre de données externes que l'on ne maîtrise pas toujours, par exemple les taux de change, ce qui rend l'écriture d'un test compliquée puisque la valeur attendue change constamment. Pour limiter cette dépendance, on aura recours à une interface intermédiaire contenant une seule méthode, et qui renverra un résultat précis pendant la phase de test.
+
+#Systèmes
+Separation of Concerns : un module, des petites classes, un rôle.
+Relation entre les objets : limiter les dépendances écrites en dur. Préférer l'injection de dépendance et/ou une approche AOP (Aspect-Oriented Programming)
