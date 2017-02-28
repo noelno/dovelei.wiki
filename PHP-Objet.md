@@ -139,7 +139,7 @@ Activation des erreurs :
 
 Requêtes courantes :
 
-    $pdo->exec('INSERT INTO * articles SET maColonne:"valeur1", col2:"valeur2"');//retourne le nombre de lignes affectées
+    $pdo->exec('INSERT INTO maTable SET maColonne = "valeur1", col2 = "valeur2"');//retourne le nombre de lignes affectées
     $stmt = $pdo->query('SELECT * FROM maTable');
 
 Formats de retour :
