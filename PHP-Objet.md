@@ -139,8 +139,15 @@ Pour continuer à utiliser les classes générales de PHP (par exemple `Date`), 
 
 ###Requêtes courantes
 
+####SELECT : 
+    $stmt = $pdo->query('SELECT * FROM maTable');
+    $data = $stmt->fetchAll(); //ou fetch() pour n'en récupérer qu'un
+
+####INSERT :
     $pdo->exec('INSERT INTO maTable SET maColonne = "valeur1", col2 = "valeur2"');//retourne le nombre de lignes affectées
-    $stmt = $pdo->query('SELECT * FROM maTable');
+
+####INSERT requête préparée : 
+    $pdo = '';
 
 ###Formats de retour
 
