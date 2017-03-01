@@ -147,11 +147,13 @@ Formats de retour :
     $data = $stmt->fetchAll(PDO::FETCH_OBJ); //permet de récupérer le tout sous forme d'objet
     $data = $stmt->fetchAll(PDO::FETCH_CLASS, $class_name); //permet de récupérer le tout sous forme d'instance d'une classe particulière
 
-Syntaxe alternative foreach : 
+Syntaxe alternative des structures : 
 
     <?php foreach ($db->query("SELECT * FROM articles","App\Table\Article") as $post) : ?>
     …
     <?php endforeach; ?>
+
+Fonctionne aussi avec `if` `elseif` `else`, `while`…
 
 Méthode magique `__get` : se déclenche lors de l'appel d'une propriété inaccessible, par exemple une propriété inexistante.
 
@@ -161,3 +163,21 @@ Méthode magique `__get` : se déclenche lors de l'appel d'une propriété inacc
 		return $this->$key;
 	}
 Avec cette méthode, si je souhaite par exemple afficher la propriété `url` alors qu'elle n'a pas été déclarée dans la classe, c'est `getUrl()` qui est appelée.
+
+Méthodes statiques et héritage : on a vu que le mot-clé `self::` permettait d'appeler une méthode ou une variable statique au sein de sa classe. Cependant en cas d'héritage, `self::` fait toujours référence à la méthode ou la variable héritée du parent, même après avoir été redéfinie dans la classe héritière. Il existe en fait un autre mot-clé permettant de faire référence à la méthode ou variable de la classe en cours : `::static`.
+
+	class Table{
+
+		protected static $table;
+		
+		private static function getTable(){
+			if (static::$table === null){
+				$class_name = explode('\\', get_called_class()); 
+				static::$table = strtolower(end($class_name)) . 's';
+			}
+			return static::$table;
+		}
+		
+	}
+
+Toutes les classes qui hériteront de Table aur
