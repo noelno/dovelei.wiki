@@ -165,7 +165,7 @@ Se déclenche lors de l'appel d'une propriété inaccessible, par exemple une pr
 	}
 Avec cette méthode, si je souhaite par exemple afficher la propriété `url` alors qu'elle n'a pas été déclarée dans la classe, c'est `getUrl()` qui est appelée.
 
-###Méthodes statiques et héritage
+###Late static binding
 On a vu que le mot-clé `self::` permettait d'appeler une méthode ou une variable statique au sein de sa classe. Cependant en cas d'héritage, `self::` fait toujours référence à la méthode ou la variable héritée du parent, même après avoir été redéfinie dans la classe héritière. Il existe en fait un autre mot-clé permettant de faire référence à la méthode ou variable de la classe en cours : `::static`.
 
 	class Table{
