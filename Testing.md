@@ -1,3 +1,8 @@
+#OOP
+##Tests unitaires
+Les tests permettent de modifier le programme sans craindre de casser quelque chose plus loin sans s'en apercevoir.
+Cf. [Clean-code]
+
 #CSS
 
 * Syntaxe ([CSSLint](http://csslint.net/))
