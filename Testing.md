@@ -1,7 +1,7 @@
 #OOP
 ##Tests unitaires
 Les tests permettent de modifier le programme sans craindre de casser quelque chose plus loin sans s'en apercevoir.   
-Cf. [clean code](Clean-code#tdd)
+Cf. [Clean code - TDD](Clean-code#tdd)
 
 #CSS
 
