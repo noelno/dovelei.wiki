@@ -190,5 +190,7 @@ On a vu que le mot-clé `self::` permettait d'appeler une méthode ou une variab
 Toutes les classes qui hériteront de `Table` auront leur propre valeur de `$table`, ce qui n'aurait pas été le cas si on avait utilisé `self::`.
 Comme `::self`, `__CLASS__` prend pour référence la classe où elle est déclarée. C'est pourquoi on a ici utilisé la fonction `get_called_class()`, qui retourne bien la classe courante, au lieu de `__CLASS__` qui aurait toujours retourné 'Table' même dans les classes héritières.
 
+###uniq_id()
+
 #Source
 [La POO en PHP, de Grafikart](https://www.grafikart.fr/formations/programmation-objet-php)
