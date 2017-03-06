@@ -190,7 +190,28 @@ On a vu que le mot-clé `self::` permettait d'appeler une méthode ou une variab
 Toutes les classes qui hériteront de `Table` auront leur propre valeur de `$table`, ce qui n'aurait pas été le cas si on avait utilisé `self::`.
 Comme `::self`, `__CLASS__` prend pour référence la classe où elle est déclarée. C'est pourquoi on a ici utilisé la fonction `get_called_class()`, qui retourne bien la classe courante, au lieu de `__CLASS__` qui aurait toujours retourné 'Table' même dans les classes héritières.
 
-###uniq_id()
+##Design patterns
+
+###Singleton
+Pour les classes dont on ne veut utiliser qu'une instance durant toute l'exécution de l'application, par exemple une classe de configuration.
+
+	class App{
+		private static $instance;
+		//autres propriétés
+		
+		private function __construct(){
+			//
+		}
+		
+		public static function getInstance(){
+			
+			if(is_null(self::$instance)){
+				self::$instance = new App();
+			}
+			return self::$instance;
+		
+		}
+	}
 
 #Source
 [La POO en PHP, de Grafikart](https://www.grafikart.fr/formations/programmation-objet-php)
