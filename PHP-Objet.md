@@ -204,12 +204,10 @@ Pour les classes dont on ne veut utiliser qu'une instance durant toute l'exécut
 		}
 		
 		public static function getInstance(){
-			
 			if(is_null(self::$instance)){
 				self::$instance = new App();
 			}
 			return self::$instance;
-		
 		}
 	}
 
