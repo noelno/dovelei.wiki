@@ -16,7 +16,7 @@ Largement basée sur une réponse collaborative maintenue par [Joel Coehoorn](ht
 
 ###Vérification du support des éventuelles fonctionnalités HTML5 utilisées sur le panel de test.  
 Quand : tout au long du développement : _avant_ d'implémenter ces services, à chaque ajout d'un code externe susceptible de dépendre de ces services, et avant la mise en ligne.
-**Sources** : 
+**Voir** : 
 * [HTML5 Please](http://html5please.com/)
 * [Caniuse](http://caniuse.com/)
 * [Opera Mini Tips](https://operamini.tips/)
