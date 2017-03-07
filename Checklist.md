@@ -3,12 +3,15 @@ Largement basée sur une réponse collaborative maintenue par [Joel Coehoorn](ht
 
 #Interface utilisateur
 ##Panel de test
-**Dernière version stable des navigateurs suivants : **
+
+**Dernière version stable des navigateurs suivants :**
+
 * Windows : IE, IE Edge, Firefox, Chrome et Opera
 * Mac : Safari, Firefox, Chrome et Opera
 * Linux : Opera, Firefox, Chrome
 * iOS : Safari Mobile et tablette, Chrome, Firefox et Opera Mini
 * Android : Opera Mini, Chrome, Firefox, Android Browser
+
 
 * Vérification du support des éventuelles fonctionnalités HTML5 utilisées sur le panel d'OS et de navigateurs.  
 **Outils** : HTML5 Please, caniuse, Opera Mini Tips.
