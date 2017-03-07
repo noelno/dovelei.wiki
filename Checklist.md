@@ -14,9 +14,17 @@ Largement basée sur une réponse collaborative maintenue par [Joel Coehoorn](ht
 
 ***
 
-###Vérification du support des éventuelles fonctionnalités HTML5 utilisées sur le panel ci-dessus.  
+###Vérification du support des éventuelles fonctionnalités HTML5 utilisées sur le panel de test.  
+Quand : tout au long du développement : _avant_ d'implémenter ces services, à chaque ajout d'un code externe susceptible de dépendre de ces services, et avant la mise en ligne.
 **Sources** : 
 * [HTML5 Please](http://html5please.com/)
 * [Caniuse](http://caniuse.com/)
 * [Opera Mini Tips](https://operamini.tips/)
 
+
+
+#Sécurité
+Log de la base de données (dernières requêtes, modifications SQL)  
+Sauvegarde hebdomadaires   
+Envoyer un mail d’alerte quand le lot est plus lourd que d’habitudes, quand beaucoup de requêtes post sont envoyées à la suite  
+Conserver tous les logs sur trois mois  
