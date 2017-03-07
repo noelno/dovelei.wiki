@@ -14,7 +14,7 @@ Largement basée sur une réponse collaborative maintenue par [Joel Coehoorn](ht
 
 ***
 
-###1. Vérification du support des éventuelles fonctionnalités HTML5 utilisées sur le panel de test.  
+###1. Vérification du support des éventuelles fonctionnalités HTML5 utilisées dans l'application sur le panel de test.  
 Quand : tout au long du développement : _avant_ d'implémenter ces services, à chaque ajout d'un code externe susceptible de dépendre de ces services, et à la fin du développement pour être sûr(e) que rien n'ait échappé à notre vigilance.  
 
 **Information** : 
