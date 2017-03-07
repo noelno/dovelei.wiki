@@ -15,13 +15,17 @@ Largement basée sur une réponse collaborative maintenue par [Joel Coehoorn](ht
 ***
 
 ###Vérification du support des éventuelles fonctionnalités HTML5 utilisées sur le panel de test.  
-Quand : tout au long du développement : _avant_ d'implémenter ces services, à chaque ajout d'un code externe susceptible de dépendre de ces services, et avant la mise en ligne.
-**Voir** : 
-* [HTML5 Please](http://html5please.com/)
-* [Caniuse](http://caniuse.com/)
-* [Opera Mini Tips](https://operamini.tips/)
+Quand : tout au long du développement : _avant_ d'implémenter ces services, à chaque ajout d'un code externe susceptible de dépendre de ces services, et à la fin du développement pour être sûr(e) que rien n'ait échappé à notre vigilance.  
 
+**Information** : 
+* [Caniuse](http://caniuse.com/) - La référence en termes d'information sur le support des différentes fonctionnalités HTML et CSS. Le plus complet et détaillé.
+* [HTML5 Please](http://html5please.com/) - Support HTML5 et CSS3, sous forme de liste. Le plus rapide à survoler.
+* [Opera Mini Tips](https://operamini.tips/) - Liste des fonctionnalités non supportées par Opera Mini, et les alternatives.
 
+**Autres outils** :  
+* Tests fonctionnels (à venir)
+
+###Vérification du rendu CSS sur le panel de test
 
 #Sécurité
 Log de la base de données (dernières requêtes, modifications SQL)  
