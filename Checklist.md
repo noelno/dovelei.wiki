@@ -23,7 +23,7 @@ Quand : tout au long du développement : _avant_ d'implémenter ces services ou 
 * [Opera Mini Tips](https://operamini.tips/) - Liste des fonctionnalités non supportées par Opera Mini, et les alternatives.
 
 **Autres outils** :  
-* [https://modernizr.com/](Modernizr), pour offrir un fallback aux navigateurs n'implémentant pas lesdites fonctionnalités
+* [Modernizr](https://modernizr.com/), pour offrir un fallback aux navigateurs n'implémentant pas lesdites fonctionnalités
 * Tests fonctionnels (à venir)
 
 ###Vérification du rendu CSS sur le panel de test
