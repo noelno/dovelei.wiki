@@ -15,7 +15,8 @@ Largement basée sur une réponse collaborative maintenue par [Joel Coehoorn](ht
 ***
 
 ###Vérification du support des éventuelles fonctionnalités HTML5 utilisées sur le panel ci-dessus.  
-**Outils** : 
-* [HTML5 Please](http://html5please.com/), [Caniuse](http://caniuse.com/), [Opera Mini Tips](https://operamini.tips/) pour s'informer sur les fonctionnalités à éviter en production car encore trop peu ou mal implémentées.
-* 
+**Sources** : 
+* [HTML5 Please](http://html5please.com/)
+* [Caniuse](http://caniuse.com/)
+* [Opera Mini Tips](https://operamini.tips/)
 
