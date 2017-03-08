@@ -79,7 +79,7 @@ Les éléments suivants doivent être présents :
 
 ## Structuration de l'information
 
-* Il y a au moins une balise <h1> ou une balise portant un rôle ARIA heading par page
+* Il y a au moins une balise `<h1>` ou une balise portant un rôle ARIA heading par page
 * La zone d'en-tête de la page est structurée via une balise `<header>`
 * Les zones de navigation principales et secondaires sont structurées via une balise `<nav>`
 * La balise `<nav>` est réservée à la structuration des zones de navigations principales et secondaires
