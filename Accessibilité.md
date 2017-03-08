@@ -1,4 +1,4 @@
-_Initialement publié sur le wiki de l'[Université Populaire Syrienne](http://ernesto-integrateur.synology.me/dokuwiki/doku.php?id=specifications:accessibilite)_
+_Initialement publié sur le [wiki du projet Université Populaire Syrienne](http://ernesto-integrateur.synology.me/dokuwiki/doku.php?id=specifications:accessibilite)_
 
 L'objet de cette section est de lister les normes à respecter pour assurer une accessibilité maximale aux personnes porteuses d'une déficience visuelle, auditive ou autre qui pourrait entraver leur expérience de navigation.
 
