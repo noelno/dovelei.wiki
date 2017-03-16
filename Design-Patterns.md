@@ -16,7 +16,7 @@ Une classe décoratrice décore une autre classe :
 * elle a les mêmes fonctions que cette classe, éventuellement surchargées
 * + d'autres méthodes au besoin
 
-####Pourquoi le decorator et pas l'héritage ou une interface ?
+#### Pourquoi le décorateur et pas l'héritage ou une interface ?
 
 Avec le decorator
 
