@@ -1,25 +1,26 @@
 Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.  
 **En gras** : incontournable.
 
-#Sommaire
+# Sommaire
 
-##Stack
-###PHP
+## Stack
+### PHP
 
-####Langage
+#### Langage
 * **Orienté Objet**
 * **PHP7**
 
-####Concepts
+#### Concepts
 * **Modèle-Vue-Contrôleur**
-* **Designs patterns**
+* **Design patterns**
 * **API REST**
 * **TDD**
+* **Clean code**
 * **Refactoring**
 
 ####Framework (au choix)
 * **Laravel**
-* **Symfony2**
+* **Symfony**
 * Twig
 * Slim Framework
 * CodeIgniter
@@ -36,7 +37,6 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * **Xdebug**
 * Composer
 * **PHPunit**
-* GrumPHP
 
 ***
 
@@ -44,7 +44,7 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 
 ####Langage
 * **[[Vanilla JS|vanilla-js]]**
-* **ECMAScript 2015** + 2016
+* **ECMAScript 2015**
 
 ####Bibliothèques
 * **jQuery**
