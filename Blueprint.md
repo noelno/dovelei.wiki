@@ -18,7 +18,7 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * **Clean code**
 * **Refactoring**
 
-####Framework (au choix)
+#### Framework (au choix)
 * **Laravel**
 * **Symfony**
 * Twig
@@ -26,32 +26,32 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * CodeIgniter
 * CakePHP
 
-####CMS (au choix)
+#### CMS (au choix)
 * **Wordpress**
 * SPIP
 * Drupal
 * Joomla
 * Moodle
 
-####Workflow
+#### Workflow
 * **Xdebug**
 * Composer
 * **PHPunit**
 
 ***
 
-###JavaScript
+### JavaScript
 
-####Langage
+#### Langage
 * **[[Vanilla JS|vanilla-js]]**
 * **ECMAScript 2015**
 
-####Bibliothèques
+#### Bibliothèques
 * **jQuery**
 * Lodash
 * D3.js
 
-####Framework
+#### Framework
 * **Angular**
 * Ember
 * React
@@ -61,13 +61,13 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 
 ***
 
-###HTML/CSS
+### HTML/CSS
 * API HTML5
 * CSS3
 * Bootstrap
 * Sass
 
-####Concepts
+#### Concepts
 * Adaptative & responsive design
 * Accessibilité
 * Amélioration progressive
@@ -75,15 +75,15 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 
 ***
 
-###Autres
+### Autres
 
-####Git + Github
+#### Git + Github
 * Gestion des versions
 * Déploiement
 * Gestion des bugs 
 * Documentation
 
-####Bases de données
+#### Bases de données
 * SQL
 * Merise
 * MySQL
@@ -91,10 +91,10 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 * Mongo
 * Redis
 
-####Moteur de recherche
+#### Moteur de recherche
 * ElasticSearch
 
-####Sysadmin
+#### Sysadmin
 * Hardware
 * OS Linux
 * Installation et configuration d'un serveur LAMP
