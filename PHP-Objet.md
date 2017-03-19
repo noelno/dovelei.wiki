@@ -98,7 +98,7 @@ Pour charger l'autoload :
 	Autoloader::register();
 	$merlin = new Personnage(); //la classe personnage sera chargée automatiquement
 
-##Namespace
+## Namespace
 
 Deux classes ne peuvent avoir le même nom (conflits)  
 La solution : les namespaces (équivalent du package en Java)  
@@ -128,33 +128,33 @@ On peut rendre cette fonction encore plus spécifique, en ajoutant comme conditi
 Dans un fichier .php on peut écrire `$merlin = new \chemin\du\namespace\Personnage();` ou `\chemin\du\namespace\Personnage::methodeStatique();` pour qu'il trouve la classe dans un autre namespace. Mais il est plus simple de spécifier en début de fichier quelle classe de quel namespace utiliser par défaut, grâce à l'instruction `use \chemin\du\namespace\nomClasse;`  
 Pour continuer à utiliser les classes générales de PHP (par exemple `Date`), on fera précéder le nom de la classe par un antislash : `$date = new \Date();`
 
-##TP blog
-###Nouvelle instance
+## TP blog
+### Nouvelle instance
 
     $pdo = new PDO('mysql:dbname=nomdemabase;host=localhost','root','');
 
-###Activation des erreurs
+### Activation des erreurs
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
 
-###Requêtes courantes
+### Requêtes courantes
 
-####SELECT : 
+#### SELECT : 
     $stmt = $pdo->query('SELECT * FROM maTable');
     $data = $stmt->fetchAll(); //ou fetch() pour n'en récupérer qu'un
 
-####INSERT :
+#### INSERT :
     $pdo->exec('INSERT INTO maTable SET maColonne = "valeur1", col2 = "valeur2"');//retourne le nombre de lignes affectées
 
-####INSERT requête préparée : 
+#### INSERT requête préparée : 
     $pdo = '';
 
-###Formats de retour
+### Formats de retour
 
     $data = $stmt->fetchAll(PDO::FETCH_OBJ); //permet de récupérer le tout sous forme d'objet
     $data = $stmt->fetchAll(PDO::FETCH_CLASS, $class_name); //permet de récupérer le tout sous forme d'instance d'une classe particulière
 
-###Syntaxe alternative des structures 
+### Syntaxe alternative des structures 
 
     <?php foreach ($db->query("SELECT * FROM articles","App\Table\Article") as $post) : ?>
     …
@@ -162,7 +162,7 @@ Pour continuer à utiliser les classes générales de PHP (par exemple `Date`), 
 
 Fonctionne aussi avec `if` `elseif` `else`, `while`…
 
-###Méthode magique `__get`
+### Méthode magique `__get`
 Se déclenche lors de l'appel d'une propriété inaccessible, par exemple une propriété inexistante.
 
 	public function __get($key){
@@ -172,7 +172,7 @@ Se déclenche lors de l'appel d'une propriété inaccessible, par exemple une pr
 	}
 Avec cette méthode, si je souhaite par exemple afficher la propriété `url` alors qu'elle n'a pas été déclarée dans la classe, c'est `getUrl()` qui est appelée.
 
-###Late static binding
+### Late static binding
 On a vu que le mot-clé `self::` permettait d'appeler une méthode ou une variable statique au sein de sa classe. Cependant en cas d'héritage, `self::` fait toujours référence à la méthode ou la variable héritée du parent, même après avoir été redéfinie dans la classe héritière. Il existe en fait un autre mot-clé permettant de faire référence à la méthode ou variable de la classe en cours : `::static`.
 
 	class Table{
@@ -190,9 +190,9 @@ On a vu que le mot-clé `self::` permettait d'appeler une méthode ou une variab
 Toutes les classes qui hériteront de `Table` auront leur propre valeur de `$table`, ce qui n'aurait pas été le cas si on avait utilisé `self::`.
 Comme `::self`, `__CLASS__` prend pour référence la classe où elle est déclarée. C'est pourquoi on a ici utilisé la fonction `get_called_class()`, qui retourne bien la classe courante, au lieu de `__CLASS__` qui aurait toujours retourné 'Table' même dans les classes héritières.
 
-##Design patterns
+## Design patterns
 
-###Singleton
+### Singleton
 Pour les classes dont on ne veut utiliser qu'une instance durant toute l'exécution de l'application, par exemple une classe de configuration.
 
 	class App{
@@ -211,5 +211,5 @@ Pour les classes dont on ne veut utiliser qu'une instance durant toute l'exécut
 		}
 	}
 
-#Source
+# Source
 [La POO en PHP, de Grafikart](https://www.grafikart.fr/formations/programmation-objet-php)
