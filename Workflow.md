@@ -1,5 +1,3 @@
-Comment implémenter progressivement les centaines de bonnes pratiques diffusées sur le web en termes de développement, d'accessibilité, de performance, de sécurité, de code propre sans rien oublier ET avec des contraintes budgétaires ?… Je ne sais pas encore mais j'y travaille.
-
 * Mise en place d’un environnement de dev
 * Création d’un nouveau projet dans Gitlab
 * Création d’un répertoire contenant les livrables de la phase de conception
