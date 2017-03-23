@@ -26,6 +26,3 @@ Notes de lectures sur le développement web.
 
 #### JS
 * [[Bases|Vanilla-JS]]
-
-#### PHP
-* [[Objet|PHP-Objet]]
