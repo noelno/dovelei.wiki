@@ -36,3 +36,6 @@ Editer les points de montage utilisés par Redis, Postgresql et gitlab pour qu'i
         - /Users/'whoami'/sites/gitlab/redis:/var/lib/redis:Z
 
 Puis lancer `docker-compose up` pour télécharger le container.
+
+Une fois l'installation terminée, accéder à l'url http://localhost:10080 (par défaut si vous n'avez pas changé le port).  
+Pour interrompre gracieusement gitlab, faire Ctrl + C dans la console.
