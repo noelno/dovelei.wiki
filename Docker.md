@@ -26,6 +26,8 @@ Se placer dans le dossier cible ( par exemple `cd Sites/gitlab`) et saisir la co
 
     curl "https://raw.githubusercontent.com/sameersbn/docker-gitlab/master/docker-compose.yml" -o "outfile"
 
+(on préfèrera ce conteneur au conteneur officiel car il s'installe beaucoup plus simplement. Cf. [https://github.com/sameersbn/docker-gitlab](https://github.com/sameersbn/docker-gitlab) pour la documentation complète)
+
 Editer le fichier en ajoutant les trois clés secrètes GITLAB_SECRETS_DB_KEY_BASE, GITLAB_SECRETS_SECRET_KEY_BASE et GITLAB_SECRETS_OTP_KEY_BASE. Ces clés doivent faire 64 caractères et peuvent être générées sur [https://8-p.info/pwgen/](https://8-p.info/pwgen/).  
 
 Editer les points de montage utilisés par Redis, Postgresql et gitlab pour qu'ils correspondent à un vrai chemin sur votre ordinateur. (peut nécessiter d'accéder aux préférences Docker pour autoriser l'accès au répertoire) : 
