@@ -18,7 +18,7 @@ Dans une section, peut contenir une citation, une remarque, des ressources compl
 Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 * `<hr>` : séparation thématique
 
-##Liens
+## Liens
 * `<a rel="alternate">` version alternative du document courant
 * `<a rel="archives">` archives
 * `<a rel="author">` auteur du document (site perso ou mail)
@@ -70,14 +70,14 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<samp>` : message retourné par le système (sortie système)
 * `<pre>` > `<samp>` : idem sous forme de bloc
 
-###Langues étrangères
+### Langues étrangères
 * `<ruby>`, `<rp>` et `<rt>` : annotations Ruby (annotations au-dessus des kanjis pour donner leur prononciation).
 * `<bdo>` surcharge le sens de lecture
 * `<bdi>`
 * `<span lang=en>` à spécifier sur le texte dont la langue diffère du reste du document
 * `<span dir=rtl>` à spécifier sur le texte dont le sens de lecture diffère du reste du document
 
-###Embarqué
+### Embarqué
 * Contenu de l'attribut alt `<img alt="">`  
 Image d'illustration : description de l'image  
 Image à texte : le texte  
@@ -87,10 +87,10 @@ Image faisant suite a un texte descriptif : rien
 Image décorative : rien  
 Image découpée en plusieurs : seule la première doit comporter une image alternative
 
-###Autres
+### Autres
 * `<div hidden>` à spécifier sur un élément auquel il n'est actuellement pas pertinent d'accéder
 
-##Accessibilité (ARIA)
+## Accessibilité (ARIA)
 
 * `aria-label` : indique le rôle de l'élément (au cas ou celui-ci manquerait de sémantique)
 * `role` : zone du document (_landmark role_), structure de document, widget…
@@ -101,7 +101,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-relevant` : type de changement dans la région (ajout de contenu, suppression…)
 * `<div tabindex="">` : rend focusable n'importe quel élément
 
-###Landmark roles
+### Landmark roles
 * `application` Région correspondant à une application web (à l’inverse d’un document statique).
 * `banner` Typiquement, l’en-tête comprenant un logo et éventuellement un outil de recherche.
 * `complementary` Section complémentaire à la section principale (main), de même niveau, qui peut rester pertinente lorsqu’elle en est détachée.
@@ -111,7 +111,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `navigation` Ensemble de liens de navigation.
 * `search` Une région contenant des objets qui dans leur ensemble constituent un outil de recherche.
 
-###Structure de document
+### Structure de document
 * `article` Un article formant une partie indépendante du document.
 * `columnheader` Un en-tête de colonne.
 * `definition` Une définition.
@@ -131,7 +131,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `separator` Un séparateur de contenu ou de groupes d’éléments de menus.
 * `toolbar` Une collection de contrôles fréquemment utilisés représentés sous une forme compacte.
 
-###Widgets
+### Widgets
 * `alert` Un message d’alerte.
 * `alertdialog` Un dialogue contenant un message d’alerte.
 * `button` Un contrôle d’entrée (un bouton) destiné à déclencher des actions lorsqu’il est cliqué ou pressé.
@@ -167,7 +167,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `treegrid` Une grille dont les lignes peuvent être réduites et redéployées (conteneur).
 * `treeitem` Un élément d’arborescence, pouvant en contenir d’autres
 
-###Interface
+### Interface
 * `ariaautocomplete` Indique que des suggestions d’autocomplétion sont fournies à l’utilisateur (en ligne dans le champ, en liste, les deux, ou aucune).
 * `aria-checked` Statut coché ou décoché (état).
 * `aria-disabled` Indique que l’élément est perceptible mais désactivé (état).
@@ -192,7 +192,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-valuenow` Spécifie la valeur actuelle d’un contrôle d’intervalle. 
 * `aria-valuetext` Spécifie la valeur texte alternative d’`aria-valuenow` lisible par un humain.
 
-###Relations
+### Relations
 * `aria-activedescendant` Identifie le descendant actif d’un composant.
 * `aria-controls` Identifie les autres éléments dont la présence ou le contenu sont contrôlés par cet élément.
 * `aria-describedby` Identifie le ou les éléments qui décrivent l’objet (complémentaire à `aria-labelledby`).
@@ -202,14 +202,14 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-posinset` Définit la position d’un élément dans un ensemble d’autres éléments de type listitem ou treeitem.
 * `aria-setsize` Définit le nombre total d’éléments dans l’ensemble courant de type listitem ou treeitem.
 
-##Microdata
+## Microdata
 * `<div itemscope>` encadre les contenus balisés
 * `<div itemprop>` nom des champs
 * `<div itemref>` rattache des balises hors du scope au format
 * `<div itemtype>` url du type de format
 * `<div itemid>` id du format
 
-###Types courants
+### Types courants
 * XFN : relations entre le propriétaire du site lié et l'auteur du lien  
 * hCard : adresse postale
 * hAtom : article pour syndication
