@@ -110,3 +110,8 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 * cssmin : minifie le css  
 
 Conseil : sur angular, ajouter l’option mangle:false pour empêcher le renommage des dépendances par uglify au moment de la minification.
+
+# Sources
+
+* [Tutoriel Grunt : Découverte de Grunt](http://www.grafikart.fr/tutoriels/grafikart/grunt-introduction-470), de Grafikart
+* [Grunt for People Who Think Things Like Grunt are Weird and Hard](https://24ways.org/2013/grunt-is-not-weird-and-hard/), de Chris Coyier
