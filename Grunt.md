@@ -102,6 +102,10 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 * Pour regarder dans tous les dossiers : `['**/*.js']`
 * Pour ignorer une source : `['js/*.js', '!js/*.min.js']` //va prendre tous les fichiers js sauf ceux terminant par min.js
 
+## Watch
+
+Plutôt que de relancer manuellement `grunt` à chaque modification d’un fichier, on peut utiliser le plugin watch qui permet de surveiller certains fichiers et de lancer automatiquement certaines tâches dès qu’un fichier surveillé est modifié.
+
 ## Plugins intéressants
 
 [jshint](https://www.npmjs.com/package/grunt-contrib-jshint) : vérifie la validité du js 
