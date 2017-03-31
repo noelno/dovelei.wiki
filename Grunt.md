@@ -92,7 +92,7 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
         
     }
 
-   grunt.registerTask(‘default’, [‘concat’, ‘uglify’]);
+    grunt.registerTask(‘default’, [‘concat’, ‘uglify’]);
 
 `registerTask()` permet de regrouper plusieurs taches en une seule. Il suffit ensuite de lancer commande `grunt`, ce qui lancera la tâche par defaut - c'est à dire la tache `default`.
 
