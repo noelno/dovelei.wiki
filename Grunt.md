@@ -6,7 +6,7 @@ Par exemple il permet de :
 * linter son code source
 * concaténer et minifier des feuilles de script ou de style
 * autoprexifer certaines propriétés CSS
-* commiter automatiquement
+* faire des commits automatiques sur Git
 * automatiser l'incrémentation des numéros de version des assets
 * lancer les tests unitaires
 
@@ -22,7 +22,7 @@ Par exemple il permet de :
 
 ## Ajouter une dépendance dans package.json
     npm install grunt --save-dev
-Penser à ajouter le répertoire node_modules à gitignore
+Penser à ajouter le répertoire node_modules à .gitignore
 
 ## Écrire les tâches
 Créer un fichier gruntfile.js à la racine du projet, et y écrire :
@@ -39,32 +39,33 @@ Les instructions d'installation sont sur la page de présentation de chaque plug
 
    npm install grunt-contrib-concat --save-dev
 
-Le plugin sera ajouté aux dépendances.
+Le plugin sera ajouté aux dépendances dans package.json.
 
-Ajouter la configuration du plugin dans gruntfile.js.
-exemple pour le plugin concat :
+Récupérer dans la doc la configuration du plugin et la coller dans gruntfile.js.
 
-module.exports = function(grunt){
-    
-    // Project configuration. 
-    grunt.initConfig({
-        
-      concat: {
-        dist: {
-          src: ['lib/js/*.js'],
-          dest: 'lib/js/min.js'
-        }
-      }
-      
-    });
-    grunt.loadNpmTasks('grunt-contrib-concat');
-   //plutôt que de charger chaque tâche une par une, on peut utiliser le plugin load-grunt-task
-    
-}
-lancer la tache grunt concat:dist (ou grunt concat)
+Par exemple pour le plugin grunt-contrib-concat :
 
-Regrouper différentes tâches en une seule.
-grunt.registerTask(‘default’, [‘concat’, ‘uglify’]);
+    module.exports = function(grunt){
+
+        // Project configuration. 
+        grunt.initConfig({
+           concat: {
+                 dist: {
+                     src: ['lib/js/*.js'],
+                     dest: 'lib/js/min.js'
+                 }
+            }
+        });
+        grunt.loadNpmTasks('grunt-contrib-concat');      
+ 
+    }
+
+Puis en ligne de commande, lancer la tache avec l'instruction `grunt concat:dist` (ou `grunt concat` dans le cas où il n'y aurait qu'une seule tâche liée à concat, ce qui est le cas ici : il n'y a que dist).  
+dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser un autre.
+
+## Regrouper différentes tâches en une seule
+   grunt.registerTask(‘default’, [‘concat’, ‘uglify’]);
+
 
 puis lancer juste la commande grunt, ce qui lancera la tâche default
 
