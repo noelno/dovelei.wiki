@@ -9,6 +9,7 @@ Par exemple il permet de :
 * faire des commits automatiques sur Git
 * automatiser l'incrémentation des numéros de version des assets
 * lancer les tests unitaires
+* optimiser des images
 * surveiller des fichiers et de lancer des tâches quand ceux-ci sont modifiés
 
 # Utilisation
