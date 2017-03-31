@@ -94,11 +94,17 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 
 `registerTask()` permet de regrouper plusieurs taches en une seule. Il suffit ensuite de lancer commande `grunt`, ce qui lancera la tâche par defaut - c'est à dire la tache `default`.
 
-Pour fouiller dans tous les dossiers : **  
-Pour ignorer une source : !chemin/de/la/source.js  
+# Paths
 
-js hint : vérifie la validité du js (15mn)  
-uglify: concatene et minifie js  
-cssmin : minifie le css  
+* Pour récupérer tous les fichiers js : ['mon-repertoire/*.js']
+* Pour récupérer tous les fichiers js mais en chargeant un des js en premier : ['mon-repertoire/jquery.min.js', 'mon-repertoire/*.js']
+* Pour regarder dans tous les dossiers : ['**/*.js']
+* Pour ignorer une source : ['!chemin/de/la/source.js']
 
-sur angular, ajouter l’option mangle:false pour empêcher le renommage des noms de fonction par uglify au moment de la concaténation.
+# Plugins intéressants
+
+* js hint : vérifie la validité du js 
+* uglify: concatene et minifie js  
+* cssmin : minifie le css  
+
+Conseil : sur angular, ajouter l’option mangle:false pour empêcher le renommage des dépendances par uglify au moment de la minification.
