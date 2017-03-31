@@ -105,23 +105,24 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 
 ## Plugins intéressants
 
-* [jshint](https://www.npmjs.com/package/grunt-contrib-jshint) : vérifie la validité du js 
+[jshint](https://www.npmjs.com/package/grunt-contrib-jshint) : vérifie la validité du js 
 
     npm install grunt-contrib-jshint --save-dev
 
-* [uglify](https://www.npmjs.com/package/grunt-contrib-uglify) : concatène et minifie le js  
+[uglify](https://www.npmjs.com/package/grunt-contrib-uglify) : concatène et minifie le js  
 
     npm install grunt-contrib-uglify --save-dev
 
-* [cssmin](https://www.npmjs.com/package/grunt-contrib-cssmin) : minifie le css  
+Conseil : sur Angular, ajouter l’option `mangle:false` pour empêcher le renommage des dépendances par uglify au moment de la minification.
+
+[cssmin](https://www.npmjs.com/package/grunt-contrib-cssmin) : minifie le css  
 
     npm install grunt-contrib-cssmin --save-dev
 
-* [watch](https://www.npmjs.com/package/grunt-contrib-watch) : surveille certaines sources et lance une ou plusieurs tâches dès qu'elles sont modifiées
+[watch](https://www.npmjs.com/package/grunt-contrib-watch) : surveille certaines sources et lance une ou plusieurs tâches dès qu'elles sont modifiées
 
     npm install grunt-contrib-watch --save-dev
 
-Conseil : sur Angular, ajouter l’option `mangle:false` pour empêcher le renommage des dépendances par uglify au moment de la minification.
 
 # Sources
 
