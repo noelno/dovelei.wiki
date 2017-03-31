@@ -66,6 +66,8 @@ Par exemple pour le plugin grunt-contrib-concat :
 Puis en ligne de commande, lancer la tache avec l'instruction `grunt concat:dist` (ou `grunt concat` dans le cas où il n'y aurait qu'une seule tâche liée à concat, ce qui est le cas ici : il n'y a que dist).  
 dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser un autre, par exemple 'fusion'.
 
+Note : la ligne grunt.loadNpmTasks peut être omise si vous installez le plugin [load-grunt-tasks](https://www.npmjs.com/package/load-grunt-tasks).
+
 ## Désinstaller un plugin
 
     npm uninstall nom-du-plugin --save
@@ -172,6 +174,9 @@ Conseil : sur Angular, ajouter l’option `mangle:false` pour empêcher le renom
 
     npm install grunt-contrib-watch --save-dev
 
+[phpcs](https://www.npmjs.com/package/grunt-phpcs) : linter PHP avec conventions d'écriture PSR
+
+    npm install grunt-phpcs --save-dev
 
 # Sources
 
