@@ -98,10 +98,10 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 
 ## Paths
 
-* Pour récupérer tous les fichiers js : ['mon-repertoire/*.js']
-* Pour récupérer tous les fichiers js mais en chargeant un des js en premier : ['mon-repertoire/jquery.min.js', 'mon-repertoire/*.js']
-* Pour regarder dans tous les dossiers : ['**/*.js']
-* Pour ignorer une source : ['!chemin/de/la/source.js']
+* Pour récupérer tous les fichiers js : `['mon-repertoire/*.js']`
+* Pour récupérer tous les fichiers js mais en chargeant un des js en premier : `['mon-repertoire/jquery.min.js', 'mon-repertoire/*.js']`
+* Pour regarder dans tous les dossiers : `['**/*.js']`
+* Pour ignorer une source : `['!chemin/de/la/source.js']`
 
 ## Plugins intéressants
 
@@ -109,7 +109,7 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 * uglify: concatene et minifie js  
 * cssmin : minifie le css  
 
-Conseil : sur angular, ajouter l’option mangle:false pour empêcher le renommage des dépendances par uglify au moment de la minification.
+Conseil : sur Angular, ajouter l’option `mangle:false` pour empêcher le renommage des dépendances par uglify au moment de la minification.
 
 # Sources
 
