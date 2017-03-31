@@ -66,6 +66,11 @@ Par exemple pour le plugin grunt-contrib-concat :
 Puis en ligne de commande, lancer la tache avec l'instruction `grunt concat:dist` (ou `grunt concat` dans le cas où il n'y aurait qu'une seule tâche liée à concat, ce qui est le cas ici : il n'y a que dist).  
 dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser un autre, par exemple 'fusion'.
 
+## Désinstaller un plugin
+
+    npm uninstall nom-du-plugin --save
+
+
 ## Regrouper différentes tâches en une seule
 
     module.exports = function(grunt){
@@ -105,6 +110,47 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 ## Watch
 
 Plutôt que de relancer manuellement `grunt` à chaque modification d’un fichier, on peut utiliser le plugin watch qui permet de surveiller certains fichiers et de lancer automatiquement certaines tâches dès qu’un fichier surveillé est modifié.
+
+    module.exports = function(grunt){
+        
+        require('load-grunt-tasks')(grunt);
+        
+        // Project configuration. 
+        grunt.initConfig({
+            uglify: {
+                dist: {
+                    files: {
+                        'lib/js/dist.min.js': ['lib/js/*.js','!lib/js/*.min.js']
+                    }
+                }
+            },
+            cssmin: {
+                combine: {
+                    files: {
+                        'lib/css/dist.min.css': ['lib/css/*.css','!lib/css/*.min.css']
+                    }
+                }
+            },
+            watch: {
+                js: {
+                    files: ['lib/js/*.js','!lib/js/*.min.js'],
+                    tasks: ['uglify'],
+                    options: { spawn: false }
+                },
+                css: {
+                    files: ['lib/css/*.css','!lib/css/*.min.css'],
+                    tasks: ['cssmin'],
+                    options: { spawn: false }
+                }
+            }
+              
+        });
+     
+    grunt.registerTask('default', ['uglify','cssmin']);   
+    }
+
+Si je lance grunt watch et que je modifie un fichier css, cssmin sera lancé à chaque enregistrement des modifications.  
+L'option livereload permet au passage de rafraîchir la page dans le navigateur.
 
 ## Plugins intéressants
 
