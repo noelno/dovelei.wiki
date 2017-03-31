@@ -100,7 +100,7 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 * Pour récupérer tous les fichiers js : `['mon-repertoire/*.js']`
 * Pour récupérer tous les fichiers js mais en chargeant un des js en premier : `['mon-repertoire/jquery.min.js', 'mon-repertoire/*.js']`
 * Pour regarder dans tous les dossiers : `['**/*.js']`
-* Pour ignorer une source : `['js/*.js', '!js/*.min.js'] //va prendre tous les fichiers js sauf ceux terminant par min.js
+* Pour ignorer une source : `['js/*.js', '!js/*.min.js']` //va prendre tous les fichiers js sauf ceux terminant par min.js
 
 ## Plugins intéressants
 
