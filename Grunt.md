@@ -21,7 +21,7 @@ Par exemple il permet de :
 `npm init` (dans le dossier de travail)
 
 ## Ajouter une dépendance dans package.json
-    npm install grunt --save-dev
+     npm install grunt --save-dev
 Penser à ajouter le répertoire node_modules à .gitignore
 
 ## Écrire les tâches
@@ -34,8 +34,9 @@ Créer un fichier gruntfile.js à la racine du projet, et y écrire :
 Pour exécuter une tâche, il faut d'abord installer le plugin qui permet de réaliser cette tache.
 
 ## Installer des plugins
-cf. https://gruntjs.com/plugins pour chercher un plugin.
-Les instructions d'installation sont sur la page de présentation de chaque plugin. Par exemple le plugin grunt-contrib-concat permet de concaténer des feuilles. Pour l'installer on lance en ligne de commande : 
+cf. https://gruntjs.com/plugins pour chercher un plugin.  
+Les instructions d'installation sont sur la page de présentation de chaque plugin. Par exemple le plugin grunt-contrib-concat permet de concaténer des feuilles.  
+Pour l'installer on lance en ligne de commande :  
 
    npm install grunt-contrib-concat --save-dev
 
@@ -61,19 +62,43 @@ Par exemple pour le plugin grunt-contrib-concat :
     }
 
 Puis en ligne de commande, lancer la tache avec l'instruction `grunt concat:dist` (ou `grunt concat` dans le cas où il n'y aurait qu'une seule tâche liée à concat, ce qui est le cas ici : il n'y a que dist).  
-dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser un autre.
+dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser un autre, par exemple 'fusion'.
 
 ## Regrouper différentes tâches en une seule
+
+    module.exports = function(grunt){
+        
+        require('load-grunt-tasks')(grunt);
+        
+        // Project configuration. 
+        grunt.initConfig({
+           concat: {
+                 dist: {
+                     src: ['lib/js/*.js'],
+                     dest: 'lib/js/min.js'
+                 }
+            },
+            uglify: {
+                minification: {
+                    files: {
+                        'lib/js/build.js': ['lib/js/*.js']
+                    }
+                }
+            }
+              
+        });
+        
+    }
+
    grunt.registerTask(‘default’, [‘concat’, ‘uglify’]);
 
+`registerTask()` permet de regrouper plusieurs taches en une seule. Il suffit ensuite de lancer commande `grunt`, ce qui lancera la tâche par defaut - c'est à dire la tache `default`.
 
-puis lancer juste la commande grunt, ce qui lancera la tâche default
+Pour fouiller dans tous les dossiers : **  
+Pour ignorer une source : !chemin/de/la/source.js  
 
-Pour fouiller dans tous les dossiers : **
-Pour ignorer une source : !chemin/de/la/source.js
-
-js hint : vérifie la validité du js (15mn)
-uglify: concatene et minifie js
-cssmin : minifie le css
+js hint : vérifie la validité du js (15mn)  
+uglify: concatene et minifie js  
+cssmin : minifie le css  
 
 sur angular, ajouter l’option mangle:false pour empêcher le renommage des noms de fonction par uglify au moment de la concaténation.
