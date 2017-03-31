@@ -94,14 +94,14 @@ dist est le nom de la tâche, utilisée par convention. On aurait pu en utiliser
 
 `registerTask()` permet de regrouper plusieurs taches en une seule. Il suffit ensuite de lancer commande `grunt`, ce qui lancera la tâche par defaut - c'est à dire la tache `default`.
 
-# Paths
+## Paths
 
 * Pour récupérer tous les fichiers js : ['mon-repertoire/*.js']
 * Pour récupérer tous les fichiers js mais en chargeant un des js en premier : ['mon-repertoire/jquery.min.js', 'mon-repertoire/*.js']
 * Pour regarder dans tous les dossiers : ['**/*.js']
 * Pour ignorer une source : ['!chemin/de/la/source.js']
 
-# Plugins intéressants
+## Plugins intéressants
 
 * js hint : vérifie la validité du js 
 * uglify: concatene et minifie js  
