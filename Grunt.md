@@ -1,3 +1,5 @@
+#Grunt ?
+
 Grunt est un task runner en Javascript : il permet de créer une liste de tâches et les exécuter séquentiellement.
 
 Par exemple il permet de : 
@@ -8,19 +10,21 @@ Par exemple il permet de :
 * automatiser l'incrémentation des numéros de version des assets
 * lancer les tests unitaires
 
-# Installation 
+# Utilisation
+
+## Installation 
 (nécessite d’installer node.js)
 
    npm install -g grunt-cli
 
-# Nouveau package.json
+## Nouveau package.json
 `npm init` (dans le dossier de travail)
 
-# Ajouter une dépendance dans package.json
+## Ajouter une dépendance dans package.json
     npm install grunt --save-dev
 Penser à ajouter le répertoire node_modules à gitignore
 
-# Écrire les tâches
+## Écrire les tâches
 Créer un fichier gruntfile.js à la racine du projet, et y écrire :
 
     module.exports = function(grunt){
@@ -29,7 +33,7 @@ Créer un fichier gruntfile.js à la racine du projet, et y écrire :
 
 Pour exécuter une tâche, il faut d'abord installer le plugin qui permet de réaliser cette tache.
 
-# Installer des plugins
+## Installer des plugins
 cf. https://gruntjs.com/plugins pour chercher un plugin.
 Les instructions d'installation sont sur la page de présentation de chaque plugin. Par exemple le plugin grunt-contrib-concat permet de concaténer des feuilles. Pour l'installer on lance en ligne de commande : 
 
