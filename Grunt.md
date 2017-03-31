@@ -10,7 +10,7 @@ Par exemple il permet de :
 * automatiser l'incrémentation des numéros de version des assets
 * lancer les tests unitaires
 * optimiser des images
-* surveiller des fichiers et de lancer des tâches quand ceux-ci sont modifiés
+* surveiller des fichiers et lancer des tâches quand ceux-ci sont modifiés
 
 # Utilisation
 
