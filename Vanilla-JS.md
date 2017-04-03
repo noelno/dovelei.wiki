@@ -28,7 +28,7 @@ Par contre les variables déclarées dans des boucles (par exemple `i`) sont acc
 Depuis la version ES6, il est possible de déclarer des constantes avec le mot-clé `const`.
 
 ## Structures
-Ternaire : condition ? valeur si true : valeur si false  
+Ternaire : `condition ? valeur si true : valeur si false`  
 Priorité de l'opérateur `&` sur `|` dans une comparaison  
 `break` : quitte la boucle; `continue` : fait un nouveau tour de boucle sans terminer le tour actuel  
 
