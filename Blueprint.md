@@ -3,43 +3,6 @@ Un récapitulatif des concepts-clés et technologies à expérimenter en 2017.
 
 # Sommaire
 
-## Stack
-### PHP
-
-#### Langage
-* **Orienté Objet**
-* **PHP7**
-
-#### Concepts
-* **Modèle-Vue-Contrôleur**
-* **Design patterns**
-* **API REST**
-* **TDD**
-* **Clean code**
-* **Refactoring**
-
-#### Framework (au choix)
-* **Laravel**
-* **Symfony**
-* Twig
-* Slim Framework
-* CodeIgniter
-* CakePHP
-
-#### CMS (au choix)
-* **Wordpress**
-* SPIP
-* Drupal
-* Joomla
-* Moodle
-
-#### Workflow
-* **Xdebug**
-* Composer
-* **PHPunit**
-
-***
-
 ### JavaScript
 
 #### Langage
