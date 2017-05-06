@@ -21,26 +21,27 @@ On retiendra les notions suivantes :
 * factoriser des propriétés communes
 * séparer le style de la boîte du style du texte
 
-	.box {
+
+        .box {
 	  display: block;
 	  padding: 10px;
-	}
+        }
 
-	.message {
+        .message {
 	  border-style: solid;
 	  border-width: 1px 0;
 	  font-weight: bold;
-	}
+        }
 
-	.message--error {
+        .message--error {
 	  background-color: #fee;
 	  color: #f00;
-	}
+        }
 
-	.message--success {
+        .message--success {
 	  background-color: #efe;
 	  color: #0f0;
-	}
+        }
 	
 Côté HTML on aura un message d'erreur contenu dans <div class="box message message--error"> 
 On compose notre objet en associant les caractéristiques de différentes classes.
