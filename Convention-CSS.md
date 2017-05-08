@@ -23,24 +23,24 @@ On retiendra les notions suivantes :
 
 
         .box {
-	  display: block;
-	  padding: 10px;
+            display: block;
+            padding: 10px;
         }
 
         .message {
-	  border-style: solid;
-	  border-width: 1px 0;
-	  font-weight: bold;
+            border-style: solid;
+            border-width: 1px 0;
+            font-weight: bold;
         }
 
         .message--error {
-	  background-color: #fee;
-	  color: #f00;
+            background-color: #fee;
+            color: #f00;
         }
 
         .message--success {
-	  background-color: #efe;
-	  color: #0f0;
+            background-color: #efe;
+            color: #0f0;
         }
 	
 Côté HTML on aura un message d'erreur contenu dans <div class="box message message--error"> 
@@ -396,12 +396,12 @@ Astuce pour séléctionner via un id tout en conservant la spécificité d'une c
 Pour étendre un objet, rester au même niveau de spécificité :
 
 	.box {
-	  display: block;
-	  padding: 10px;
+            display: block;
+            padding: 10px;
 	}
 
 	.box--large {
-	  padding: 20px;
+            padding: 20px;
 	}
 
 On ajoutera ensuite à l'élément du DOM les deux classes (Composition over heritage)
