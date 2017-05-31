@@ -214,3 +214,39 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * hCard : adresse postale
 * hAtom : article pour syndication
 * hReview : commentaires et avis utilisateurs
+
+
+HTML Boilerplate :
+* Tile Windows 8 dans browserconfig.xml https://stackoverflow.com/a/24718196
+* Favicon à la racine du site
+* Tags Facebook
+* Icônes Apple
+* Description
+* Twitter card
+
+Elements courants :
+* Adresse de contact du client
+
+* Détails de l'organisation http://schema.org/Organization
+<div itemscope itemtype="http://schema.org/Organization">
+	<a itemprop="telephone" href="tel:0954965050">
+		<span class="visually-hidden">Téléphone :</span>
+		09 54 96 50 50
+	</a>
+	<a itemprop="email">
+		<span class="visually-hidden">Adresse e-mail :</span>
+			contact alsacreations point fr
+	</a>
+	<address title="Adresse postale">
+		<span itemprop="name">Alsacréations</span><br>
+		<span itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
+			<span itemprop="streetAddress">10 Place du Temple Neuf</span><br>
+			<span itemprop="postalCode">67000</span> <span itemprop="addressLocality">Strasbourg</span>, <span itemprop="addressCountry">France</span>
+		</span>
+	</address>
+</div>
+
+* Détails d'une personne dans un trombinoscope : http://schema.org/Person
+
+* Evénement (agenda) : http://schema.org/Event
+
