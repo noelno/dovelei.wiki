@@ -1,4 +1,4 @@
-Avant Internet les anglophones utilisaient l'encodage ASCII, où les lettres et caractères de base (points, sauts de lignes) étaient stockés sur 8 bits, de 32 à 127. Évidemment les autres pays n'utilisant pas ces caracteres en utilisaient d'autres, ce qui empêchait tout interopérabilité d'un PC anglophone à un PC russe par exemple.
+Avant Internet les anglophones utilisaient l'encodage **ASCII**, où les lettres et caractères de base (points, sauts de lignes) étaient stockés sur 8 bits, de 32 à 127. Évidemment les autres pays n'utilisant pas ces caracteres en utilisaient d'autres, ce qui empêchait tout interopérabilité d'un PC anglophone à un PC russe par exemple.
 
 Avec le standard **ANSI**, tout le monde s'est mis d'accord sur les 128 premiers caractères, et chaque pays s'est mis d'accord sur un standard fixé dans une feuille de code. L'interopérabilité était assurée entre les PC utilisant la même feuille de code, et les documents en anglais s'affichaient partout pareil.
 
