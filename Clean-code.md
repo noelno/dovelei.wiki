@@ -1,6 +1,6 @@
-#Nommage des entités
+# Nommage des entités
 
-DO
+**DO**
  * donner des noms explicites aux variables, non abrégés et prononçables, reflétant précisément ce qu'il y a dedans. Ne pas hésiter à donner de longs intitulés si nécessaire.
  * réserver les noms de variables courts aux tout petits scopes. Plus la variable est globale, plus elle doit être facile à distinguer.
  * dans les comparaisons ou les indices de tableau, remplacer les valeurs numériques par des constantes ou variables aux noms explicites. Faire un « remplacer tout » devient beaucoup plus facile.
@@ -17,7 +17,7 @@ DO
  * n'ayez pas peur de renommer une entité mal nommée parce que vous craignez de désorienter les autres développeurs. La plupart du temps les développeurs ne se rappellent pas du nom des entités avant d'avoir remis le nez dans leur code.
 
  
-DON'T
+**DON'T**
  * utiliser un mot-clé du langage dans le nom des entités (confusant). 
    Même si votre variable est un tableau, évitez de l'appeler `$arrayTrucmuche` (notation hongroise), c'est redondant et crée le risque de se retrouver avec des variables doublons (en l'occurence `$trucmuche` et `$arrayTrucmuche`).
  * donner aux variables des noms se ressemblant trop, surtout si le nom est long (risque de confondre les deux en lisant vite).
@@ -28,9 +28,9 @@ DON'T
  * les noms issus d'une private joke, de références culturelles, d'argot etc…
  * utiliser les mêmes noms de méthode d'une classe à une autre alors que celles-ci n'effectuent en réalité pas le même type de traitement.
 
-#Fonctions
+# Fonctions
 
-DO
+**DO**
  * Faire de très petites fonctions : 3 lignes d'instructions voire moins (les structures conditionnelles comptent pour une ligne).
  * Le niveau d'indentation doit rester de deux maxi.
  * « une fonction ne doit faire qu'une chose » : techniquement une fonction fait toujours plusieurs choses puisqu'il s'agit d'une suite d'instructions. L'astuce est de déterminer si une partie des traitements peut être déléguée a une deuxième fonction donc le nom n'est pas qu'une reformulation de la première.
@@ -50,16 +50,16 @@ DO
  * Idealement les fonctions ne devraient avoir qu'une sortie. Si vous le pouvez, ne faites qu'un seul `return` et n'utilisez pas `break` et `continue`.  
  * Écrivez vos fonctions comme si vous jetiez un brouillon, puis reformulez les progressivement 
   
-DON'T 
+**DON'T** 
  * mélanger différents niveaux d'abstraction : le code doit se lire comme ceci "Pour faire A, il faut faire B, C et D", puis "Pour faire B, il faut faire E et F" etc...  
  * passer un booléen en paramètre : cela implique qu'il y a plus d'un rôle dans la fonction.  
  * les effets de bord : la fonction fait quelque chose que son nom n'indique pas, par exemple initialiser une session pour récupérer une valeur. Renommez la fonction pour laisser apparaître cet effet, ou mieux si c'est possible, séparez les traitements.  
  * Les fonctions qui renvoient un booléen après avoir effectué un traitement. Une fonction répond à quelque chose (renvoie une info sur l'objet) ou fait quelque chose (change un état de l'objet), jamais les deux, sinon la condition devient difficile à lire.  
  * se répéter. Les répétitions sont sources d'erreur, et c'est l'utilité des fonctions d'être répétées.  
  
- #Commentaires
+# Commentaires
  
-DON'T : commenter.  
+**DON'T** : commenter.  
 Si un commentaire est nécessaire c'est que le développeur a échoué à rendre la portion de code suffisamment claire pour qu'elle s'explique d'elle-même.  
 Pire encore :  
  * les commentaires inutiles : pas clairs, redondants, ajoutés uniquement « parce qu'il fallait bien commenter quelque chose »
@@ -72,7 +72,7 @@ Pire encore :
  * les commentaires dont on a du mal à comprendre le lien avec le code qui suit  
 Tous ces types de commentaires ajoutent du bruit à la page et compliquent la tache au lecteur.
  
-DO  
+**DO**  
 Quelques cas où il est raisonnable de commenter :  
  * si la licence d'utilisation oblige à préciser le copyright et/ou le nom de l'auteur
  * décrire le format attendu par la regex (ou mieux, faire une classe utilitaire de regex)
@@ -83,7 +83,7 @@ Quelques cas où il est raisonnable de commenter :
  * Attirer l'attention sur un élément important qui pourrait passer inaperçu
  * si le programme est ou comporte une API publique (PHPdoc, Javadoc…)
 
-#Formatage
+# Formatage
 
 * de 200 à 500 lignes par fichier
 * de 80 à 120 caractères par ligne
@@ -98,7 +98,7 @@ Quelques cas où il est raisonnable de commenter :
 * aligner les déclarations de variables d'instance est inutile et cache souvent un autre problème : si vous avez besoin d'aligner, c'est que votre classe est trop grosse et que vous devez la fractionner
 * conserver la même convention d'écriture sur tout le fichier
 
-#Objets
+# Objets
 Les **structures de données** montrent leur implémentation mais ne font rien de particulier. Les **objets** cachent leur implémentation de leur donnée mais font plein de traitements dessus.  
 
 En procédural (avec des structures de données), on peut facilement rajouter des fonctions sans avoir à modifier les structures de données, contrairement à l'objet où l'ajout d'une fonction abstraite oblige a modifier tous les héritiers et les implémentations.  
@@ -112,7 +112,7 @@ Les deux sont antinomiques, l'un n'est meilleur que l'autre qu'en fonction du be
 
 Si vous le pouvez, ne donnez pas de fonction aux structures de données (DTO). Active record est une DTO spéciale
 
-#Erreurs
+# Erreurs
 * Encapsuler le `try...catch` dans une fonction au nom évocateur et l'appeler dans la partie du code où risque de se déclencher l'erreur
 * Préciser le contexte de l'erreur : quelle opération a échoué, quel type d'erreur, éventuellement tenir un log des erreurs
 * Encapsuler les API est une bonne pratique
@@ -120,12 +120,12 @@ Si vous le pouvez, ne donnez pas de fonction aux structures de données (DTO). A
 * En général une seule classe suffit pour lister les exceptions
 * Ecrire le `try...catch` avant l'implémentation de la fonction (TDD)
 
-#Code tiers
+# Code tiers
 * Masquer ce code derrière une interface codée par soi-même
 * Coder des "tests d'apprentissage" pour vérifier que le comportement que vous attendez de l'API est bien le sien, et et pour vérifier rapidement que l'API fonctionne toujours comme prévu aux futures udpates
 * Si ce code tiers n'existe pas encore, on peut quand même coder une "interface" en fonction de ce qui est attendu du futur code tiers.
 
-#TDD
+# TDD
 Les tests permettent de modifier le programme sans craindre de casser quelque chose plus loin sans s'en apercevoir.
 
 * Les test sont écrits dans l'ordre suivant :  
@@ -141,7 +141,7 @@ B. Ecrire un code de production tout juste suffisant pour passer le test
 * Les tests fonctionnent sur n'importe quel environnement de test
 * Ils retournent obligatoirement `true` ou `false` 
 
-#Classes
+# Classes
 * Déclarations en début en fichier : les constantes statiques publiques en 1er, puis les constantes statiques privées, puis les variables statiques privées
 * Limiter les variables en visibilité "protected" ou "package" aux variables de test, s'il est impossible de faire autrement.
 * Une responsabilité par classe = une seule raison de changer.  
@@ -151,6 +151,6 @@ Si certaines variables ne sont utilisées que par quelques méthodes, c'est le s
 * Si vous savez d'avance que votre classe sera amenée à grossir avec le temps (par exemple une classe SQL qui n'implémente pas encore les requêtes UPDATE parce que pas encore eu besoin) c'est aussi le signe que chaque nouvelle entrée devrait plutôt faire partie d'une sous-classe => hériter plutôt que modifier l'existant.
 * Une classe concrète (opposé d'abstraite) peut dépendre de données externes que l'on ne maîtrise pas toujours, par exemple les taux de change, ce qui rend l'écriture d'un test compliquée puisque la valeur attendue change constamment. Pour limiter cette dépendance, on aura recours à une interface intermédiaire contenant une seule méthode, et qui renverra un résultat précis pendant la phase de test.
 
-#Systèmes
+# Systèmes
 Separation of Concerns : un module, des petites classes, un rôle.
 Relation entre les objets : limiter les dépendances écrites en dur. Préférer l'injection de dépendance et/ou une approche AOP (Aspect-Oriented Programming)
