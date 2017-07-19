@@ -7,3 +7,5 @@
   - commutation : la route prise par les paquets est prédéfinie
     + qualité de service garantie (toutes les décisions sont prises au niveau du commutateur)
 	- plus cher
+
+Le système de paquet arrive en téléphonie dans les années 2000 en UMTS, après le GSM
