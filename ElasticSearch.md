@@ -8,6 +8,9 @@ http.cors.enabled : true
 http.cors.allow-origin : /http://localhost(:[0-9]+)?/
 Ouvrir http://localhost:9200/
 
+## Sense (Chrome uniquement)
+https://chrome.google.com/webstore/detail/sense-beta/lhjgkmllcaadmopgmanpapmpjgmfcfig?hl=fr
+
 ## ElasticSearch Head (https://github.com/mobz/elasticsearch-head)
 * git clone git://github.com/mobz/elasticsearch-head.git
 * cd elasticsearch-head
