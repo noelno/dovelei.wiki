@@ -1,8 +1,79 @@
-# ES3
+Contextes d'exécution :
 
-## Contextes d'exécution
+Cf. "Pile d'exécution" dans l'onglet "Débogueur".
+Un contexte global (root) par script / balise script / attribut JS.
+(Chaque script, balise script ou attribut JS représente un programme).
+Un nouveau contexte qui s'empile par dessus à chaque appel de fonction. 
+Le contexte au sommet de la pile est le contexte actif.
+Le contexte se dépile à chaque return ou fin de fonction.
+Si une fonction s'appelle récursivement, l'empilement se poursuit autant de fois que la fonction s'appelle.
 
-Un contexte global (root) par script / balise script / attribut JS  
-Un nouveau contexte qui s'empile par dessus à chaque appel de fonction.  
-Le contexte se dépile à chaque return ou fin de fonction.  
-Si une fonction s'appelle récursivement, l'empilement se poursuit autant de fois que la fonction s'appelle  
+Déclinaisons de code exécutable
+* code (de contexte) global : tout code s'exécutant hors d'une fonction
+* code (de contexte) de fonction : tout code s'exécutant dans une fonction, ou étant inclus (require ou include)
+* contexte appelant : contexte qui appelle la fonction eval(). En ES3 et 4 le code déclaré dans eval() affecte le contexte appelant. En ES5 et +, eval() s'exécute dans un bac à sable.
+
+
+Objet des variables :
+
+Cf. "Variables" dans l'onglet "Débogueur".
+Chaque contexte d'exécution a son propre objet des variables (VO) lui permettant de stocker sous forme de propriétés :
+* les déclarations de variables
+* les déclarations de fonction
+* les paramètres formels de fonction s'il s'agit d'un contexte de fonction
+("formels" = définis dans la signature de la fonction, "réels" = ont été initialisés. Il est autorisé d'appeler une fonction en lui communiquant moins de paramètres que ce qui est formellement attendu, les autres paramètres non initialisés resteront undefined)
+
+L'Objet Global (GO) est l'objet des variables commun à tous les contextes globaux de la page. Ce qui explique qu'en dépit du fait qu'il y ait un contexte global par programme, chaque programme a accès aux variables et fonctions déclarées dans les programmes précédents. 
+L'OG est crée à l'initialisation du premier programme et est détruit au dernier programme.
+Cet OG est initialisé avec des propriétés de base : Math, String, Date, parseInt… ainsi qu'une propriété étant une référence à lui-même = window dans un navigateur, ou global dans Node.js 
+À tester : console.log(window), puis cliquer sur l'objet window en vert pour voir le contenu du GO.
+
+L'Objet d'Activation (A0) est l'objet des variables spécifiques à une fonction. Il est crée lorsque l'on entre dans une fonction (contexte actif). Il contient au moins une propriété, l'Objet des arguments (ArgO).
+L'ArgO contient trois propriétés : callee (équivalent du this), length (le nombre d'arguments réellement passés) et [array-index] (les valeurs des arguments réellement passés).
+L'AO d'une fonction a en commun avec son Objet arguments uniquement les paramètres de fonction qui ont bien été initialisés à l'appel de fonction.
+À tester : console.log(mafonction().arguments); debugger; pour visualiser le contenu de l'ArgO de cette fonction.
+À partir de ES5, le concept de l'AO est remplacé par les environnements lexicaux.
+
+Exemple :
+var numbers = function(i,j){
+	var numbers = [1,2];
+	var toString = function (){
+		return "Your numbers are " + i + " and " + j + ".";
+	}
+	function show(){
+		console.log(toString());
+	}
+	(function(){});
+	
+}
+numbers(3);
+
+Ce qui se passe au moment de l'exécution de l'instruction numbers(3) :
+1. Entrée dans le contexte de fonction lié à numbers : AO(<number>) en pseudo-code
+2a. Création d'une propriété pour chaque paramètre formel déclaré en signature de la fonction, dans AO(<number>)
+   AO(<numbers>) = {
+    i: 3,
+    j: undefined
+   }
+2b. Création (ou surcharge si existant) d'une propriété pour chaque fonction déclarée dans AO(<number>).
+    Les FE (Expressions de Fonctions) et les IIFE ne sont pas concernés
+   AO(<numbers>) = {
+    i: 3,
+    j: undefined,
+	show: référence à la fonction déclarée dans numbers()
+	toString: toString() //une des nombreuses fonctions par défaut. Les autres sont masquées ici par souci de simplification
+	…
+   }
+2c. Création d'une propriété pour chaque variable déclarée dans AO(<number>), initialisée à undefined.
+    Dans le cas où une fonction ou un paramètre de fonction porte déjà le même nom, cette variable n'est pas créée.
+	
+   AO(<numbers>) = {
+    i: 3,
+    j: undefined,
+	numbers: undefined,
+	show: référence à la fonction déclarée dans numbers(),
+	toString: toString()//pas d'effet sur toString
+	…
+	
+   }
+. Exécution du code de la fonction
