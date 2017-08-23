@@ -134,7 +134,9 @@ Ce qui se passe au moment de l'exécution de l'instruction `numbers(3)` :
 	
    }
 ```
-5. Exécution du code de la fonct```	
+5. Exécution du code de la fonction numbers
+
+```	
    AO(<numbers>) = {
         i: 3,
         j: undefined,
@@ -144,7 +146,6 @@ Ce qui se passe au moment de l'exécution de l'instruction `numbers(3)` :
 	…
 	
    }
-```
 ```
 
 Cela explique qu'une fonction puisse être appelée avant la ligne où elle est déclarée.  
@@ -187,4 +188,4 @@ console.log(a); //retourne undefined
 ```
 
 Une variable initialisée sans mot-clé (`var` ou `let`) est en fait une propriété de la fonction ou de root et pas une vraie variable. Elle n'est donc pas répertoriée dans le VO du contexte courant, et peut être supprimée avec l'opérateur `delete` - les variables portent un attribut `{{DontDelete}}` (ou `[[Configurable]]` à partir d'ES5) qui empêchent leur suppression.  
-De plus, tenter d'accéder à cette propriété avant affectation d'une valeur donnera une `ReferenceError`.  
+Tenter d'accéder à cette propriété avant affectation d'une valeur donne une `ReferenceError`.  
