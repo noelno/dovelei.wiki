@@ -1,6 +1,7 @@
 # Contextes d'exécution
 
 Cf. "Pile d'exécution" dans l'onglet "Débogueur" (Console Firefox), ou "Call Stack" dans l'onglet "Sources" (Console Chrome).  
+
 Les exemples qui suivent sont faits pour être testés dans votre console.
 
 Un **contexte global** (root) par script / balise script / attribut JS sur une balise HTML.  
