@@ -170,7 +170,7 @@ Exemple :
 ```html
 <script>
     function number(i){
-        show(); //show est undefined
+        show(); //error "show is not a function"
 	var show = function(i){
 		console.log(i);
 	}
@@ -179,7 +179,9 @@ Exemple :
 number(3);
 </script>
 
+
 Une variable déclarée dans une structure qui ne s'exécute jamais, est répertoriée comme les autres dans l'objet des variables, et retournera `undefined` si l'on tente d'y accéder - au lieu de "ReferenceError - a is not defined" comme on pourrait s'y attendre.
+
 ```javascript
 if(false){ 
     var a = 2; 
