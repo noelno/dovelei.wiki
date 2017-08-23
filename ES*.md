@@ -189,5 +189,7 @@ if(false){
 console.log(a); //retourne undefined
 ```
 
-Une variable initialisée sans mot-clé (`var` ou `let`) est en fait une propriété de la fonction ou de root et pas une vraie variable. Elle n'est donc pas répertoriée dans le VO du contexte courant, et peut être supprimée avec l'opérateur `delete` - les variables portent un attribut `{{DontDelete}}` (ou `[[Configurable]]` à partir d'ES5) qui empêchent leur suppression.  
+Une variable initialisée sans mot-clé (`var` ou `let`) est en fait une propriété de la fonction (ou du contexte global) et pas une vraie variable.  
+Elle n'est donc pas répertoriée dans le VO du contexte courant, et peut être supprimée avec l'opérateur `delete` - les variables portent un attribut `{{DontDelete}}` (ou `[[Configurable]]` à partir d'ES5) qui empêchent leur suppression.  
+
 Tenter d'accéder à cette propriété avant affectation d'une valeur donne une `ReferenceError`.  
