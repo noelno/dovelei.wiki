@@ -60,7 +60,7 @@ Chaque contexte d'exécution a son propre objet des variables (**VO**) lui perme
 
 ("formels" = définis dans la signature de la fonction, "réels" = ont été initialisés. Il est autorisé d'appeler une fonction en lui communiquant moins de paramètres que ce qui est formellement attendu, les autres paramètres non initialisés auront pour valeur `undefined`)
 
-L'Objet Global (**GO**) est l'objet des variables commun à tous les contextes globaux de la page. Ce qui explique qu'en dépit du fait qu'il y ait un contexte global par programme, chaque programme ait accès aux variables et fonctions déclarées dans les programmes précédents.  
+L'**Objet Global** (**GO**) est l'objet des variables commun à tous les contextes globaux de la page. Ce qui explique qu'en dépit du fait qu'il y ait un contexte global par programme, chaque programme ait accès aux variables et fonctions déclarées dans les programmes précédents.  
 L'OG est crée à l'initialisation du premier programme et est détruit au dernier programme.   
 Cet OG est initialisé avec des propriétés de base : `Math`, `String`, `Date`, `parseInt`… ainsi qu'une propriété étant une référence à lui-même = `window` dans un navigateur, ou `global` dans Node.js   
 À tester : `console.log(window)`, puis cliquer sur l'objet window en vert pour voir le contenu du GO.  
@@ -74,7 +74,7 @@ L'AO d'une fonction a en commun avec son Objet Arguments les paramètres de fonc
 Exemple :
 ```html
 <script>
-    var numbers = function(i,j){
+    function numbers(i,j){
 	var numbers = [1,2];
 	var toString = function (){
 		return "Your numbers are " + i + " and " + j + ".";
@@ -82,21 +82,24 @@ Exemple :
 	function show(){
 		console.log(toString());
 	}
-	(function(){});
+	(function k(){});
     }
 numbers(3);
 </script>
 ```
 
 Ce qui se passe au moment de l'exécution de l'instruction `numbers(3)` :
-1. Entrée dans le contexte de fonction lié à numbers : AO(<number>) en pseudo-code
-2. Création d'une propriété pour chaque paramètre formel déclaré en signature de la fonction, dans AO(<number>)
+1. Entrée dans le contexte de fonction lié à numbers : `AO(<number>)` en pseudo-code
+2. [Uniquement pour les AO] Création d'une propriété pour chaque paramètre formel déclaré en signature de la fonction, dans `AO(<number>)`
+```
    AO(<numbers>) = {
     i: 3,
     j: undefined
    }
-3. Création (ou surcharge si existant) d'une propriété pour chaque fonction déclarée dans AO(<number>).
-    Les FE (Expressions de Fonctions) et les IIFE ne sont pas concernés
+```
+3. Création (ou surcharge si existant) d'une propriété pour chaque fonction déclarée dans `AO(<number>)`.
+    Les FE (Expressions de Fonctions, comme `k()` dans l'exemple) et les IIFE ne sont pas concernés
+```
    AO(<numbers>) = {
     i: 3,
     j: undefined,
@@ -104,16 +107,71 @@ Ce qui se passe au moment de l'exécution de l'instruction `numbers(3)` :
 	toString: toString() //une des nombreuses fonctions par défaut. Les autres sont masquées ici par souci de simplification
 	…
    }
-4. Création d'une propriété pour chaque variable déclarée dans AO(<number>), initialisée à undefined.
-    Dans le cas où une fonction ou un paramètre de fonction porte déjà le même nom, cette variable n'est pas créée.
-	
+```
+4. Création d'une propriété pour chaque variable déclarée dans `AO(<number>)`, initialisée à `undefined`.  
+    Dans le cas où une fonction ou un paramètre de fonction porte déjà le même nom, cette propriété n'est pas remplacée.   
+```	
    AO(<numbers>) = {
-    i: 3,
-    j: undefined,
+        i: 3,
+        j: undefined,
 	numbers: undefined,
 	show: référence à la fonction déclarée dans numbers(),
 	toString: toString()//pas d'effet sur toString
 	…
 	
    }
-5. Exécution du code de la fonction
+```
+5. Exécution du code de la fonct```	
+   AO(<numbers>) = {
+        i: 3,
+        j: undefined,
+	numbers: [1,2],
+	show: référence à la fonction déclarée dans numbers(),
+	toString: toString()//toString est surchargé
+	…
+	
+   }
+```
+```
+
+Cela explique qu'une fonction puisse être appelée avant la ligne où elle est déclarée.  
+
+Exemple :
+```html
+<script>
+    function numbers(i,j){
+        show(); //show s'exécute sans problème
+        //…
+	function show(){
+		console.log(i + "," + j);
+	}
+        //…
+    }
+numbers(3);
+</script>
+
+Dans le cas des expressions de fonction dont la référence est sauvée dans une variable locale, on a vu plus haut que cette  variable vaut `undefined` avant qu'une valeur ne lui soit affectée durant l'exécution du programme : 
+
+Exemple :
+```html
+<script>
+    function number(i){
+        show(); //show est undefined
+	var show = function(i){
+		console.log(i);
+	}
+        show(); //show est défini
+    }
+number(3);
+</script>
+
+Une variable déclarée dans une structure qui ne s'exécute jamais, est répertoriée comme les autres dans l'objet des variables, et retournera `undefined` si l'on tente d'y accéder - au lieu de "ReferenceError - a is not defined" comme on pourrait s'y attendre.
+```javascript
+if(false){ 
+    var a = 2; 
+}
+console.log(a); //retourne undefined
+```
+
+Une variable initialisée sans mot-clé (`var` ou `let`) est en fait une propriété de la fonction ou de root et pas une vraie variable. Elle n'est donc pas répertoriée dans le VO du contexte courant, et peut être supprimée avec l'opérateur `delete` - les variables portent un attribut `{{DontDelete}}` (ou `[[Configurable]]` à partir d'ES5) qui empêchent leur suppression.  
+De plus, tenter d'accéder à cette propriété avant affectation d'une valeur donnera une `ReferenceError`.  
