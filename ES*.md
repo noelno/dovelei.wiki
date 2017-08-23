@@ -163,6 +163,7 @@ Exemple :
     }
 numbers(3);
 </script>
+```
 
 Dans le cas des expressions de fonction dont la référence est sauvée dans une variable locale, on a vu plus haut que cette  variable vaut `undefined` avant qu'une valeur ne lui soit affectée durant l'exécution du programme : 
 
@@ -178,7 +179,7 @@ Exemple :
     }
 number(3);
 </script>
-
+```
 
 Une variable déclarée dans une structure qui ne s'exécute jamais, est répertoriée comme les autres dans l'objet des variables, et retournera `undefined` si l'on tente d'y accéder - au lieu de "ReferenceError - a is not defined" comme on pourrait s'y attendre.
 
