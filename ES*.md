@@ -60,9 +60,9 @@ Chaque contexte d'exécution a son propre objet des variables (**VO**) lui perme
 
 ("formels" = définis dans la signature de la fonction, "réels" = ont été initialisés. Il est autorisé d'appeler une fonction en lui communiquant moins de paramètres que ce qui est formellement attendu, les autres paramètres non initialisés auront pour valeur `undefined`)
 
-L'Objet Global (**GO**) est l'objet des variables commun à tous les contextes globaux de la page. Ce qui explique qu'en dépit du fait qu'il y ait un contexte global par programme, chaque programme ait accès aux variables et fonctions déclarées dans les programmes précédents. 
-L'OG est crée à l'initialisation du premier programme et est détruit au dernier programme.  
-Cet OG est initialisé avec des propriétés de base : `Math`, `String`, `Date`, `parseInt`… ainsi qu'une propriété étant une référence à lui-même = `window` dans un navigateur, ou `global` dans Node.js  
+L'Objet Global (**GO**) est l'objet des variables commun à tous les contextes globaux de la page. Ce qui explique qu'en dépit du fait qu'il y ait un contexte global par programme, chaque programme ait accès aux variables et fonctions déclarées dans les programmes précédents.  
+L'OG est crée à l'initialisation du premier programme et est détruit au dernier programme.   
+Cet OG est initialisé avec des propriétés de base : `Math`, `String`, `Date`, `parseInt`… ainsi qu'une propriété étant une référence à lui-même = `window` dans un navigateur, ou `global` dans Node.js   
 À tester : `console.log(window)`, puis cliquer sur l'objet window en vert pour voir le contenu du GO.  
 
 L'Objet d'Activation (**A0**) est l'objet des variables spécifiques à une fonction. Il est crée lorsque l'on entre dans une fonction (contexte actif). Il contient au moins une propriété, l'Objet des arguments (**ArgO**).  
