@@ -194,3 +194,166 @@ Une variable initialisée sans mot-clé (`var` ou `let`) est en fait une propri�
 Elle n'est donc pas répertoriée dans le VO du contexte courant, et peut être supprimée avec l'opérateur `delete` - les variables portent un attribut `{{DontDelete}}` (ou `[[Configurable]]` à partir d'ES5) qui empêchent leur suppression.  
 
 Tenter d'accéder à cette propriété avant affectation d'une valeur donne une `ReferenceError`.  
+
+
+# This
+
+Dans le contexte global, this fait référence à l'objet global. 
+i et this.i représentent la même propriété de l'objet global.
+Dans un contexte de fonction, la valeur de this dépend de la manière dont cette fonction est appelée.
+
+## Type Reference
+
+Lorsqu'on assigne un objet à une variable ou une propriété, on lui assigne en fait une réference, autrement dit une valeur de type Reference, vers cet objet.
+
+Une valeur de type Reference détient les propriétés suivantes :
+* base : le VO auquel appartient la variable ou propriété contenant la véritable valeur (soit GO, soit un AO)
+* propertyName : le nom de la propriété contenant la véritable valeur
+* strict (depuis ES5) : un booléen indiquant si la réference doit être résolue en mode strict
+
+Le moteur js dispose d'une méthode interne lui permettant, à partir du nom d'une variable ou d'une propriété, de récupérer sa véritable valeur. Cette méthode procède ainsi :
+
+* Si la valeur n'est pas de type Reference, c'est un type simple donc on retourne directement cette valeur, et c'est fini.
+
+* S'il s'agit bien d'une valeur de type Reference :
+  - on récupère la base (l'objet des variables) de cette valeur afin de vérifier qu'elle n'est pas nulle
+  - on récupère le propertyName de cette valeur
+  - on utilise la méthode [[Get]] pour récupérer la valeur recherchée à partir du PropertyName, et on la retourne
+  
+## Identifier la valeur de this
+
+La valeur de this dépend de la forme de l'instruction d'appel :
+
+* Cas n°1 : il s'agit d'un identifiant pointant vers une variable, propriété ou fonction déclarée plus loin
+Exemple : a(); reset(); i();…
+
+* Cas n°2 : il s'agit d'un accesseur à une propriété d'un objet 
+Exemples : dome.start(); user.cartridge.save()…
+
+* Cas n°3 : il ne s'agit de ni l'un ni l'autre : IIFE…
+
+### Exemple 1
+
+```html
+<script>
+function a(){
+	console.log(this);
+}
+window.a();
+<script>
+```
+
+L'appel de la fonction a() est fait sous la forme `a();`. On est donc dans le cas d'un identifiant (cas n°1).
+La base d'un identifiant correspond au VO où est enregistré la vraie valeur de la référence.
+'a' est l'identifiant appelant.
+
+Cette réference aReference peut donc être représentée de la façon suivante :
+
+aReference = {
+	base: GO,
+	propertyName: 'a'
+}
+
+La base est GO (window) puisque a() est déclarée dans le contexte global.
+Le propertyName est 'a'.
+
+Dans cet exemple, this fait donc réference à window.
+
+
+### Exemple 2
+
+
+```html
+<script>
+function a(){
+	console.log(this);
+	debugger;
+}
+var b = {
+	c: a
+}; 
+b.c();
+<script>
+```
+
+L'appel de la fonction a() est fait sous la forme `b.c();`. On est ici dans le cas de l'accesseur de propriété (cas n°2)
+La base d'un accesseur correspond au parent de la propriété, et le propertyName à l'identifiant de la propriété.
+
+Cette réference peut être représentée de la façon suivante :
+
+bcReference = {
+	base: b,
+	propertyName: 'c'
+}
+
+La base est b puisque c est une propriété de b.
+Le propertyName est 'c' puisqu'on appelle a() à partir de c().
+
+Dans cet exemple, this fait réference à b et non plus à window.
+
+
+### Exemple 3
+
+
+```html
+<script>
+function a(){
+	console.log(this);
+	debugger;
+}
+var b = {
+	c: a
+}; 
+d = b.c;
+d();
+<script>
+```
+
+L'appel de la fonction a() est fait sous la forme `d();`, donc cas de l'identifiant.
+Cette réference peut être représentée de la façon suivante :
+
+dReference = {
+	base: OG,
+	propertyName: 'd'
+}
+
+La base est OG (window) puisque a() est déclarée dans window, et le propertyName est d.
+
+Dans cet exemple, this fait réference à window.
+
+
+### Exemple 4
+
+
+```html
+<script>
+function a(){
+	console.log(this);
+	debugger;
+} 
+a.prototype.constructor(); //en js, Object() === Object.prototype.constructor()
+<script>
+```
+
+L'appel de la fonction a() est fait sous la forme `a.prototype.constructor();`, donc cas de l'accesseur.
+Cette réference peut être représentée de la façon suivante :
+
+aprototypeconstructorReference = {
+	base: OG,
+	propertyName: 'constructor'
+}
+
+Dans cet exemple, this fait réference à window.
+
+
+### Exemple 5
+
+```html
+<script>
+(function () {
+    console.log(this);
+})();
+<script>
+```
+
+La fonction est exécutée immédiatement sans devoir résoudre de réference. Par défaut, this vaut ici l'objet global.
