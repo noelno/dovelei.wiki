@@ -356,12 +356,13 @@ Dans cet exemple, this fait réference à `window`.
 <script>
 ```
 
+L'opérateur de groupement est `()`. Tout code dans un opérateur de groupement est considéré comme une **expression**, est parsé et exécuté sans affecter la VO du contexte courant.
+
+Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.  
 Cas n°3 : il s'agit d'une expression qui retourne une fonction, donc de type `Object` et pas `Reference`. `this` vaut donc ici l'objet global.
 
 ### Exemple 6
 
-Tout code entre parenthèse (sauf constructeur) est parsé et exécuté sans affecter la VO du contexte courant, c'est seulement la valeur de retour de cette expression qui est considérée et éventuellement enregistrée dans une variable.
- 
 Certains opérateurs tels que (x || y), (x,y) (x = y) activent GetValue sur x,y, ce qui fait que le résultat ne renvoie plus une référence mais directement la valeur (que ce soit un Object d'instance function ou autre), ce qui fait que l'on se retrouve dans le cas n°3
   
   Dans le cas d'une fonction b() déclarée et appelée dans une fonction a(), la base devrait être a(), mais les AO (objet de variable spécifique aux fonctions) ne peuvent pas être des bases, ce qui nous laisse donc null -> window.
