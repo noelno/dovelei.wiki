@@ -134,7 +134,7 @@ Ce qui se passe au moment de l'exécution de l'instruction `numbers(3)` :
 	
    }
 ```
-5. Exécution du code de la fonction numbers
+5. Exécution du code de la fonction `numbers()`
 
 ```	
    AO(<numbers>) = {
@@ -198,24 +198,24 @@ Tenter d'accéder à cette propriété avant affectation d'une valeur donne une 
 
 # This
 
-Dans le contexte global, this fait référence à l'objet global. 
-i et this.i représentent la même propriété de l'objet global.
-Dans un contexte de fonction, la valeur de this dépend de la manière dont cette fonction est appelée.
+Dans le contexte global, `this` fait référence à l'objet global (`window` sur navigateur). 
+`i` et `this.i` représentent la même propriété de l'objet global.
+Dans un contexte de fonction, la valeur de `this` dépend de la manière dont cette fonction est appelée.
 
 ## Type Reference
 
-Lorsqu'on assigne un objet à une variable ou une propriété, on lui assigne en fait une réference, autrement dit une valeur de type Reference, vers cet objet.
+Lorsqu'on assigne un objet à une variable ou une propriété, on lui assigne en fait une réference, autrement dit une valeur de type `Reference`, vers cet objet.
 
-Une valeur de type Reference détient les propriétés suivantes :
+Une valeur de type `Reference` détient les propriétés suivantes :
 * base : le VO auquel appartient la variable ou propriété contenant la véritable valeur (soit GO, soit un AO)
 * propertyName : le nom de la propriété contenant la véritable valeur
 * strict (depuis ES5) : un booléen indiquant si la réference doit être résolue en mode strict
 
 Le moteur js dispose d'une méthode interne lui permettant, à partir du nom d'une variable ou d'une propriété, de récupérer sa véritable valeur. Cette méthode procède ainsi :
 
-* Si la valeur n'est pas de type Reference, c'est un type simple donc on retourne directement cette valeur, et c'est fini.
+* Si la valeur n'est pas de type `Reference`, on retourne directement cette valeur et c'est fini.
 
-* S'il s'agit bien d'une valeur de type Reference :
+* S'il s'agit bien d'une valeur de type `Reference` :
   - on récupère la base (l'objet des variables) de cette valeur afin de vérifier qu'elle n'est pas nulle
   - on récupère le propertyName de cette valeur
   - on utilise la méthode [[Get]] pour récupérer la valeur recherchée à partir du PropertyName, et on la retourne
@@ -230,7 +230,7 @@ Exemple : a(); reset(); i();…
 * Cas n°2 : il s'agit d'un accesseur à une propriété d'un objet 
 Exemples : dome.start(); user.cartridge.save()…
 
-* Cas n°3 : il ne s'agit de ni l'un ni l'autre : IIFE…
+* Cas n°3 : il ne s'agit de ni l'un ni l'autre : par exemple une expression qui retourne une fonction / un objet…
 
 ### Exemple 1
 
@@ -343,7 +343,7 @@ aprototypeconstructorReference = {
 	propertyName: 'constructor'
 }
 
-Dans cet exemple, this fait réference à window.
+Dans cet exemple, this fait réference à `window`.
 
 
 ### Exemple 5
@@ -356,4 +356,14 @@ Dans cet exemple, this fait réference à window.
 <script>
 ```
 
-La fonction est exécutée immédiatement sans devoir résoudre de réference. Par défaut, this vaut ici l'objet global.
+Cas n°3 : il s'agit d'une expression qui retourne une fonction, donc de type `Object` et pas `Reference`. `this` vaut donc ici l'objet global.
+
+### Exemple 6
+
+Tout code entre parenthèse (sauf constructeur) est parsé et exécuté sans affecter la VO du contexte courant, c'est seulement la valeur de retour de cette expression qui est considérée et éventuellement enregistrée dans une variable.
+ 
+Certains opérateurs tels que (x || y), (x,y) (x = y) activent GetValue sur x,y, ce qui fait que le résultat ne renvoie plus une référence mais directement la valeur (que ce soit un Object d'instance function ou autre), ce qui fait que l'on se retrouve dans le cas n°3
+  
+  Dans le cas d'une fonction b() déclarée et appelée dans une fonction a(), la base devrait être a(), mais les AO (objet de variable spécifique aux fonctions) ne peuvent pas être des bases, ce qui nous laisse donc null -> window.
+  
+  Dans le cas de la structure with
