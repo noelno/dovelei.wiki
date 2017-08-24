@@ -356,7 +356,7 @@ Dans cet exemple, this fait réference à `window`.
 <script>
 ```
 
-L'opérateur de groupement est `()`. Tout code dans un opérateur de groupement est considéré comme une **expression**, est parsé et exécuté sans affecter la VO du contexte courant.
+L'opérateur de groupement est `()`. Tout code dans un opérateur de groupement est une **expression**. Cette expression est parsée et exécutée sans affecter la VO du contexte courant.
 
 Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.  
 Cas n°3 : il s'agit d'une expression qui retourne une fonction, donc de type `Object` et pas `Reference`. `this` vaut donc ici l'objet global.
