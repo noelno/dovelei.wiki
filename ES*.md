@@ -404,6 +404,24 @@ console.log(false || (function () {
 ```
 On a donc en retour une fonction et plus une référence.
 
+Autre exemple, à copier/coller dans une console pour bien comprendre : 
+
+```javascript
+var barrel = {
+    lock: function () {
+        console.log(this);
+    }
+};
+console.log(barrel.lock()); // 1. affiche Object
+console.log((barrel.lock)()); // 2. affiche Object
+console.log((barrel.lock = barrel.lock)()); // 3. affiche window
+console.log((false || barrel.lock)()); // 4. affiche window
+console.log((barrel.lock, barrel.lock)()); // 5. affiche window
+```
+Dans les deux premiers cas, la console affiche l'objet `barrel` car la base de `barrellockReference` est `barrel`.
+  
+Dans les trois derniers cas, la console affiche `window` car elle opère une résolution des noms sur `barrel.lock()`, ce qui crée temporairement une copie "globale" de la valeur réelle de `barrel.lock` en lieu et place de `barrel.lock`. Cette copie est une expression, et comme dit plus haut `this` vaut l'objet global dans les expressions.
+
 ### Cas des Objets d'Activation
   
 ```html
@@ -424,6 +442,6 @@ conteneur.a();//renvoie 'window'
 
 Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`, on pourrait s'attendre à ce que la base de `conteneurbReference` soit `a()`, mais les AO (objets de variable spécifique aux fonctions) ne peuvent pas être des bases. La base sera donc `null` = `window`.  
 
-Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un Object, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
+Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un objet, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
   
 ### Cas de la structure with
