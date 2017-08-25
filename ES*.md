@@ -312,14 +312,16 @@ d();
 L'appel de la fonction a() est fait sous la forme `d();`, donc cas de l'identifiant.
 Cette réference peut être représentée de la façon suivante :
 
+```
 dReference = {
 	base: OG,
 	propertyName: 'd'
 }
+```
 
-La base est OG (window) puisque a() est déclarée dans window, et le propertyName est d.
+La base est `OG` (`window`) puisque `a()` est déclarée dans `window`, et le `propertyName` est `d`.
 
-Dans cet exemple, this fait réference à window.
+Dans cet exemple, `this` fait réference à `window`.
 
 
 ### Exemple 4
@@ -332,18 +334,20 @@ function a(){
 	debugger;
 } 
 a.prototype.constructor(); //en js, Object() === Object.prototype.constructor()
-<script>
+</script>
 ```
 
 L'appel de la fonction a() est fait sous la forme `a.prototype.constructor();`, donc cas de l'accesseur.
 Cette réference peut être représentée de la façon suivante :
 
+```
 aprototypeconstructorReference = {
 	base: OG,
 	propertyName: 'constructor'
 }
+```
 
-Dans cet exemple, this fait réference à `window`.
+Dans cet exemple, `this` fait réference à `window`.
 
 
 ## Cas particuliers et résolution des noms
@@ -371,18 +375,37 @@ Certains opérations telles que `x || y`, `x,y`, `x = y` font une résolution de
 
 ```html
 <script>
-var a = function(){
-	console.log(this);
-	return false;
-} 
-var b = function(){
-	return true;
-} 
-(a || b)();
-<script>
+var player = {
+    start: function () {
+        console.log(this);
+    }
+};
+console.log((false || player.start)); //affiche function(){ console…
+console.log((false || player.start)()); //affiche 'window'
+</script>
 ```
-Dans l'exemple ci-dessus, on souhaite exécu
+
+Dans l'exemple ci-dessus, l'opérateur `||` résout `player.start` en remplaçant sa valeur `Reference` en une véritable valeur de type `Object` (`Function`). Ce qui revient à faire ceci : 
+
+```html
+<script>
+var player = {
+    start: function () {
+        console.log(this);
+    }
+};
+console.log(false || (function () {
+        console.log(this);
+    }));
+console.log(false || (function () {
+        console.log(this);
+    })());
+</script>
+```
+On a donc en retour une fonction et plus une référence.
+
+### Cas des Objets d'Activation
   
-  Dans le cas d'une fonction b() déclarée et appelée dans une fonction a(), la base devrait être a(), mais les AO (objet de variable spécifique aux fonctions) ne peuvent pas être des bases, ce qui nous laisse donc null -> window.
+  Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`, la base devrait être `a()`, mais les AO (objet de variable spécifique aux fonctions) ne peuvent pas être des bases, ce qui nous laisse donc `null` -> `window`.
   
-  Dans le cas de la structure with
+### Cas de la structure with
