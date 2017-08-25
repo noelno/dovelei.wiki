@@ -1,4 +1,6 @@
-# Contextes d'exécution
+# ES3
+
+## Contextes d'exécution
 
 Cf. "Pile d'exécution" dans l'onglet "Débogueur" (Console Firefox), ou "Call Stack" dans l'onglet "Sources" (Console Chrome).  
 
@@ -43,13 +45,13 @@ a(0);
 
 Dans cet exemple on a une pile de cinq contextes : quatre fois celui de a(), et une fois le global.
 
-## Déclinaisons de code exécutable
+### Déclinaisons de code exécutable
 * **code (de contexte) global** : tout code s'exécutant hors d'une fonction
 * **code (de contexte) de fonction** : tout code s'exécutant dans une fonction, ou étant inclus via `require` ou `include`
-* **contexte appelant** : contexte qui appelle la fonction `eval()`. En ES3 et 4 le code déclaré dans `eval()` affecte le contexte appelant. En ES5 et +, `eval()` s'exécute dans un bac à sable.
+* **contexte appelant** : contexte qui appelle la fonction `eval()`. En ES3 et 4 le code déclaré dans `eval()` affecte le contexte appelant. En ES5 et +, `eval()` s'exécute dans un bac à sable.
 
 
-# Objet des variables
+## Objet des variables
 
 Cf. "Variables" dans l'onglet "Débogueur".  
 Chaque contexte d'exécution a son propre objet des variables (**VO**) lui permettant de stocker sous forme de propriétés :  
@@ -60,7 +62,7 @@ Chaque contexte d'exécution a son propre objet des variables (**VO**) lui perme
 
 ("formels" = définis dans la signature de la fonction, "réels" = ont été initialisés. Il est autorisé d'appeler une fonction en lui communiquant moins de paramètres que ce qui est formellement attendu, les autres paramètres non initialisés auront pour valeur `undefined`)
 
-## Objet Global
+### Objet Global
 
 L'**Objet Global** (**GO**) est l'objet des variables commun à tous les contextes globaux de la page. Ce qui explique qu'en dépit du fait qu'il y ait un contexte global par programme, chaque programme ait accès aux variables et fonctions déclarées dans les programmes précédents.  
 
@@ -70,7 +72,7 @@ Cet OG est initialisé avec des propriétés de base : `Math`, `String`, `Date`,
 
 À tester : `console.log(window)`, puis cliquer sur l'objet window en vert pour voir le contenu du GO.  
 
-## Objet d'Activation
+### Objet d'Activation
 
 L'Objet d'Activation (**A0**) est l'objet des variables spécifiques à une fonction. Il est crée lorsque l'on entre dans une fonction (contexte actif). Il contient au moins une propriété, l'Objet des arguments (**ArgO**). 
  
@@ -82,7 +84,7 @@ L'AO d'une fonction a en commun avec son Objet Arguments les paramètres de fonc
 
 À partir de ES5, le concept de l'AO est remplacé par les _environnements lexicaux_.  
 
-## Initialisation d'un VO
+### Initialisation d'un VO
 
 Exemple :
 ```html
@@ -196,13 +198,13 @@ Elle n'est donc pas répertoriée dans le VO du contexte courant, et peut être 
 Tenter d'accéder à cette propriété avant affectation d'une valeur donne une `ReferenceError`.  
 
 
-# This
+## This
 
 Dans le contexte global, `this` fait référence à l'objet global (`window` sur navigateur). 
 `i` et `this.i` représentent la même propriété de l'objet global.
 Dans un contexte de fonction, la valeur de `this` dépend de la manière dont cette fonction est appelée.
 
-## Type Reference
+### Type Reference
 
 Lorsqu'on assigne un objet à une variable ou une propriété, on lui assigne en fait une réference, autrement dit une valeur de type `Reference`, vers cet objet.
 
@@ -220,7 +222,7 @@ Le moteur js dispose d'une méthode interne lui permettant, à partir du nom d'u
   - on récupère le propertyName de cette valeur
   - on utilise la méthode [[Get]] pour récupérer la valeur recherchée à partir du PropertyName, et on la retourne
   
-## Identifier la valeur de this
+### Identifier la valeur de this
 
 La valeur de this dépend de la forme de l'instruction d'appel :
 
@@ -232,7 +234,7 @@ Exemples : dome.start(); user.cartridge.save()…
 
 * Cas n°3 : il ne s'agit de ni l'un ni l'autre : par exemple une expression qui retourne une fonction / un objet…
 
-### Exemple 1
+#### Exemple 1
 
 ```html
 <script>
@@ -260,7 +262,7 @@ Le propertyName est 'a'.
 Dans cet exemple, this fait donc réference à window.
 
 
-### Exemple 2
+#### Exemple 2
 
 
 ```html
@@ -292,7 +294,7 @@ Le propertyName est 'c' puisqu'on appelle a() à partir de c().
 Dans cet exemple, this fait réference à b et non plus à window.
 
 
-### Exemple 3
+#### Exemple 3
 
 
 ```html
@@ -324,7 +326,7 @@ La base est `OG` (`window`) puisque `a()` est déclarée dans `window`, et le `p
 Dans cet exemple, `this` fait réference à `window`.
 
 
-### Exemple 4
+#### Exemple 4
 
 
 ```html
@@ -350,9 +352,9 @@ aprototypeconstructorReference = {
 Dans cet exemple, `this` fait réference à `window`.
 
 
-## Cas particuliers et résolution des noms
+### Cas particuliers et résolution des noms
 
-### Opérateur de groupement
+#### Opérateur de groupement
 
 ```html
 <script>
@@ -369,7 +371,7 @@ L'opérateur de groupement, quand il ne contient qu'une seule valeur, se content
 Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.
 Nous sommes dans le cas n°3 : il s'agit d'une expression qui retourne une fonction de type `Object`, pas une `Reference`. `this` vaut donc ici l'objet global.
 
-### Autres opérateurs
+#### Autres opérateurs
 
 Certains opérations telles que `x || y`, `x,y`, `x = y` font une résolution des noms sur les opérandes, ce qui fait que le résultat ne renvoie plus une `Reference` mais directement la valeur. Ce qui nous renvoie au cas n°3.
 
@@ -422,7 +424,7 @@ Dans les deux premiers cas, la console affiche l'objet `barrel` car la base de `
   
 Dans les trois derniers cas, la console affiche `window` car elle opère une résolution des noms sur `barrel.lock()`, ce qui crée temporairement une copie "globale" de la valeur réelle de `barrel.lock` en lieu et place de `barrel.lock`. Cette copie est une expression, et comme dit plus haut `this` vaut l'objet global dans les expressions.
 
-### Cas des Objets d'Activation
+#### Cas des Objets d'Activation
   
 ```html
 <script>
@@ -444,4 +446,4 @@ Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`,
 
 Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un objet, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
   
-### Cas de la structure with
+#### Cas de la structure with
