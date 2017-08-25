@@ -346,7 +346,7 @@ aprototypeconstructorReference = {
 Dans cet exemple, this fait réference à `window`.
 
 
-### Exemple 5
+### Cas des expressions
 
 ```html
 <script>
@@ -358,10 +358,12 @@ Dans cet exemple, this fait réference à `window`.
 
 L'opérateur de groupement est `()`. Tout code dans un opérateur de groupement est une **expression** : elle est parsée et exécutée sans affecter la VO du contexte courant.
 
-Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.  
-Nous sommes dans le cas n°3 : il s'agit d'une expression qui retourne une fonction, donc de type `Object` et pas `Reference`. `this` vaut donc ici l'objet global.
+L'opérateur de groupement, quand il ne contient qu'une seule valeur, se contente de retourner cette valeur telle qu'elle, sans résolution de nom. S'il s'agit d'un type Reference, il va renvoyer la réference et pas la "vraie" valeur.
 
-### Exemple 6
+Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.
+Nous sommes dans le cas n°3 : il s'agit d'une expression qui retourne une fonction (de type `Object`, pas `Reference`). `this` vaut donc ici l'objet global.
+
+
 
 Certains opérateurs tels que (x || y), (x,y) (x = y) activent GetValue sur x,y, ce qui fait que le résultat ne renvoie plus une référence mais directement la valeur (que ce soit un Object d'instance function ou autre), ce qui fait que l'on se retrouve dans le cas n°3
   
