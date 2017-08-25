@@ -406,6 +406,23 @@ On a donc en retour une fonction et plus une référence.
 
 ### Cas des Objets d'Activation
   
-  Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`, la base devrait être `a()`, mais les AO (objet de variable spécifique aux fonctions) ne peuvent pas être des bases, ce qui nous laisse donc `null` -> `window`.
+```html
+<script>
+var conteneur = {
+    a: function () {
+        b();
+
+       function b() {
+          console.log(this);
+       }
+    }
+};
+conteneur.a();//renvoie 'window'
+
+</script>
+```
+
+Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`, on pourrait s'attendre à ce que la base de `conteneurbReference` soit `a()`, mais les AO (objets de variable spécifique aux fonctions) ne peuvent pas être des bases. La base sera donc `null` = `window`.  
+Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un Object, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
   
 ### Cas de la structure with
