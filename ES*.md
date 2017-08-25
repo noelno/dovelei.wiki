@@ -423,6 +423,7 @@ conteneur.a();//renvoie 'window'
 ```
 
 Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`, on pourrait s'attendre à ce que la base de `conteneurbReference` soit `a()`, mais les AO (objets de variable spécifique aux fonctions) ne peuvent pas être des bases. La base sera donc `null` = `window`.  
+
 Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un Object, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
   
 ### Cas de la structure with
