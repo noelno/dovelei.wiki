@@ -446,4 +446,4 @@ Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`,
 
 Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un objet, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
   
-#### Cas de la structure with
+## Chaîne de portée
