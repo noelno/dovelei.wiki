@@ -346,7 +346,9 @@ aprototypeconstructorReference = {
 Dans cet exemple, this fait réference à `window`.
 
 
-### Cas des expressions
+## Cas particuliers et résolution des noms
+
+### Opérateur de groupement
 
 ```html
 <script>
@@ -356,16 +358,30 @@ Dans cet exemple, this fait réference à `window`.
 </script>
 ```
 
-L'opérateur de groupement est `()`. Tout code dans un opérateur de groupement est une **expression** : elle est parsée et exécutée sans affecter la VO du contexte courant.
+L'**opérateur de groupement** est `()`. Tout code dans un opérateur de groupement est une **expression** : elle est parsée et exécutée sans affecter la VO du contexte courant.
 
 L'opérateur de groupement, quand il ne contient qu'une seule valeur, se contente de retourner cette valeur telle qu'elle, sans résolution de nom. S'il s'agit d'un type Reference, il va renvoyer la réference et pas la "vraie" valeur.
 
 Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.
-Nous sommes dans le cas n°3 : il s'agit d'une expression qui retourne une fonction (de type `Object`, pas `Reference`). `this` vaut donc ici l'objet global.
+Nous sommes dans le cas n°3 : il s'agit d'une expression qui retourne une fonction de type `Object`, pas une `Reference`. `this` vaut donc ici l'objet global.
 
+### Autres opérateurs
 
+Certains opérations telles que `x || y`, `x,y`, `x = y` font une résolution des noms sur les opérandes, ce qui fait que le résultat ne renvoie plus une `Reference` mais directement la valeur. Ce qui nous renvoie au cas n°3.
 
-Certains opérateurs tels que (x || y), (x,y) (x = y) activent GetValue sur x,y, ce qui fait que le résultat ne renvoie plus une référence mais directement la valeur (que ce soit un Object d'instance function ou autre), ce qui fait que l'on se retrouve dans le cas n°3
+```html
+<script>
+var a = function(){
+	console.log(this);
+	return false;
+} 
+var b = function(){
+	return true;
+} 
+(a || b)();
+<script>
+```
+Dans l'exemple ci-dessus, on souhaite exécu
   
   Dans le cas d'une fonction b() déclarée et appelée dans une fonction a(), la base devrait être a(), mais les AO (objet de variable spécifique aux fonctions) ne peuvent pas être des bases, ce qui nous laisse donc null -> window.
   
