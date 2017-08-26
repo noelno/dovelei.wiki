@@ -473,7 +473,6 @@ happy.halloween; // affiche une réference vers l'objet happy et retourne `10`
 
 Toutes les fonctions ont dans leur prototype les fonctions `apply` et `call`. 
 
-Au lieu d'appeler `a(i,j)`, on peut appeler `a.call(obj,i,j)`, `obj` étant la référence vers l'objet vers lequel pointera this, ou `a.apply(obj,[i,j])` (`apply` nécessitant de transmettre les paramètres dans un tableau).
+Au lieu d'appeler `a(i,j)`, on peut appeler `a.call(obj,i,j)`, `obj` étant la référence vers l'objet vers lequel pointera `this`, ou `a.apply(obj,[i,j])` (`apply` nécessitant de transmettre les paramètres dans un tableau).
 
- 
 ## Chaîne de portée
