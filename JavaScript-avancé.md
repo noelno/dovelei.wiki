@@ -249,9 +249,10 @@ a();
 </script>
 ```
 
-L'appel de la fonction `a()` est fait sous la forme `a();`. On est donc dans le cas d'un identifiant (cas n°1) qui retourne une réference vers la fonction `a()`. `[[GetValue]]` se déclenche, et remplace cette réference par un.
-La base d'un identifiant correspond au VO où est enregistré la vraie valeur de la référence.
-'a' est l'identifiant de cette valeur dans la VO.
+L'appel de la fonction `a()` est fait sous la forme `a();`. On est donc dans le cas d'un identifiant (cas n°1) qui retourne une réference vers la fonction `a()`. `[[GetValue]]` se déclenche, et remplace cette réference par une vraie valeur, ici de type Function.
+
+La base d'un identifiant correspond au VO où est enregistré la vraie valeur de la référence : ici window puisque nous sommes dans le contexte global (root) du programme, et non à l'intérieur d'une autre fonction.
+'a' est l'identifiant de la fonction `a()` dans GO.
 
 Cette réference `aReference` peut donc être représentée de la façon suivante :
 
@@ -261,9 +262,6 @@ aReference = {
 	propertyName: 'a'
 }
 ```
-
-La base est GO (window) puisque `a()` est déclarée dans le contexte global.
-Le `propertyName` est 'a'.
 
 Dans cet exemple, `this` fait donc réference à `window`.
 
@@ -281,23 +279,25 @@ var b = {
 	c: a
 }; 
 b.c();
-<script>
+</script>
 ```
 
-L'appel de la fonction a() est fait sous la forme `b.c();`. On est ici dans le cas de l'accesseur de propriété (cas n°2)
-La base d'un accesseur correspond au parent de la propriété, et le propertyName à l'identifiant de la propriété.
+L'appel de la fonction `a()` est fait sous la forme `b.c();`. On est ici dans le cas de l'accesseur de propriété (cas n°2), qui fait aussi appel à la résolution de nom de `[[GetValue]]`.
+
+Dans ce deuxième cas, la base d'un accesseur correspond au parent de la propriété, et le `propertyName` à l'identifiant de la propriété.
 
 Cette réference peut être représentée de la façon suivante :
 
+```
 bcReference = {
 	base: b,
 	propertyName: 'c'
 }
+```
 
-La base est b puisque c est une propriété de b.
-Le propertyName est 'c' puisqu'on appelle a() à partir de c().
+La base est `b` puisque `c` est une propriété de `b`. Le propertyName est 'c'.
 
-Dans cet exemple, this fait réference à b et non plus à window.
+Dans cet exemple, `this `fait réference à `b`.
 
 
 #### Exemple 3
@@ -314,10 +314,11 @@ var b = {
 }; 
 d = b.c;
 d();
-<script>
+</script>
 ```
 
-L'appel de la fonction a() est fait sous la forme `d();`, donc cas de l'identifiant.
+L'exemple est quasiment le même que le précédent, sauf que l'appel de la fonction `a()` est fait sous la forme `d();`. On se retrouve dans le cas n°1 avec un identifiant. La base de dReference est window puisque c'est dans le contexte global qu'est déclaré `a()`. _On voit bien avec ces deux exemples que pour une même fonction, selon la forme de l'instruction d'appel, `this` peut avoir des valeurs différentes_.
+
 Cette réference peut être représentée de la façon suivante :
 
 ```
@@ -326,8 +327,6 @@ dReference = {
 	propertyName: 'd'
 }
 ```
-
-La base est `OG` (`window`) puisque `a()` est déclarée dans `window`, et le `propertyName` est `d`.
 
 Dans cet exemple, `this` fait réference à `window`.
 
@@ -345,20 +344,21 @@ a.prototype.constructor(); //en js, Object() === Object.prototype.constructor()
 </script>
 ```
 
-L'appel de la fonction a() est fait sous la forme `a.prototype.constructor();`, donc cas de l'accesseur.
+L'appel de la fonction `a()` est fait sous la forme `a.prototype.constructor();`, donc cas de l'accesseur de propriété (cas n°2).
+
 Cette réference peut être représentée de la façon suivante :
 
 ```
 aprototypeconstructorReference = {
-	base: OG,
+	base: 'prototype',
 	propertyName: 'constructor'
 }
 ```
 
-Dans cet exemple, `this` fait réference à `window`.
+Dans cet exemple, `this` fait réference à `prototype`.
 
 
-### Cas particuliers et résolution des noms
+### Cas particuliers
 
 #### Opérateur de groupement
 
@@ -372,7 +372,7 @@ Dans cet exemple, `this` fait réference à `window`.
 
 L'**opérateur de groupement** est `()`. Tout code dans un opérateur de groupement est une **expression** : elle est parsée et exécutée sans affecter la VO du contexte courant.
 
-L'opérateur de groupement, quand il ne contient qu'une seule valeur, se contente de retourner cette valeur telle qu'elle, sans résolution de nom. S'il s'agit d'un type Reference, il va renvoyer la réference et pas la "vraie" valeur.
+L'opérateur de groupement, quand il ne contient qu'une seule valeur, se contente de retourner cette valeur telle qu'elle, sans résolution de nom. S'il s'agit d'un type `Reference`, il va renvoyer la réference et pas la "vraie" valeur.
 
 Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.
 Nous sommes dans le cas n°3 : il s'agit d'une expression qui retourne une fonction de type `Object`, pas une `Reference`. `this` vaut donc ici l'objet global.
@@ -410,9 +410,9 @@ console.log(false || (function () {
     })());
 </script>
 ```
-On a donc en retour une fonction et plus une référence.
+On a donc en retour une fonction et plus une référence, d'où le fait que `this` vale `window`.
 
-Autre exemple, à copier/coller dans une console pour bien comprendre : 
+Autre exemple : 
 
 ```javascript
 var barrel = {
@@ -426,9 +426,9 @@ console.log((barrel.lock = barrel.lock)()); // 3. affiche window
 console.log((false || barrel.lock)()); // 4. affiche window
 console.log((barrel.lock, barrel.lock)()); // 5. affiche window
 ```
-Dans les deux premiers cas, la console affiche l'objet `barrel` car la base de `barrellockReference` est `barrel`.
+Dans les deux premiers cas, la console affiche l'objet `barrel` car on est dans le cas 2, et la base de `barrellockReference` est `barrel`.
   
-Dans les trois derniers cas, la console affiche `window` car elle opère une résolution des noms sur `barrel.lock()`, ce qui crée temporairement une copie "globale" de la valeur réelle de `barrel.lock` en lieu et place de `barrel.lock`. Cette copie est une expression, et comme dit plus haut `this` vaut l'objet global dans les expressions.
+Dans les trois derniers cas, la console affiche `window` car elle opère une résolution des noms sur `barrel.lock()`, ce qui crée temporairement une copie "globale" de la valeur réelle de `barrel.lock` en lieu et place de `barrel.lock`. Cette copie est une expression, et comme dit plus haut `this` vaut l'objet global dans le cas des expressions (cas n°3).
 
 #### Cas des Objets d'Activation
   
@@ -451,5 +451,13 @@ conteneur.a();//renvoie 'window'
 Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`, on pourrait s'attendre à ce que la base de `conteneurbReference` soit `a()`, mais les AO (objets de variable spécifique aux fonctions) ne peuvent pas être des bases. La base sera donc `null` = `window`.  
 
 Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un objet, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
-  
+
+#### Cas des structures with et catch
+
+Dans les anciennes versions de ES3, un appel de fonction dans une structure `with` ou dans le bloc `catch` d'un `try…catch` pouvait dans certaines conditions donner comme base un objet `with` ou un objet `catch`. L'utilisation de `with` étant déconseillé par Mozilla, et le cas du `catch` n'étant qu'un bug corrigé depuis, on n'entrera pas dans les détails.
+
+#### Affectation manuelle de this
+
+
+ 
 ## Chaîne de portée
