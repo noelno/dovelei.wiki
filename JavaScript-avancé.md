@@ -213,21 +213,25 @@ Une valeur de type `Reference` détient les propriétés suivantes :
 * propertyName : le nom de la propriété contenant la véritable valeur
 * strict (depuis ES5) : un booléen indiquant si la réference doit être résolue en mode strict
 
-Le moteur js dispose d'une méthode interne lui permettant, à partir du nom d'une variable ou d'une propriété, de récupérer sa véritable valeur. Cette méthode procède ainsi :
+### GetValue et résolution de nom
+
+Le moteur js dispose d'une méthode interne `[[GetValue]]` lui permettant, à partir de l'identifiant d'une variable ou d'une propriété, de récupérer sa véritable valeur (**résolution de nom**). Cette méthode procède ainsi :
 
 * Si la valeur n'est pas de type `Reference`, on retourne directement cette valeur et c'est fini.
 
 * S'il s'agit bien d'une valeur de type `Reference` :
   - on récupère la base (l'objet des variables) de cette valeur afin de vérifier qu'elle n'est pas nulle
-  - on récupère le propertyName de cette valeur
-  - on utilise la méthode [[Get]] pour récupérer la valeur recherchée à partir du PropertyName, et on la retourne
-  
+  - on récupère le `propertyName` de cette valeur
+  - on utilise la méthode `[[Get]]` pour récupérer la valeur recherchée à partir du `PropertyName`, et on la retourne
+
+Les cas où se déclenchent `[[GetValue]]` sont déterminants pour connaître la valeur de this dans un contexte donné.
+
 ### Identifier la valeur de this
 
-La valeur de this dépend de la forme de l'instruction d'appel :
+La valeur de `this` dépend de la forme de l'instruction d'appel :
 
-* Cas n°1 : il s'agit d'un identifiant pointant vers une variable, propriété ou fonction déclarée plus loin
-Exemple : a(); reset(); i();…
+* Cas n°1 : il s'agit d'un identifiant pointant vers une variable, propriété ou fonction déclarée plus loin, et qui retournent systématiquement une Reference.
+Exemple : `a;` `reset();`…
 
 * Cas n°2 : il s'agit d'un accesseur à une propriété d'un objet 
 Exemples : dome.start(); user.cartridge.save()…
@@ -241,25 +245,27 @@ Exemples : dome.start(); user.cartridge.save()…
 function a(){
 	console.log(this);
 }
-window.a();
-<script>
+a();
+</script>
 ```
 
-L'appel de la fonction a() est fait sous la forme `a();`. On est donc dans le cas d'un identifiant (cas n°1).
+L'appel de la fonction `a()` est fait sous la forme `a();`. On est donc dans le cas d'un identifiant (cas n°1) qui retourne une réference vers la fonction `a()`. `[[GetValue]]` se déclenche, et remplace cette réference par un.
 La base d'un identifiant correspond au VO où est enregistré la vraie valeur de la référence.
-'a' est l'identifiant appelant.
+'a' est l'identifiant de cette valeur dans la VO.
 
-Cette réference aReference peut donc être représentée de la façon suivante :
+Cette réference `aReference` peut donc être représentée de la façon suivante :
 
+```
 aReference = {
 	base: GO,
 	propertyName: 'a'
 }
+```
 
-La base est GO (window) puisque a() est déclarée dans le contexte global.
-Le propertyName est 'a'.
+La base est GO (window) puisque `a()` est déclarée dans le contexte global.
+Le `propertyName` est 'a'.
 
-Dans cet exemple, this fait donc réference à window.
+Dans cet exemple, `this` fait donc réference à `window`.
 
 
 #### Exemple 2
