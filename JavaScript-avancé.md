@@ -454,10 +454,26 @@ Notons que cette règle s'applique même quand plusieurs contextes s'empilent : 
 
 #### Cas des structures with et catch
 
-Dans les anciennes versions de ES3, un appel de fonction dans une structure `with` ou dans le bloc `catch` d'un `try…catch` pouvait dans certaines conditions donner comme base un objet `with` ou un objet `catch`. L'utilisation de `with` étant déconseillé par Mozilla, et le cas du `catch` n'étant qu'un bug corrigé depuis, on n'entrera pas dans les détails.
+Dans les anciennes versions de ES3, un appel de fonction dans une structure `with` ou dans le bloc `catch` d'un `try…catch` pouvait dans certaines conditions donner comme base un objet `with` ou un objet `catch`. L'utilisation de `with` étant déprécié, et le cas du `catch` n'étant qu'un bug corrigé depuis, on n'entrera pas dans les détails.
 
-#### Affectation manuelle de this
+#### Cas des fonctions appelées en tant que constructeur
 
+Les objets construits à partir d'une fonction ont chacun leur propre valeur de `this`.
+
+```
+function Happy() {
+    console.log(this);
+    this.halloween = 10;
+}
+var happy = new Happy();
+happy.halloween; // affiche une réference vers l'objet happy et retourne `10`
+```
+
+#### Affectation manuelle de this pour les fonctions
+
+Toutes les fonctions ont dans leur prototype les fonctions `apply` et `call`. 
+
+Au lieu d'appeler `a(i,j)`, on peut appeler `a.call(obj,i,j)`, `obj` étant la référence vers l'objet vers lequel pointera this, ou `a.apply(obj,[i,j])` (`apply` nécessitant de transmettre les paramètres dans un tableau).
 
  
 ## Chaîne de portée
