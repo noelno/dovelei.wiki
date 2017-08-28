@@ -476,3 +476,8 @@ Toutes les fonctions ont dans leur prototype les fonctions `apply` et `call`.
 Au lieu d'appeler `a(i,j)`, on peut appeler `a.call(obj,i,j)`, `obj` étant la référence vers l'objet vers lequel pointera `this`, ou `a.apply(obj,[i,j])` (`apply` nécessitant de transmettre les paramètres dans un tableau).
 
 ## Chaîne de portée
+
+Chaîne des portées = `Scope` = liste des VO des contextes **parents** au contexte courant (le VO courant n'est donc pas inclus).
+Chaque fonction a une propriété `[[scope]]`, qui résout et retourne la chaîne de portées de ladite fonction, en y ajoutant en haut de pile le VO courant. 
+
+`variable.[[Scope]] = VO courante + Scope` ou `variable.[[Scope]] = VO courante + __parent__.[[scope]]`
