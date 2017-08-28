@@ -488,7 +488,7 @@ Au passage une propriété `[[scope]]` est créée directement dans la fonction,
 
 ### Phase d'activation
 
-A la phase d'**activation** de la fonction (à partir du moment où celle-ci est appelée), la fonction se sert de `[[scope]]` pour la résolution de nom / d'identifiant : on regarde dans chacune des VO référencées par `[[scope]]` si une propriété ne porte pas le nom que l'on recherche, en commençant par la VO du sommet de la pile.
+A la phase d'**activation** de la fonction (à partir du moment où celle-ci est appelée), la fonction se sert de `[[scope]]` pour la résolution de nom / d'identifiant : on regarde dans chacune des VO référencées par `[[scope]]` si une propriété ne porte pas le nom que l'on recherche, en commençant par la VO du sommet de la pile, et en s'arrêtant à la première occurence trouvée.
 
 ```javascript
 var i = 2;
@@ -501,4 +501,17 @@ function a(){
 a();
 ```
 
-Dans l'exemple ci-dessus, `console.log(i)` affiche bien `2` bien que `i` ne fasse pas partie de son contexte.
+Dans l'exemple ci-dessus, `console.log(i)` affiche bien `2` bien que `i` ne fasse pas partie de son contexte. `[[scope]]` contient dans l'ordre : le VO de b(), le VO de a() et GO.
+
+```javascript
+var i = 2;
+function a(){
+        var i = 3;
+	function b(){
+		console.log(i);//3
+	}
+        b();
+}
+a();
+```
+Le VO de `a()` arrivant avant le GO dans le scope, la valeur de `i` est 3.
