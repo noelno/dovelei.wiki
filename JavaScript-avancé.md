@@ -550,3 +550,54 @@ b();
 
 Dans ce nouvel exemple, la propriété `b` appartient au même contexte que `i = 20`, mais une fois dans la fonction, c'est la chaîne de portée de `a()` qui prévaut.
 
+### Chaîne des prototypes
+
+Au moment de la résolution des noms, on regarde dans chaque VO de la fonction si celle-ci contient l'identifiant recherché, et si ce n'est pas le cas avant de passer à la VO parente, on regarde si le prototype de la fonction ne contiendrait pas une propriété du même nom (déclarée directement dedans ou héritée de `Function`, ou `Object`). Le prototype n'est pas référencé dans la VO.
+
+```javascript
+function a() {
+    alert(b);
+}
+Function.prototype.b = 12; //ou Object.prototype.b
+a();//affiche 12
+```
+
+### Cas particuliers
+
+#### Function();
+Le `[[scope]]` d'une fonction déclarée via l'objet `Function` se limite à GO.
+
+#### Contexte global
+Le `[[scope]]` du contexte global se limite à GO.
+
+#### eval()
+Le `[[scope]]` de tout code déclaré via eval() est égal au `[[scope]]` du contexte appelant.
+
+#### with et catch
+Comme vu plus haut dans la partie sur la valeur de this, with et catch peuvent ajouter au début de la chaîne de portée un objet with et un objet catch. On peut passer en paramètre de ces structures un objet contenant des propriétés, et c'est parmi ces propriétés que la résolution de nom commencera.
+
+```javascript
+    var collectibles = { letters: 20, almanacs: 36 };
+    var letters = 2;
+    with (collectibles) {
+        console.log(letters); // `20`
+        console.log(almanacs); // `36`
+    }
+```
+
+Par contre les valeurs de ces propriétés peuvent être modifiées durant l'exécution : 
+
+```javascript
+    var collectibles = { letters: 20, almanacs: 36 };
+
+    with (collectibles) {
+        console.log(letters); // `20`
+        console.log(almanacs); // `36`
+        var letters = 10;
+        almanacs = 18;
+        console.log(letters); // `10`
+        console.log(almanacs); // `18`
+    }
+    //à cet endroit du code, les propriétés de collectibles modifiées arrivent en fin de vie.
+```
+
