@@ -477,7 +477,10 @@ Au lieu d'appeler `a(i,j)`, on peut appeler `a.call(obj,i,j)`, `obj` étant la r
 
 ## Chaîne de portée
 
-Chaîne des portées = `Scope` = liste des VO des contextes **parents** au contexte courant (le VO courant n'est donc pas inclus).
-Chaque fonction a une propriété `[[scope]]`, qui résout et retourne la chaîne de portées de ladite fonction, en y ajoutant en haut de pile le VO courant. 
+A la phase de **création** de la fonction (du moment où elle est parsée jusqu'au moment où celle-ci est répertoriée dans son VO), la chaîne des portées = `Scope` = liste des VO des contextes **parents** au contexte courant (le VO courant n'est donc pas inclus). 
+
+Une propriété `[[scope]]` est alors créé et restera immuable. Cette fonction résout et retourne la chaîne de portées de ladite fonction, en y ajoutant en haut de pile le VO courant.
 
 `variable.[[Scope]] = VO courante + Scope` ou `variable.[[Scope]] = VO courante + __parent__.[[scope]]`
+
+A la phase d'**activation** de la fonction (à partir du moment où celle-ci est appelée),
