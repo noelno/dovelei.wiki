@@ -477,11 +477,15 @@ Au lieu d'appeler `a(i,j)`, on peut appeler `a.call(obj,i,j)`, `obj` étant la r
 
 ## Chaîne de portée
 
+### Phase de création
+
 A la phase de **création** de la fonction (du moment où elle est parsée jusqu'au moment où celle-ci est répertoriée dans son VO), la chaîne des portées, ou `Scope`, est la liste des VO des contextes **parents** au contexte courant (le VO courant n'est donc pas inclus).  
 `Scope` est une propriété du contexte, comme le sont les variables et fonctions référencées dans ce contexte.
 
-Une propriété `[[scope]]` est créée en même temps, directement dans la fonction, et restera immuable. Cette fonction résout et retourne la chaîne de portées de ladite fonction (`Scope`), en y ajoutant en haut de pile le VO courant.
+Au passage une propriété `[[scope]]` est créée directement dans la fonction, et restera immuable. Cette fonction résout et retourne la chaîne de portées de ladite fonction (`Scope`), en y ajoutant en haut de pile le VO courant.
 
 `variable.[[Scope]] = réf. vers VO courante + Scope` ou `variable.[[Scope]] = réf. VO courante + __parent__.[[scope]]`
+
+### Phase d'activation
 
 A la phase d'**activation** de la fonction (à partir du moment où celle-ci est appelée) 
