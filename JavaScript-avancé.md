@@ -646,6 +646,8 @@ Si son VO est l'objet global, cette fonction devient donc globale et accessible
 Toutes les syntaxes où une expression est attendue, c'est-à-dire en tant qu' **opérande**, dans un initialisateur de tableau…  
 Nommer la fonction est facultatif : à part en cas de fonction récursive, rappeler la fonction est impossible vu qu'elle n'est pas dans le VO.    
 
+La principale caractéristique d'une expression de fonction est d'empêcher que les valeurs déclarées à l'intérieur ne soient mémorisées dans le VO courant.
+
 
 #### A l'affectation (opérateur =)
 
@@ -710,6 +712,7 @@ Les parenthèses autour de la fonction sont obligatoires au niveau programme ou 
 
 Dans les cas où la fonction est en lieu et place d'une expression, les parenthèses autour de la fonction ne sont pas nécessaires.
 
+
 #### En initialiseur de propriété
 
 ```javascript
@@ -734,4 +737,13 @@ Au moment de son initialisation, `b` a pour valeur la chaîne de caractère 'oui
 })(0)
 ```
 
-Lorsque `a()` sera analysée avant création, un objet spécial est ajouté au-dessus de la pile de la portée courante. Cet objet 
+Lorsque `a()` est analysée avant création, un objet spécial est ajouté au-dessus de la pile de la chaîne de portée courante. 
+
+Ensuite quand la fonction est activée, elle obtient sa propriété `[[scope]]`, et ajoute dans l'objet spécial une référence à elle-même. Enfin cet objet spécial est retiré du scope parent (mais pas du scope courant). Ce qui explique que la résolution de nom soit possible.
+
+### Constructeur de fonctions (Function())
+
+Comme vu précédemment, le scope des fonctions construites avec `Function()` se limite à l'objet global.
+
+Autre différence notable avec les autres types de fonction : les différents navigateurs ont tendance, pour économiser de la place en mémoire, à utiliser le mécanisme des objets joints. Ce mécanisme consiste, pour x expressions de fonctions dont la définition est exactement la même, de se partager un emplacement mémoire plutôt que d'avoir chacun le sien. Avec `Function()` ce mécanisme n'est pas utilisé.
+
