@@ -608,5 +608,103 @@ Il existe trois types de fonctions :
 * les expressions de fonction
 * les constructeurs de fonction
 
-### Déclarations de fonction
+### Déclaration de fonction (FD)
 
+La forme classique :
+
+```javascript
+function maFonction(arguments){
+  //…
+}
+```
+
+Ce type de fonction se déclare soit au niveau programme, soit dans une autre fonction.
+
+```javascript
+<script>
+  //cette fonction est déclarée au niveau programme
+  function a(){}
+  
+  if(true){
+    function b(){} //ATTENTION : déclaration illicite ! Cette fonction n'est pas au niveau programme mais dans une structure !
+  }
+  
+  function c(){ //cette fonction est déclarée au niveau programme
+    
+    function d(){} // cette fonction est déclarée dans une autre fonction
+  }
+  
+</script>
+```
+
+Contrairement aux autres types de fonction, celle-ci est répertoriée dans son VO. 
+Si son VO est l'objet global, cette fonction devient donc globale et accessible même au-dessus de sa déclaration.
+
+
+### Expression de fonction
+
+Toutes les syntaxes où une expression est attendue, c'est-à-dire en tant qu' **opérande**, dans un initialisateur de tableau…  
+Nommer la fonction est facultatif : à part en cas de fonction récursive, rappeler la fonction est impossible vu qu'elle n'est pas dans le VO.    
+
+
+#### A l'affectation (opérateur =)
+
+```javascript
+var a = function b() {
+  console.log(3)
+};
+a(); // affiche 3
+b(); // ReferenceError : b is not defined
+```
+
+#### Dans une liste (opérateur ,)
+
+```javascript
+1, function b() { console.log(3);}() // affiche 3
+b(); // ReferenceError : b is not defined
+```
+
+#### Passée directement en paramètre d'une fonction
+
+```javascript
+function a(callback) {
+    callback();
+}
+a(function b() {
+    console.log(3); 
+}); // affiche 3
+b(); // ReferenceError : b is not defined
+```
+
+Si on avait eu recours à une FD à la place pour déclarer `b()`, celle-ci aurait évidemment été accessible en dehors de `a()`
+
+```javascript
+function a(callback) {
+    callback();
+}
+function b() {
+    console.log(3); 
+}
+a(b); // affiche 3
+b(); // affiche 3
+```
+
+#### Dans un initialisateur de tableau
+
+```javascript
+[function b() {}(console.log(3))]; // affiche 3
+b(); // ReferenceError : b is not defined
+```
+
+
+#### En tant que IIFE (opérateur ())
+
+```javascript
+(function b() { console.log(3);}()) // affiche 3
+(function b() { console.log(3);})() // affiche 3
+b(); // ReferenceError : b is not defined
+```
+
+On notera que deux syntaxes sont possibles : les parenthèses à l'intérieur de l'expression de fonction et les parenthèses à l'extérieur.
+
+Les parenthèses autour de la fonction sont obligatoires pour que le moteur JS sache qu'il a bien affaire à une expression, et non pas à une déclaration de fonction `b()` suivie d'un opérateur de groupement vide.
