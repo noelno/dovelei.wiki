@@ -696,7 +696,6 @@ b(); // affiche 3
 b(); // ReferenceError : b is not defined
 ```
 
-
 #### En tant que IIFE (opérateur ())
 
 ```javascript
@@ -707,4 +706,17 @@ b(); // ReferenceError : b is not defined
 
 On notera que deux syntaxes sont possibles : les parenthèses d'appel de fonction à l'intérieur de l'expression de fonction, et les parenthèses à l'extérieur.
 
-Les parenthèses autour de la fonction sont obligatoires pour que le moteur JS sache qu'il a bien affaire à une expression suivie de parenthèses d'appel, et non pas à une déclaration de fonction `b()` suivie d'un opérateur de groupement vide (ce qui retournerait une erreur vu que les opérateurs de groupement vides sont interdits.
+Les parenthèses autour de la fonction sont obligatoires au niveau programme ou dans une fonction, pour que le moteur JS sache qu'il a bien affaire à une expression suivie de parenthèses d'appel, et non pas à une déclaration de fonction `b()` suivie d'un opérateur de groupement vide (ce qui retournerait une erreur vu que les opérateurs de groupement vides sont interdits.
+
+Dans les cas où la fonction est en lieu et place d'une expression, les parenthèses autour de la fonction ne sont pas nécessaires.
+
+#### En initialiseur de propriété
+
+```javascript
+var a = {
+    b: function (c) {
+        return c ? 'oui' : 'non';
+    }(true)
+};
+```
+Au moment de son initialisation, b a pour valeur la chaîne de caractère 'oui', et gardera cette valeur.
