@@ -601,3 +601,12 @@ Par contre les valeurs de ces propriétés peuvent être modifiées durant l'ex�
     //à cet endroit du code, les propriétés de collectibles modifiées arrivent en fin de vie.
 ```
 
+## Fonctions et expressions
+
+Il existe trois types de fonctions : 
+* les déclarations de fonction
+* les expressions de fonction
+* les constructeurs de fonction
+
+### Déclarations de fonction
+
