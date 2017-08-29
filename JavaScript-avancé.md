@@ -719,4 +719,19 @@ var a = {
     }(true)
 };
 ```
-Au moment de son initialisation, b a pour valeur la chaîne de caractère 'oui', et gardera cette valeur.
+Au moment de son initialisation, `b` a pour valeur la chaîne de caractère 'oui', et non pas une fonction.
+
+#### Appel récursif
+
+```javascript
+(function a(i){
+    if(i < 3){
+        a(i + 1);
+    }
+    else{
+         debugger;
+    }
+})(0)
+```
+
+Lorsque `a()` sera analysée avant création, un objet spécial est ajouté au-dessus de la pile de la portée courante. Cet objet 
