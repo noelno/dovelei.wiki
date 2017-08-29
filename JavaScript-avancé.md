@@ -1,5 +1,9 @@
 # ES3
 
+## Source
+
+[ES3 dans le détail, sur blog.lesieur.name](https://blog.lesieur.name/categories/ecma-script/)
+
 ## Contextes d'exécution
 
 Cf. "Pile d'exécution" dans l'onglet "Débogueur" (Console Firefox), ou "Call Stack" dans l'onglet "Sources" (Console Chrome).  
@@ -747,3 +751,14 @@ Comme vu précédemment, le scope des fonctions construites avec `Function()` se
 
 Autre différence notable avec les autres types de fonction : les différents navigateurs ont tendance, pour économiser de la place en mémoire, à utiliser le mécanisme des objets joints. Ce mécanisme consiste, pour x expressions de fonctions dont la définition est exactement la même, de se partager un emplacement mémoire plutôt que d'avoir chacun le sien. Avec `Function()` ce mécanisme n'est pas utilisé.
 
+### Algorithme des fonctions
+
+Ce qu'il se passe lorsqu'une fonction est créée : 
+
+1. Un objet instance de Function est créé.
+2. Le prototype de Function est ajouté.
+3. La propriété interne `[[call]]` est définie et contient une référence vers la fonction
+4. La propriété interne `[[construct]]` est définie et contient une référence vers le constructeur général
+5. La propriété interne `[[scope]]` est définie et contient une référence vers le scope du contexte parent, ou vers le scope global s'il s'agit d'une fonction créée à partir de Function
+6. La propriété length répertorie le nombre de paramètres attendus
+7. Le prototype des objets créés par cette fonction est initialisé
