@@ -705,6 +705,6 @@ b(); // ReferenceError : b is not defined
 b(); // ReferenceError : b is not defined
 ```
 
-On notera que deux syntaxes sont possibles : les parenthèses à l'intérieur de l'expression de fonction et les parenthèses à l'extérieur.
+On notera que deux syntaxes sont possibles : les parenthèses d'appel de fonction à l'intérieur de l'expression de fonction, et les parenthèses à l'extérieur.
 
-Les parenthèses autour de la fonction sont obligatoires pour que le moteur JS sache qu'il a bien affaire à une expression, et non pas à une déclaration de fonction `b()` suivie d'un opérateur de groupement vide.
+Les parenthèses autour de la fonction sont obligatoires pour que le moteur JS sache qu'il a bien affaire à une expression suivie de parenthèses d'appel, et non pas à une déclaration de fonction `b()` suivie d'un opérateur de groupement vide (ce qui retournerait une erreur vu que les opérateurs de groupement vides sont interdits.
