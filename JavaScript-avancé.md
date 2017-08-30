@@ -762,3 +762,194 @@ Ce qu'il se passe lorsqu'une fonction est créée :
 5. La propriété interne `[[scope]]` est définie et contient une référence vers le scope du contexte parent, ou vers le scope global s'il s'agit d'une fonction créée à partir de Function
 6. La propriété length répertorie le nombre de paramètres attendus
 7. Le prototype des objets créés par cette fonction est initialisé
+
+## Principes de programmation fonctionnelle et des closures
+
+Un **argument fonctionnel** est une fonction passée directement en paramètre d'une autre.  
+La fonction qui reçoit cet argument fonctionnel est une **fonction d'ordre supérieur**, ou **fonction fonctionnelle**.  
+Un argument fonctionnel peut aussi être retourné par une autre fonction. Une fonction retournant une autre fonction est une **fonction avec valeur fonctionnelle**.
+Une fonction de première classe est une fonction qui peut être envoyée en paramètre ou retournée, comme n'importe quelle autre donnée. En JavaScript c'est le cas de toutes les fonctions.
+Une fonction qui se retourne elle-même est une fonction auto-réplicative.
+Une fonction qui se reçoit elle-même en paramètre est une fonction auto-applicative.
+
+L'intérêt d'une fonction auto-réplicative est de pouvoir enchaîner les appels en une seule instruction :
+
+```javascript
+function starsList(modes) {
+     modes.forEach(function (mode) {
+         console.log(mode);
+     });
+}
+starsList(['jill', 'chris', 'barry']); //affiche 'jill' sur une ligne, puis 'chris', puis 'barry'
+
+function stars(mode) {
+     console.log(mode);
+     return stars; // on retourne la fonction elle-même
+}
+stars('jill')('chris')('barry'); //idem que pour l'appel de starsList.
+```
+
+Une **variable libre** est une variable déclarée dans un contexte ancêtre de la fonction qui l'utilise. (elle n'est pas passée en paramètre).
+
+```
+function a(){
+	var variableLibre = 2;
+	function b(){
+		console.log(variableLibre);
+	}
+}
+```
+
+Une **fermeture**, ou **closure**, est la fonction enfant qui utilise une ou plusieurs variables libres.
+
+Toutes les fonctions sont des closures (sauf celles créées avec `Function()`) vu qu'elles ont toutes un AO tout en ayant accès aux variables de l'objet global.
+
+
+### Problématique des closures
+
+#### Problématique du scope
+
+Toutes les fonctions créées dans le même contexte se partage le même scope parent.
+Les variables libres peuvent être modifiées par des instructions présentes dans des contextes enfants, ce qui peut poser problème lorsque l'on souhaite encapsuler des données.
+
+```
+var variableLibre = 1;
+function a(){
+	variableLibre++;
+	console.log(variableLibre);
+}
+function b(){
+	variableLibre++;
+	console.log(variableLibre);
+}
+a();//2
+b();//3
+a();//4
+console.log(variableLibre);//4
+```
+
+Autre exemple :
+
+```
+var a;
+var b;
+
+function foo() {
+
+  var x = 1;
+
+  a = function () { return ++x; };
+  b = function () { return --x; };
+
+  x = 2; // les deux fonctions ont pour scope l'AO de foo, qui contient x
+
+  console.log(a()); // 3
+}
+
+foo();
+
+console.log(a()); // 4
+console.log(b()); // 3
+```
+
+D'où le problème suivant lorsque l'on créé une fonction dans une boucle :
+
+```
+for (var a = 0;a < 10;a++){
+	window.setTimeout(function () {
+		console.log(a); // affiche 10 fois '10' au lieu de '1','2','3'… '10'
+    }, a * 1000);
+}
+```
+
+Dans cet exemple, a est déclaré dans le contexte global, et vaut 0,1,2,3…10 pendant la boucle. Après la sortie de boucle, a vaut toujours 10 dans le contexte global. La fonction passée en paramètre de setTimeout se déclenche après la fin de la boucle, quand a vaut 10.
+
+Ce problème peut être évité de deux façons :
+
+La méthode ES6 : let
+
+```
+for (let a = 0;a < 10;a++){ 
+	window.setTimeout(function () {
+		console.log(a); // affiche '1','2','3'… '10'
+    }, a * 1000);
+}
+```
+
+Avec le mot-clé let, a n'existe pas dans l'objet global mais uniquement dans le scope de l'itération en cours. A chaque appel de l'argument de fonction, celui-ci s'exécute dans un sous-scope différent, celui de l'itération en cours, avec sa propre valeur de a.
+
+```
+for (var a = 0;a < 10;a++){
+	(function(a){
+		window.setTimeout(function () {
+			console.log(a); // affiche '1','2','3'… '10'
+		}, a * 1000);
+	})(a);
+}
+```
+
+Sur le même principe, il suffit d'isoler l'argument de fonction du a global en l'encapsulant dans une IIFE. A chaque tour de boucle, la valeur du a global est passée en paramètre de l'IIFE et cette copie se retrouve donc accessible depuis le scope de l'argument de fonction.
+
+
+#### Problématique du return
+
+En javascript, faire un retour dans une sous-fonction ne quitte pas la fonction parente.
+
+```
+function getElement() {
+
+  [1, 2, 3].forEach(function (element) {
+
+    if (element % 2 == 0) {
+      console.log('found: ' + element); // found: 2
+      return element;
+    }
+
+  });
+
+  return null;
+}
+
+console.log(getElement()); // null, pas 2
+```
+
+Pour contourner cela, on peut placer la sous-fonction dans un `try`, y lancer une exception, et faire le return dans un `catch`.
+
+```
+var $break = {};
+
+function getElement() {
+
+  try {
+
+    [1, 2, 3].forEach(function (element) {
+
+      if (element % 2 == 0) {
+        console.log('found: ' + element); // found: 2
+        $break.data = element;
+        throw $break;
+      }
+
+    });
+
+  } catch (e) {
+    if (e == $break) {
+      return $break.data;
+    }
+  }
+
+  return null;
+}
+
+console.log(getElement()); // 2
+```
+
+### Quelques exemples de closures en arguments de fonction
+
+* Array.sort() accepte en paramètre une fonction contenant les conditions du tri
+* Array.find() accepte en paramètre une fonction contenant les critères de recherche
+* Array.map() accepte en paramètre une fonction contenant les traitements à appliquer à chaque entrée du tableau, et retourne le tableau après traitement
+* Array.forEach() accepte en paramètre une fonction qui applique une série d'instructions pour chaque item du tableau
+* window.setTimeout() accepte en paramètre une fonction qui se déclenchera dans un intervalle de temps donné
+* xmlHttpRequestObject.onreadystatechange() accepte en paramètre une fonction qui se déclenchera lors d'un événement précis
+
