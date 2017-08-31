@@ -982,12 +982,12 @@ Un objet **hôte** est un objet fourni par l'environnement, par ex. le navigateu
 
 Pour certains types primitifs, il existe des objets englobants spéciaux : `Boolean`, `String`, `Number`…
 
-```
+```javascript
 var objBool = new Boolean(true);
 var primitiveBool = Boolean(objBool); // pas de new : conversion
 var newObjBool = Object(primBool);
+```
 
-Constructeurs spéciaux préconçus :
-* Function, Array, RegExp, Date, Math… construisent des objets (type Object)
+Constructeurs spéciaux préconçus : Function, Array, RegExp, Date, Math… construisent des objets (type Object)
 
-initialiseur d'objet de tableau d'expression régulière : [a => 0,b => 1], {a: 0, b:1}, /*/
+initialiseur d'objet, de tableau, d'expression régulière : [a => 0,b => 1], {a: 0, b:1}, /*/
