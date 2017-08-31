@@ -1,10 +1,8 @@
-# ES3
+# Source
 
-## Source
+[ES3 dans le détail, sur blog.lesieur.name](https://blog.lesieur.name/categories/ecma-script/), traduction / adaptation libre de la série d'articles [ECMA-262-3 in detail](http://dmitrysoshnikov.com/) de Dmitry Soshnikov
 
-[ES3 dans le détail, sur blog.lesieur.name](https://blog.lesieur.name/categories/ecma-script/)
-
-## Contextes d'exécution
+# Contextes d'exécution
 
 Cf. "Pile d'exécution" dans l'onglet "Débogueur" (Console Firefox), ou "Call Stack" dans l'onglet "Sources" (Console Chrome).  
 
@@ -49,13 +47,13 @@ a(0);
 
 Dans cet exemple on a une pile de cinq contextes : quatre fois celui de a(), et une fois le global.
 
-### Déclinaisons de code exécutable
+## Déclinaisons de code exécutable
 * **code (de contexte) global** : tout code s'exécutant hors d'une fonction
 * **code (de contexte) de fonction** : tout code s'exécutant dans une fonction, ou étant inclus via `require` ou `include`
 * **contexte appelant** : contexte qui appelle la fonction `eval()`. En ES3 et 4 le code déclaré dans `eval()` affecte le contexte appelant. En ES5 et +, `eval()` s'exécute dans un bac à sable.
 
 
-## Objet des variables
+# Objet des variables
 
 Cf. "Variables" dans l'onglet "Débogueur".  
 Chaque contexte d'exécution a son propre objet des variables (**VO**) lui permettant de stocker sous forme de propriétés :  
@@ -66,7 +64,7 @@ Chaque contexte d'exécution a son propre objet des variables (**VO**) lui perme
 
 ("formels" = définis dans la signature de la fonction, "réels" = ont été initialisés. Il est autorisé d'appeler une fonction en lui communiquant moins de paramètres que ce qui est formellement attendu, les autres paramètres non initialisés auront pour valeur `undefined`)
 
-### Objet Global
+## Objet Global
 
 L'**Objet Global** (**GO**) est l'objet des variables commun à tous les contextes globaux de la page. Ce qui explique qu'en dépit du fait qu'il y ait un contexte global par programme, chaque programme ait accès aux variables et fonctions déclarées dans les programmes précédents.  
 
@@ -76,7 +74,7 @@ Cet OG est initialisé avec des propriétés de base : `Math`, `String`, `Date`,
 
 À tester : `console.log(window)`, puis cliquer sur l'objet window en vert pour voir le contenu du GO.  
 
-### Objet d'Activation
+## Objet d'Activation
 
 L'Objet d'Activation (**A0**) est l'objet des variables spécifiques à une fonction. Il est crée lorsque l'on entre dans une fonction (contexte actif). Il contient au moins une propriété, l'Objet des arguments (**ArgO**). 
  
@@ -88,7 +86,7 @@ L'AO d'une fonction a en commun avec son Objet Arguments les paramètres de fonc
 
 À partir de ES5, le concept de l'AO est remplacé par les _environnements lexicaux_.  
 
-### Initialisation d'un VO
+## Initialisation d'un VO
 
 Exemple :
 ```html
@@ -202,13 +200,13 @@ Elle n'est donc pas répertoriée dans le VO du contexte courant, et peut être 
 Tenter d'accéder à cette propriété avant affectation d'une valeur donne une `ReferenceError`.  
 
 
-## This
+# This
 
 Dans le contexte global, `this` fait référence à l'objet global (`window` sur navigateur). 
 `i` et `this.i` représentent la même propriété de l'objet global.
 Dans un contexte de fonction, la valeur de `this` dépend de la manière dont cette fonction est appelée.
 
-### Type Reference
+## Type Reference
 
 Lorsqu'on assigne un objet à une variable ou une propriété, on lui assigne en fait une réference, autrement dit une valeur de type `Reference`, vers cet objet.
 
@@ -217,7 +215,7 @@ Une valeur de type `Reference` détient les propriétés suivantes :
 * propertyName : le nom de la propriété contenant la véritable valeur
 * strict (depuis ES5) : un booléen indiquant si la réference doit être résolue en mode strict
 
-### GetValue et résolution de nom
+## GetValue et résolution de nom
 
 Le moteur js dispose d'une méthode interne `[[GetValue]]` lui permettant, à partir de l'identifiant d'une variable ou d'une propriété, de récupérer sa véritable valeur (**résolution de nom**). Cette méthode procède ainsi :
 
@@ -230,7 +228,7 @@ Le moteur js dispose d'une méthode interne `[[GetValue]]` lui permettant, à pa
 
 Les cas où se déclenchent `[[GetValue]]` sont déterminants pour connaître la valeur de this dans un contexte donné.
 
-### Identifier la valeur de this
+## Identifier la valeur de this
 
 La valeur de `this` dépend de la forme de l'instruction d'appel :
 
@@ -242,7 +240,7 @@ Exemples : dome.start(); user.cartridge.save()…
 
 * Cas n°3 : il ne s'agit de ni l'un ni l'autre : par exemple une expression qui retourne une fonction / un objet…
 
-#### Exemple 1
+### Exemple 1
 
 ```html
 <script>
@@ -270,7 +268,7 @@ aReference = {
 Dans cet exemple, `this` fait donc réference à `window`.
 
 
-#### Exemple 2
+### Exemple 2
 
 
 ```html
@@ -304,7 +302,7 @@ La base est `b` puisque `c` est une propriété de `b`. Le propertyName est 'c'.
 Dans cet exemple, `this `fait réference à `b`.
 
 
-#### Exemple 3
+### Exemple 3
 
 
 ```html
@@ -335,7 +333,7 @@ dReference = {
 Dans cet exemple, `this` fait réference à `window`.
 
 
-#### Exemple 4
+### Exemple 4
 
 
 ```html
@@ -362,9 +360,9 @@ aprototypeconstructorReference = {
 Dans cet exemple, `this` fait réference à `prototype`.
 
 
-### Cas particuliers
+## Cas particuliers
 
-#### Opérateur de groupement
+### Opérateur de groupement
 
 ```html
 <script>
@@ -381,7 +379,7 @@ L'opérateur de groupement, quand il ne contient qu'une seule valeur, se content
 Dans l'exemple ci-dessus, l'expression est `(function () {console.log(this);})`.
 Nous sommes dans le cas n°3 : il s'agit d'une expression qui retourne une fonction de type `Object`, pas une `Reference`. `this` vaut donc ici l'objet global.
 
-#### Autres opérateurs
+### Autres opérateurs
 
 Certains opérations telles que `x || y`, `x,y`, `x = y` font une résolution des noms sur les opérandes, ce qui fait que le résultat ne renvoie plus une `Reference` mais directement la valeur. Ce qui nous renvoie au cas n°3.
 
@@ -434,7 +432,7 @@ Dans les deux premiers cas, la console affiche l'objet `barrel` car on est dans 
   
 Dans les trois derniers cas, la console affiche `window` car elle opère une résolution des noms sur `barrel.lock()`, ce qui crée temporairement une copie "globale" de la valeur réelle de `barrel.lock` en lieu et place de `barrel.lock`. Cette copie est une expression, et comme dit plus haut `this` vaut l'objet global dans le cas des expressions (cas n°3).
 
-#### Cas des Objets d'Activation
+### Cas des Objets d'Activation
   
 ```html
 <script>
@@ -456,11 +454,11 @@ Dans le cas d'une fonction `b()` déclarée et appelée dans une fonction `a()`,
 
 Notons que cette règle s'applique même quand plusieurs contextes s'empilent : ici `conteneur` est une variable qui fait référence à un objet, et a donc une VO, et pourtant la base de `conteneurbReference` n'est pas `conteneur` puisque `conteneur` n'est pas le parent direct de `b()`.
 
-#### Cas des structures with et catch
+### Cas des structures with et catch
 
 Dans les anciennes versions de ES3, un appel de fonction dans une structure `with` ou dans le bloc `catch` d'un `try…catch` pouvait dans certaines conditions donner comme base un objet `with` ou un objet `catch`. L'utilisation de `with` étant déprécié, et le cas du `catch` n'étant qu'un bug corrigé depuis, on n'entrera pas dans les détails.
 
-#### Cas des fonctions appelées en tant que constructeur
+### Cas des fonctions appelées en tant que constructeur
 
 Les objets construits à partir d'une fonction ont chacun leur propre valeur de `this`.
 
@@ -473,15 +471,15 @@ var happy = new Happy();
 happy.halloween; // affiche une réference vers l'objet happy et retourne `10`
 ```
 
-#### Affectation manuelle de this pour les fonctions
+### Affectation manuelle de this pour les fonctions
 
 Toutes les fonctions ont dans leur prototype les fonctions `apply` et `call`. 
 
 Au lieu d'appeler `a(i,j)`, on peut appeler `a.call(obj,i,j)`, `obj` étant la référence vers l'objet vers lequel pointera `this`, ou `a.apply(obj,[i,j])` (`apply` nécessitant de transmettre les paramètres dans un tableau).
 
-## Chaîne de portée
+# Chaîne de portée
 
-### Phase de création
+## Phase de création
 
 A la phase de **création** de la fonction (du moment où elle est parsée jusqu'au moment où celle-ci est répertoriée dans son VO), la chaîne des portées, ou `Scope`, est la liste des VO des contextes **parents** au contexte courant (le VO courant n'est donc pas inclus).  
 `Scope` est une propriété du contexte, comme le sont les variables et fonctions référencées dans ce contexte.
@@ -490,7 +488,7 @@ Au passage une propriété `[[scope]]` est créée directement dans la fonction,
 
 `variable.[[Scope]] = réf. vers VO courante + Scope` ou `variable.[[Scope]] = réf. VO courante + __parent__.[[scope]]`
 
-### Phase d'activation
+## Phase d'activation
 
 A la phase d'**activation** de la fonction (à partir du moment où celle-ci est appelée), la fonction se sert de `[[scope]]` pour la résolution de nom / d'identifiant : on regarde dans chacune des VO référencées par `[[scope]]` si une propriété ne porte pas le nom que l'on recherche, en commençant par la VO du sommet de la pile, et en s'arrêtant à la première occurence trouvée.
 
@@ -554,7 +552,7 @@ b();
 
 Dans ce nouvel exemple, la propriété `b` appartient au même contexte que `i = 20`, mais une fois dans la fonction, c'est la chaîne de portée de `a()` qui prévaut.
 
-### Chaîne des prototypes
+## Chaîne des prototypes
 
 Au moment de la résolution des noms, on regarde dans chaque VO de la fonction si celle-ci contient l'identifiant recherché, et si ce n'est pas le cas avant de passer à la VO parente, on regarde si le prototype de la fonction ne contiendrait pas une propriété du même nom (déclarée directement dedans ou héritée de `Function`, ou `Object`). Le prototype n'est pas référencé dans la VO.
 
@@ -566,18 +564,18 @@ Function.prototype.b = 12; //ou Object.prototype.b
 a();//affiche 12
 ```
 
-### Cas particuliers
+## Cas particuliers
 
-#### Function();
+### Function();
 Le `[[scope]]` d'une fonction déclarée via l'objet `Function` se limite à GO.
 
-#### Contexte global
+### Contexte global
 Le `[[scope]]` du contexte global se limite à GO.
 
-#### eval()
+### eval()
 Le `[[scope]]` de tout code déclaré via eval() est égal au `[[scope]]` du contexte appelant.
 
-#### with et catch
+### with et catch
 Comme vu plus haut dans la partie sur la valeur de this, with et catch peuvent ajouter au début de la chaîne de portée un objet with et un objet catch. On peut passer en paramètre de ces structures un objet contenant des propriétés, et c'est parmi ces propriétés que la résolution de nom commencera.
 
 ```javascript
@@ -605,14 +603,14 @@ Par contre les valeurs de ces propriétés peuvent être modifiées durant l'ex�
     //à cet endroit du code, les propriétés de collectibles modifiées arrivent en fin de vie.
 ```
 
-## Fonctions et expressions
+# Fonctions et expressions
 
 Il existe trois types de fonctions : 
 * les déclarations de fonction
 * les expressions de fonction
 * les constructeurs de fonction
 
-### Déclaration de fonction (FD)
+## Déclaration de fonction (FD)
 
 La forme classique :
 
@@ -645,7 +643,7 @@ Contrairement aux autres types de fonction, celle-ci est répertoriée dans son 
 Si son VO est l'objet global, cette fonction devient donc globale et accessible même au-dessus de sa déclaration.
 
 
-### Expression de fonction
+## Expression de fonction
 
 Toutes les syntaxes où une expression est attendue, c'est-à-dire en tant qu' **opérande**, dans un initialisateur de tableau…  
 Nommer la fonction est facultatif : à part en cas de fonction récursive, rappeler la fonction est impossible vu qu'elle n'est pas dans le VO.    
@@ -653,7 +651,7 @@ Nommer la fonction est facultatif : à part en cas de fonction récursive, rappe
 La principale caractéristique d'une expression de fonction est d'empêcher que les valeurs déclarées à l'intérieur ne soient mémorisées dans le VO courant.
 
 
-#### A l'affectation (opérateur =)
+### A l'affectation (opérateur =)
 
 ```javascript
 var a = function b() {
@@ -663,14 +661,14 @@ a(); // affiche 3
 b(); // ReferenceError : b is not defined
 ```
 
-#### Dans une liste (opérateur ,)
+### Dans une liste (opérateur ,)
 
 ```javascript
 1, function b() { console.log(3);}() // affiche 3
 b(); // ReferenceError : b is not defined
 ```
 
-#### Passée directement en paramètre d'une fonction
+### Passée directement en paramètre d'une fonction
 
 ```javascript
 function a(callback) {
@@ -695,14 +693,14 @@ a(b); // affiche 3
 b(); // affiche 3
 ```
 
-#### Dans un initialisateur de tableau
+### Dans un initialisateur de tableau
 
 ```javascript
 [function b() {}(console.log(3))]; // affiche 3
 b(); // ReferenceError : b is not defined
 ```
 
-#### En tant que IIFE (opérateur ())
+### En tant que IIFE (opérateur ())
 
 ```javascript
 (function b() { console.log(3);}()) // affiche 3
@@ -717,7 +715,7 @@ Les parenthèses autour de la fonction sont obligatoires au niveau programme ou 
 Dans les cas où la fonction est en lieu et place d'une expression, les parenthèses autour de la fonction ne sont pas nécessaires.
 
 
-#### En initialiseur de propriété
+### En initialiseur de propriété
 
 ```javascript
 var a = {
@@ -728,7 +726,7 @@ var a = {
 ```
 Au moment de son initialisation, `b` a pour valeur la chaîne de caractère 'oui', et non pas une fonction.
 
-#### Appel récursif
+### Appel récursif
 
 ```javascript
 (function a(i){
@@ -745,13 +743,13 @@ Lorsque `a()` est analysée avant création, un objet spécial est ajouté au-de
 
 Ensuite quand la fonction est activée, elle obtient sa propriété `[[scope]]`, et ajoute dans l'objet spécial une référence à elle-même. Enfin cet objet spécial est retiré du scope parent (mais pas du scope courant). Ce qui explique que la résolution de nom soit possible.
 
-### Constructeur de fonctions (Function())
+## Constructeur de fonctions (Function())
 
 Comme vu précédemment, le scope des fonctions construites avec `Function()` se limite à l'objet global.
 
 Autre différence notable avec les autres types de fonction : les différents navigateurs ont tendance, pour économiser de la place en mémoire, à utiliser le mécanisme des objets joints. Ce mécanisme consiste, pour x expressions de fonctions dont la définition est exactement la même, de se partager un emplacement mémoire plutôt que d'avoir chacun le sien. Avec `Function()` ce mécanisme n'est pas utilisé.
 
-### Algorithme des fonctions
+## Algorithme des fonctions
 
 Ce qu'il se passe lorsqu'une fonction est créée : 
 
@@ -763,7 +761,7 @@ Ce qu'il se passe lorsqu'une fonction est créée :
 6. La propriété length répertorie le nombre de paramètres attendus
 7. Le prototype des objets créés par cette fonction est initialisé
 
-## Principes de programmation fonctionnelle et des closures
+# Principes de programmation fonctionnelle et des closures
 
 Un **argument fonctionnel** est une fonction passée directement en paramètre d'une autre.  
 La fonction qui reçoit cet argument fonctionnel est une **fonction d'ordre supérieur**, ou **fonction fonctionnelle**.  
@@ -772,7 +770,7 @@ Une fonction de première classe est une fonction qui peut être envoyée en par
 Une fonction qui se retourne elle-même est une fonction auto-réplicative.
 Une fonction qui se reçoit elle-même en paramètre est une fonction auto-applicative.
 
-L'intérêt d'une fonction auto-réplicative est de pouvoir enchaîner les appels en une seule instruction :
+L'intérêt d'une fonction auto-réplicative est de pouvoir enchaîner les appels de la dite fonction :
 
 ```javascript
 function starsList(modes) {
@@ -791,7 +789,7 @@ stars('jill')('chris')('barry'); //idem que pour l'appel de starsList.
 
 Une **variable libre** est une variable déclarée dans un contexte ancêtre de la fonction qui l'utilise. (elle n'est pas passée en paramètre).
 
-```
+```javascript
 function a(){
 	var variableLibre = 2;
 	function b(){
@@ -805,14 +803,14 @@ Une **fermeture**, ou **closure**, est la fonction enfant qui utilise une ou plu
 Toutes les fonctions sont des closures (sauf celles créées avec `Function()`) vu qu'elles ont toutes un AO tout en ayant accès aux variables de l'objet global.
 
 
-### Problématique des closures
+## Problématiques des closures
 
-#### Problématique du scope
+### Problématique du scope
 
 Toutes les fonctions créées dans le même contexte se partage le même scope parent.
-Les variables libres peuvent être modifiées par des instructions présentes dans des contextes enfants, ce qui peut poser problème lorsque l'on souhaite encapsuler des données.
+Les variables libres peuvent être modifiées par des instructions présentes dans des contextes enfants (ce qui peut notamment poser problème lorsque l'on souhaite encapsuler des données).
 
-```
+```javascript
 var variableLibre = 1;
 function a(){
 	variableLibre++;
@@ -822,15 +820,15 @@ function b(){
 	variableLibre++;
 	console.log(variableLibre);
 }
-a();//2
-b();//3
-a();//4
-console.log(variableLibre);//4
+a(); // 2
+b(); // 3
+a(); // 4
+console.log(variableLibre); // 4
 ```
 
 Autre exemple :
 
-```
+```javascript
 var a;
 var b;
 
@@ -843,18 +841,18 @@ function foo() {
 
   x = 2; // les deux fonctions ont pour scope l'AO de foo, qui contient x
 
-  console.log(a()); // 3
+  console.log(a());
 }
 
-foo();
+foo(); // x = 3
 
-console.log(a()); // 4
-console.log(b()); // 3
+console.log(a()); // x = 4 (incrémentation)
+console.log(b()); // x = 3 (décrémentation)
 ```
 
 D'où le problème suivant lorsque l'on créé une fonction dans une boucle :
 
-```
+```javascript
 for (var a = 0;a < 10;a++){
 	window.setTimeout(function () {
 		console.log(a); // affiche 10 fois '10' au lieu de '1','2','3'… '10'
@@ -864,22 +862,24 @@ for (var a = 0;a < 10;a++){
 
 Dans cet exemple, a est déclaré dans le contexte global, et vaut 0,1,2,3…10 pendant la boucle. Après la sortie de boucle, a vaut toujours 10 dans le contexte global. La fonction passée en paramètre de setTimeout se déclenche après la fin de la boucle, quand a vaut 10.
 
-Ce problème peut être évité de deux façons :
+Ce problème peut être évité en ajoutant un scope intermédiaire :
 
-La méthode ES6 : let
+#### Avec let (ES6)
 
-```
-for (let a = 0;a < 10;a++){ 
+```javascript
+for (let a = 1;a <= 10;a++){ 
 	window.setTimeout(function () {
 		console.log(a); // affiche '1','2','3'… '10'
     }, a * 1000);
 }
 ```
 
-Avec le mot-clé let, a n'existe pas dans l'objet global mais uniquement dans le scope de l'itération en cours. A chaque appel de l'argument de fonction, celui-ci s'exécute dans un sous-scope différent, celui de l'itération en cours, avec sa propre valeur de a.
+Avec le mot-clé `let`, `a` n'existe pas dans l'objet global mais uniquement dans le scope de l'itération en cours. A chaque appel de l'argument de fonction, celui-ci s'exécute dans un sous-scope différent, celui de l'itération en cours, avec sa propre valeur de `a`.
 
-```
-for (var a = 0;a < 10;a++){
+#### Avec une IIFE
+
+```javascript
+for (var a = 1;a <= 10;a++){
 	(function(a){
 		window.setTimeout(function () {
 			console.log(a); // affiche '1','2','3'… '10'
@@ -888,14 +888,14 @@ for (var a = 0;a < 10;a++){
 }
 ```
 
-Sur le même principe, il suffit d'isoler l'argument de fonction du a global en l'encapsulant dans une IIFE. A chaque tour de boucle, la valeur du a global est passée en paramètre de l'IIFE et cette copie se retrouve donc accessible depuis le scope de l'argument de fonction.
+Sur le même principe, il suffit d'isoler l'argument de fonction du `a` global en l'encapsulant dans une IIFE. A chaque tour de boucle, la valeur du `a` global est passée en paramètre de l'IIFE et cette copie se retrouve donc accessible depuis le scope de l'argument de fonction.
 
 
-#### Problématique du return
+### Problématique du return
 
-En javascript, faire un retour dans une sous-fonction ne quitte pas la fonction parente.
+En javascript, faire un return dans une sous-fonction ne quitte pas la fonction parente.
 
-```
+```javascript
 function getElement() {
 
   [1, 2, 3].forEach(function (element) {
@@ -915,7 +915,7 @@ console.log(getElement()); // null, pas 2
 
 Pour contourner cela, on peut placer la sous-fonction dans un `try`, y lancer une exception, et faire le return dans un `catch`.
 
-```
+```javascript
 var $break = {};
 
 function getElement() {
@@ -944,12 +944,11 @@ function getElement() {
 console.log(getElement()); // 2
 ```
 
-### Quelques exemples de closures en arguments de fonction
+## Quelques exemples de closures en arguments de fonction
 
-* Array.sort() accepte en paramètre une fonction contenant les conditions du tri
-* Array.find() accepte en paramètre une fonction contenant les critères de recherche
-* Array.map() accepte en paramètre une fonction contenant les traitements à appliquer à chaque entrée du tableau, et retourne le tableau après traitement
-* Array.forEach() accepte en paramètre une fonction qui applique une série d'instructions pour chaque item du tableau
-* window.setTimeout() accepte en paramètre une fonction qui se déclenchera dans un intervalle de temps donné
-* xmlHttpRequestObject.onreadystatechange() accepte en paramètre une fonction qui se déclenchera lors d'un événement précis
-
+* `array.sort()` accepte en paramètre une fonction contenant les conditions du tri du tableau
+* `array.find()` accepte en paramètre une fonction contenant les critères de recherche
+* `array.map()` accepte en paramètre une fonction contenant les traitements à appliquer à chaque entrée du tableau, et retourne le tableau après traitement
+* `array.forEach()` accepte en paramètre une fonction qui applique une série d'instructions pour chaque item du tableau
+* `window.setTimeout()` accepte en paramètre une fonction qui se déclenchera dans un intervalle de temps donné
+* `xmlHttpRequestObject.onreadystatechange()` accepte en paramètre une fonction qui se déclenchera lors d'un événement précis
