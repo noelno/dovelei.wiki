@@ -952,3 +952,29 @@ console.log(getElement()); // 2
 * `array.forEach()` accepte en paramètre une fonction qui applique une série d'instructions pour chaque item du tableau
 * `window.setTimeout()` accepte en paramètre une fonction qui se déclenchera dans un intervalle de temps donné
 * `xmlHttpRequestObject.onreadystatechange()` accepte en paramètre une fonction qui se déclenchera lors d'un événement précis
+
+# Types
+
+## Présentation
+
+Cinq types primitifs : `undefined`, `null`, `boolean`, `string`, `number`
+Un type : `object`.
+
+Trois types réservés : 
+* `Reference` : lié à la valeur et au comportement de `delete`, `typeof`, `this`…
+* `List` : lié au comportement des listes d'arguments : `new Objet(arglist)` ou `fonction(arglist)`
+* `Completion` : lié au comportement de `break`, `continue`, `return`, `throw`
+
+Les **types primitifs** n'ont ni constructeur ni prototype. 
+
+`typeof` lit dans un tableau une chaîne de caractère associée à la valeur, d'où des retours étonnants comme `typeof null === "Object"`.
+
+Un **objet** est une collection non ordonnée de paires de clés/valeurs appelées **propriétés** (ou méthodes quand la valeur est une fonction).
+
+En JS les objets sont **dynamiques**, c'est-à-dire que ses propriétés peuvent être modifiées, ajoutées ou supprimées à la volée (durant l'exécution).  
+Certaines propriétés ne peuvent être modifiées ou supprimées car porteuses d'un attribut `read-only` ou `non-configurable`.
+
+En ES5, il est possible de geler un objet, c'est-à-dire empêcher toute création, modification ou suppression de ses propriétés, avec `Object.freeze(monObjet)`. Si c'est juste la création que l'on souhaite empêcher, on peut utiliser `Object.preventExtensions(monObjet)`, et si on ne souhaite limiter que certaines propriétés et pas l'objet entier, on peut utiliser `Object.defineProperty(monObjet,maPropriete,objDescripteur)`
+
+Un objet **natif** est un objet fourni par l'implémentation JS.  
+Un objet **pré-conçu** est un sous-objet natif créé par l'implémentation en début de programme.
