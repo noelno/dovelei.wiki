@@ -1,8 +1,8 @@
-#Priorisation des règles CSS 
+# Priorisation des règles CSS 
 
 Le **parseur** est un outil d'analyse du navigateur, qui lui permet notamment de parcourir, de vérifier chacun des éléments HTML, et de leur attribuer le traitement suivant : 
 
-##I. Récupérer toutes les règles CSS en filtrant par type de composant
+## I. Récupérer toutes les règles CSS en filtrant par type de composant
 
 Le **composant** est le dernier sélecteur d'une règle CSS. Par exemple pour la règle `div ul .nouveau { ... }`, les sélecteurs sont `div ul .nouveau` et le composant est `.nouveau`.
 
@@ -23,7 +23,7 @@ Par contre il ignore automatiquement :
  
 Ce procédé permet d'optimiser le temps de _parsing_, en réduisant le nombre de règles à analyser. 
 
-##II. Analyser les règles et identifier celles qui ciblent l'élément
+## II. Analyser les règles et identifier celles qui ciblent l'élément
 
 Le parseur analyse chaque règle en lisant les morceaux des sélecteurs de droite à gauche, ce qui lui permet de savoir plus rapidement si l'élément est ciblé qu'en procédant de gauche à droite.
 
@@ -31,7 +31,7 @@ Par exemple pour un élément `<p class="last"></p>` imbriqué dans plusieurs di
 
 Si le parseur lisait de gauche à droite, il aurait à analyser plus de mots pour se rendre compte que le sélécteur ne convient pas. Par exemple il analyserait `#home div article .first` jusqu'au `.first`.
 
-##III. Trier les règles par poids
+## III. Trier les règles par poids
 
 Par défaut toutes les règles sont alors appliquées à l'élément. Cependant il arrive que la même propriété mais avec des valeurs différentes soit attribuée plusieurs fois au même élément. De plus toute propriété a une valeur par défaut, précisée dans les spécifications CSS.
 
@@ -45,7 +45,7 @@ Pour déterminer quelle règle est prioritaire, on se base sur :
     
   
 
-##IV. Trier les règles par ordre d'apparition
+## IV. Trier les règles par ordre d'apparition
 
 Deux règles ayant des sélecteurs de même poids se départagent selon leur ordre d'apparition dans la feuille de style, et dans l'ordre de la cascade.
 
@@ -58,8 +58,10 @@ La cascade se fait dans l'ordre suivant :
 
 Pour deux règles de même poids, l'une dans la feuille du navigateur, l'autre dans le style de l'auteur du site, celles de l'auteur l'emportent car apparaissant après.
 
-#Recommandations
+# Recommandations
 
+Note : ces recommandations datent de 2012, de nos jours ces optimisations apportent une amélioration négligeable par-rapport à l'effort fourni. 
+ 
 Pour des questions de performance : 
 * limiter le recours aux règles universelles
 * limiter la taille des sélecteurs (nombre de morceaux)
