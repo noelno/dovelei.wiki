@@ -1,3 +1,5 @@
+**Important** : cet article est partiellement obsolète. Ces informations datent de 2012, le fonctionnement du parseur a été optimisé depuis.
+
 # Priorisation des règles CSS 
 
 Le **parseur** est un outil d'analyse du navigateur, qui lui permet notamment de parcourir, de vérifier chacun des éléments HTML, et de leur attribuer le traitement suivant : 
@@ -42,8 +44,6 @@ Pour déterminer quelle règle est prioritaire, on se base sur :
   Un sélecteur avec deux classes a un poids plus élevé qu'un sélecteur avec une seule.  
   Le sélécteur universel, les sélecteurs d'attributs et les pseudo-classes ont le même poids que les classes, sauf `:not()` qui n'a aucun poids. Par contre le sélécteur que `:not` a entre parenthèses est compté dans le calcul.  
   Les pseudo-elements comptent comme des éléments.  
-    
-  
 
 ## IV. Trier les règles par ordre d'apparition
 
@@ -59,15 +59,13 @@ La cascade se fait dans l'ordre suivant :
 Pour deux règles de même poids, l'une dans la feuille du navigateur, l'autre dans le style de l'auteur du site, celles de l'auteur l'emportent car apparaissant après.
 
 # Recommandations
-
-Note : ces recommandations datent de 2012, de nos jours ces optimisations apportent une amélioration négligeable par-rapport à l'effort fourni. 
  
 Pour des questions de performance : 
 * limiter le recours aux règles universelles
 * limiter la taille des sélecteurs (nombre de morceaux)
 * éviter de créer un arbre DOM trop profond ou avec beaucoup d'éléments
 
-#Sources
+# Sources
 * Intégration web, de Corinne Schillinger
 * https://marcarea.com/tuto/css-comprendre-la-cascade/
 * http://perfectionkills.com/profiling-css-for-fun-and-profit-optimization-notes/#summary
