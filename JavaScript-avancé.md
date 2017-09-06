@@ -739,9 +739,9 @@ Au moment de son initialisation, `b` a pour valeur la chaîne de caractère 'oui
 })(0)
 ```
 
-Lorsque `a()` est analysée avant création, un objet spécial est ajouté au-dessus de la pile de la chaîne de portée courante. 
+Lorsque `a()` est analysée avant création, un objet spécial est ajouté au-dessus de la pile de la chaîne de portée parente. 
 
-Ensuite quand la fonction est activée, elle obtient sa propriété `[[scope]]`, et ajoute dans l'objet spécial une référence à elle-même. Enfin cet objet spécial est retiré du scope parent (mais pas du scope courant). Ce qui explique que la résolution de nom soit possible.
+Ensuite quand la fonction est activée, elle obtient sa propriété `[[scope]]`, et ajoute dans l'objet spécial parent une référence à elle-même. Enfin cet objet spécial est retiré du scope parent. Ce qui explique que la résolution de nom soit possible.
 
 ## Constructeur de fonctions (Function())
 
