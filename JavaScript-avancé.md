@@ -977,7 +977,7 @@ Certaines propriétés ne peuvent être modifiées ou supprimées car porteuses 
 En ES5, il est possible de geler un objet, c'est-à-dire empêcher toute création, modification ou suppression de ses propriétés, avec `Object.freeze(monObjet)`. Si c'est juste la création que l'on souhaite empêcher, on peut utiliser `Object.preventExtensions(monObjet)`, et si on ne souhaite limiter que certaines propriétés et pas l'objet entier, on peut utiliser `Object.defineProperty(monObjet,maPropriete,objDescripteur)`
 
 Un objet **natif** est un objet fourni par l'implémentation JS.  
-Un objet **pré-conçu** est un sous-objet natif créé par l'implémentation en début de programme : `parseInt`, `Math`…
+Un objet **pré-conçu** est un sous-objet natif créé par l'implémentation en début de programme : `parseInt`, `Math`…  
 Un objet **hôte** est un objet fourni par l'environnement, par ex. le navigateur : `window`, `console`…
 
 Pour certains types primitifs, il existe des objets englobants spéciaux : `Boolean`, `String`, `Number`…
@@ -988,6 +988,6 @@ var primitiveBool = Boolean(objBool); // pas de new : conversion
 var newObjBool = Object(primBool);
 ```
 
-Constructeurs spéciaux préconçus : Function, Array, RegExp, Date, Math… construisent des objets (type Object)
+Constructeurs spéciaux préconçus : `Function`, `Array`, `RegExp`, `Date`, `Math`… construisent des objets (type `Object`)
 
-initialiseur d'objet, de tableau, d'expression régulière : [a => 0,b => 1], {a: 0, b:1}, /*/
+initialiseur d'objet, de tableau, d'expression régulière : `[a => 0,b => 1]`, `{a: 0, b:1}`, `/*/`
