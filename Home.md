@@ -6,7 +6,7 @@ Notes de lectures sur le développement web.
 
 ### HTML
 
-* [[Historique des éléments HTML 1 à 5|Historique-des-éléments]]
+* [[Liste des éléments HTML]]
 * [[Organisation des éléments HTML 4 et 5|Organisation-des-éléments]]
 * [[Sémantique des éléments et attributs HTML |Sémantique-des-éléments-et-attributs-HTML]]
 * [[DOCTYPE|Doctype]]
