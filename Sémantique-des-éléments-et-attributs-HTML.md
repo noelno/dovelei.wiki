@@ -36,6 +36,10 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 
 ## Formulaires
 
+* `<form autocomplete="off" novalidate target="_blank">` formulaire
+* `<fieldset><legend>Votre identité</legend><!-- ici les champs concernant l’identité --></fieldset>` groupe de champs
+* `<label for="" />` légende de champ
+
 * `<input type="text" />` texte court (type par défaut)
 * `<input type="password" />` mot de passe, le texte est visuellement remplacé par des astérisques
 * `<input type="tel" pattern="" />` numéro de téléphone
@@ -60,7 +64,7 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 
 * `<datalist id="liste">` liste de propositions rattachées à un champ texte
 * `<textarea row="" cols="" wrap="soft">` texte long
-* `<select><optgroup><option>Mon option</option></optgroup></select>` menu déroulant
+* `<select multiple size="2"><optgroup><option value="" label="" selected>Mon option</option></optgroup></select>` menu déroulant
 * `<button type="submit">` même usage que les `input` bouton
 * `<output for="">` résultat d'un calcul ou d'une opération (ex: formulaire de calcul de l'IMC)
 * `<progress max="" value="">` barre de progression
