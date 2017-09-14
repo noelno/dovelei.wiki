@@ -1,5 +1,6 @@
 ## En HTML5
 Les spécifications HTML5 donnent pour chaque élément HTML existant son **modèle de contenu**, à savoir une définition normative du contenu attendu de l'élément (les balises et texte que l'élément peut contenir ou pas).  
+
 Plutôt que de lister toutes les balises autorisées pour chaque élément, les rédacteurs de ces spécifications ont défini un système d'organisation des contenus, en sept catégories principales, et utilisent ces catégories pour détailler les modèles de contenu.
 
 ### Flux (_flow_)
@@ -58,7 +59,8 @@ Cf. page [Sections](https://github.com/noelno/dovelei/wiki/Sections)
 #### Catégories spécifiques aux formulaires 
 
 ## En HTML4
-Le HTML4 a deux principaux modèles de contenu : le contenu inline et le contenu block.
+Le HTML4 a deux principaux modèles de contenu : le contenu _inline_ et le contenu _block_.
+
 En bref, sauf exception, les balises inlines ne peuvent pas contenir de bloc.
 Dans la DTD du HTML4.01 Strict, on retrouve aussi la notion de flux, qui regroupe les contenus inline et les contenus blocs.
 
