@@ -61,8 +61,8 @@ Cf. page [Sections](https://github.com/noelno/dovelei/wiki/Sections)
 ## En HTML4
 Le HTML4 a deux principaux modèles de contenu : le contenu _inline_ et le contenu _block_.
 
-En bref, sauf exception, les balises inlines ne peuvent pas contenir de bloc.
-Dans la DTD du HTML4.01 Strict, on retrouve aussi la notion de flux, qui regroupe les contenus inline et les contenus blocs.
+En bref, sauf exception, les balises _inline_ ne peuvent pas contenir de bloc.  
+Dans la DTD du HTML4.01 Strict, on retrouve aussi la notion de `flux`, qui regroupe le contenu `inline` et les contenu `block`.
 
 ## Sources : 
 + [Structure HTML et rendu CSS des balises : bloc et en-ligne | Alsacreations](http://www.alsacreations.com/tuto/lire/530-La-structure-des-balises-bloc-et-en-ligne.html)
