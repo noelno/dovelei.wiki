@@ -11,6 +11,7 @@ Notes de lectures sur le développement web.
 * [[Sémantique des éléments et attributs HTML |Sémantique-des-éléments-et-attributs-HTML]]
 * [[Sections|Sections]]
 * [[DOCTYPE|Doctype]]
+* [[X UA Compatible]]
 
 ### CSS
 * [[Modèle de boîte (lien externe, EN)|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]]
