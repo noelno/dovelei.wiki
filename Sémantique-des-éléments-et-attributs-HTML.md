@@ -255,12 +255,26 @@ Selon schema.org, plus il y en a, mieux c'est (à l'exception des contenus non a
 
 Ces tags permettent de gérer l'apparence du lien une fois partagé sur un réseau social : description, format de la vignette etc…
 
-### 
+Seuls quatre tags sont nécessaires pour que le résultat soit compatible avec la plupart des réseaux sociaux, le reste est récupéré automatiquement.
 
-* Description
-* Twitter card
+```html
+<meta property="og:title" content="Mon super titre" />
+<meta property="og:description" content="Vous allez découvrir dans cet article comment écrire des accroches d'articles génériques." />
+<meta property="og:url" content="https://www.monsite.fr/monsupertitre.html" />
+<meta property="og:url" content="https://www.monsite.fr/img/mavignette.png" />
+```
 
 ## Icônes
+
+### Favicon classique
+
+La déclaration suivante : 
+
+```html
+<link rel="shortcut icon" href="favicon.ico">
+```
+est ignorée par la plupart des navigateurs, qui vont immédiatement chercher la favicon à la racine du site avant de suivre le chemin indiqué. Elle est donc totalement dispensable.
+
 
 ### Tile Windows 10
 
@@ -282,16 +296,13 @@ Le style de cette vignette peut être configurée grâce à un fichier browserco
 </browserconfig>
 ```
 
-### Favicon 
+### Icônes iOS
 
-La déclaration suivante : 
+Comme pour Windows, il est possible d'épingler un site sur iOS (iPad, iPhone), et d'y accéder à partir du menu principal. L'icône qui apparaît doit être d'une résolution de 180x180px, la résolution maximale pour écran Retina.
 
 ```html
-<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icon.png">
 ```
-est ignorée par la plupart des navigateurs, qui vont immédiatement chercher la favicon à la racine du site avant de suivre le chemin indiqué. Elle est donc totalement dispensable.
-
-* Icônes Apple
 
 ## Sources
 
