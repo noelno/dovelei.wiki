@@ -1,7 +1,7 @@
-##tl;dr
+## tl;dr
 La déclaration DOCTYPE a un effet sur le mode de rendu de vieux navigateurs tels qu'Internet Explorer 6. Choisissez le bon DOCTYPE et vous aurez le rendu correspondant au mode que vous désirez (Quirks ou normal).
 
-##SGML et DTD
+## SGML et DTD
 Pour qu'une machine comprenne le sens / rôle de chaque élément d'un contenu texte, il a besoin d'un **marquage** (_markup_), c'est à dire du texte supplémentaire distinct du contenu, qui lui indique ce sens.  
 
 Il a aussi besoin de la définition du sens de ce langage de marquage. Cette définition s'appelle une **DTD** ("Document Type Declaration" - "Déclaration du type de document"), et se fait sous forme d'un document spécifiant les propriétés de chaque élément, balises et attributs de ce langage.
@@ -20,7 +20,7 @@ Avec un DOCTYPE conforme : navigateur en mode standard
 Sans DOCTYPE sur un vieux navigateur : rien de particulier mais la page ne passera pas la validation W3C. En cas d'ajout d'un DOCTYPE son affichage peut s'en retrouver bouleversé.  
 Sans DOCTYPE sur un navigateur récent ou avec un DOCTYPE erroné/vieux : le navigateur passe en [mode Quirks](https://www.lesintegristes.net/2008/04/06/que-se-passe-t-il-en-mode-quirks-traduction/), en basculant vers un DOCTYPE plus ancien pour assurer un affichage conforme à celui des anciennes pages web.  
 
-##Choix
+## Choix
 Le `<!DOCTYPE html>` est le seul à déclencher le mode standard sur tous les navigateurs récents à partir des années 2000. On l'utilisera donc par défaut pour les nouveaux sites.  
 Les sites plus anciens utiliseront de préférence : 
 + la DTD XHTML1.0 Strict par défaut  
