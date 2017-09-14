@@ -9,8 +9,8 @@ Notes de lectures sur le développement web.
 * [[Liste des éléments HTML]]
 * [[Organisation des éléments HTML 4 et 5|Organisation-des-éléments]]
 * [[Sémantique des éléments et attributs HTML |Sémantique-des-éléments-et-attributs-HTML]]
-* [[DOCTYPE|Doctype]]
 * [[Sections|Sections]]
+* [[DOCTYPE|Doctype]]
 
 ### CSS
 * [[Modèle de boîte (lien externe, EN)|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]]
