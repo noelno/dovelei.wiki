@@ -1,9 +1,9 @@
-##HTML1
+## HTML1
 Version de Tim-Berners Lee (1991)  
 24 éléments, dont `<TITLE>`, `<A>`, `<P>` (à l'origine non fermante, comme un `<BR>`), `<H1>` à `<H6>`,`<UL>`,`<OL>`,`<LI>`,`<DL>`,`<DD>`,`<DT>` (source : [site du CERN](http://info.cern.ch/hypertext/WWW/TheProject.html))  
 Navigateurs associés : WorldWideWeb, libwww, line-mode, Lynx...  
 
-##HTML2 : première version du W3C (1994), non standard
+## HTML2 : première version du W3C (1994), non standard
 Nouveautés :  
 - les éléments de base : `<BODY>`, `<HTML>`, `<HEAD>`, `<!DOCTYPE>`, `<META>`, `<LINK>`
 - les éléments de phrasés : `<EM>`, `<STRONG>`, `<CODE>`, `<SAMP>`, `<KBD>`, `<VAR>`. Indiquent au navigateur le type de texte qu'il encadre : texte important, code, variable, saisie clavier...
@@ -13,11 +13,11 @@ Nouveautés :
 - les formulaires : `<FORM>`, `<OPTION>`, `<SELECT>`, `<INPUT>`
 - autres : `<BLOCKQUOTE>`, `<PRE>`...
 
-##HTML3
+## HTML3
 (1996) standard seulement à partir de la version 3.2 de 1997  
 Principales nouveautés : `<DIV>`, `<SCRIPT>`, `<STYLE>`, `<S>` (texte qui n'est plus vrai à l'heure actuelle. Représenté en rayé par la plupart des navigateurs), `<SUB>` et `<SUP>` (indice et exposant), `<SMALL>` 
 
-##HTML4
+## HTML4
 (1998) standard à partir de la version 4.01 de 1999  
 Compatible avec les feuilles de style CSS  
 Principales nouveautés :  
@@ -26,7 +26,7 @@ Principales nouveautés :
 - formulaires améliorés : `<OPTGROUP>`, `<FIELDSET>`, `<LEGEND>`, `<LABEL>`, `<BUTTON>`  
 - autres : `<SPAN>`, `<ABBR>` (abréviation), `<BDO>` (spécifie le sens de lecture), `<DEL>` (texte retiré, indépendamment du fait qu'il soit désormais vrai ou faux contrairement à `<S>`), `<INS>` (texte inséré, l'inverse de `<DEL>`), `<Q>` (citation courte), `<NOSCRIPT>` (alternative quand javascript est désactivé)
 
-##HTML5
+## HTML5
 Commencé en 2004, standard depuis octobre 2014  
 Principales nouveautés : 
 - structure de la page : `<header>`, `<footer>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`
@@ -42,7 +42,7 @@ Il n'y a pas de liste définie de navigateurs supportant HTMLx : les éditeurs i
 
 Il leur arrive aussi d'implémenter des éléments absents des spécifications : les balises non standard ou propriétaires. `<BGSOUNG>`, `<BLINK>`, `<COMMENT>`, `<EMBED>`, `<NOEMBED>`, `<MARQUEE>`, `<NOBR>`, `<PLAINTEXT>`...
 
-##Sources
+## Sources
 
 + [Liste des balises de la première version de HTML, HTML 1.0 (EN)](http://info.cern.ch/hypertext/WWW/MarkUp/Tags.html)
 + [Liste des balises standard de HTML1 à HTML5 (EN)](http://www.martinrinehart.com/frontend-engineering/engineers/html/html-tag-history.html)
