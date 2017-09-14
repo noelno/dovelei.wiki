@@ -215,9 +215,9 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * hAtom : article pour syndication
 * hReview : commentaires et avis utilisateurs
 
-## Schémas courants
+### Schémas courants
 
-* Détails de l'organisation
+* Organisation
 ```html
 <div itemscope itemtype="http://schema.org/Organization">
 	<a itemprop="telephone" href="tel:0954965050">
@@ -237,10 +237,13 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 	</address>
 </div>
 ```
+* Entreprise : http://schema.org/Corporation 
 
-* Détails d'une personne dans un trombinoscope : http://schema.org/Person
+* Personne dans un trombinoscope : http://schema.org/Person
 
 * Evénement (agenda) : http://schema.org/Event
+
+* Article de blog : http://schema.org/BlogPosting
 
 
 ## Metas propriétaires
