@@ -228,6 +228,7 @@ Elements courants :
 * Adresse de contact du client
 
 * Détails de l'organisation http://schema.org/Organization
+```html
 <div itemscope itemtype="http://schema.org/Organization">
 	<a itemprop="telephone" href="tel:0954965050">
 		<span class="visually-hidden">Téléphone :</span>
@@ -245,8 +246,14 @@ Elements courants :
 		</span>
 	</address>
 </div>
+```
 
 * Détails d'une personne dans un trombinoscope : http://schema.org/Person
 
 * Evénement (agenda) : http://schema.org/Event
 
+## Sources
+
+* [HTML 5 - Une référence pour le développeur web, de Rodolphe Rimelé](http://www.eyrolles.com/Informatique/Livre/html-5-une-reference-pour-le-developpeur-web-9782212136388)
+* [Schema.org](http://schema.org/)
+* [Working with Schemas in WordPress, sur CSS-Tricks](https://css-tricks.com/working-with-schemas-wordpress/)
