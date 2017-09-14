@@ -215,7 +215,7 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * hAtom : article pour syndication
 * hReview : commentaires et avis utilisateurs
 
-### Schémas courants
+### Schémas
 
 * Organisation
 ```html
@@ -245,6 +245,11 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 
 * Article de blog : http://schema.org/BlogPosting
 
+Il existe des schémas pour beaucoup de choses, comme des **actions**, des **oeuvres de l'esprit** ("page web" inclus), des **lieux**, des **organisations**, des **événements**, des **personnes**…  
+
+On n'y aura pas recours à chaque mention d'une chose, mais uniquement lorsque la chose en question est décrite avec suffisamment de détail et/ou est le sujet entier d'une section.
+
+Selon schema.org, plus il y en a, mieux c'est (à l'exception des contenus non accessibles). 
 
 ## Metas propriétaires
 
