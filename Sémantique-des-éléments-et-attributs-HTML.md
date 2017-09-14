@@ -251,9 +251,21 @@ On n'y aura pas recours à chaque mention d'une chose, mais uniquement lorsque l
 
 Selon schema.org, plus il y en a, mieux c'est (à l'exception des contenus non accessibles). 
 
-## Metas propriétaires
+## Rich Social Snippets
 
-### Tile Windows 8 dans browserconfig.xml 
+Ces tags permettent de gérer l'apparence du lien une fois partagé sur un réseau social : description, format de la vignette etc…
+
+### 
+
+* Description
+* Twitter card
+
+## Icônes
+
+### Tile Windows 10
+
+Depuis Windows 8 il est possible d'épingler un site internet en tant que tile (vignette) dans le menu démarrer.  
+Le style de cette vignette peut être configurée grâce à un fichier browserconfig.xml placé à la racine du site.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -270,11 +282,16 @@ Selon schema.org, plus il y en a, mieux c'est (à l'exception des contenus non a
 </browserconfig>
 ```
 
-* Favicon à la racine du site
-* Tags Facebook
+### Favicon 
+
+La déclaration suivante : 
+
+```html
+<link rel="shortcut icon" href="favicon.ico">
+```
+est ignorée par la plupart des navigateurs, qui vont immédiatement chercher la favicon à la racine du site avant de suivre le chemin indiqué. Elle est donc totalement dispensable.
+
 * Icônes Apple
-* Description
-* Twitter card
 
 ## Sources
 
