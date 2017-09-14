@@ -34,6 +34,22 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a download="">` fichier téléchargeable
 * `<a hreflang="">` langue du lien
 
+## Formulaires
+
+* `<input type="text" />` texte court (type par défaut)
+* `<input type="password" />` mot de passe, le texte est visuellement remplacé par des astérisques
+* `<input type="tel" pattern="" />` numéro de téléphone
+* `<input type="url" />` url, adapte le clavier sur mobile
+* `<input type="email" />` adresse(s) email 
+* `<input type="search" />` champ de recherche, certains navigateurs peuvent ajouter un bouton de reset
+* `<input type="hidden" />` champ masqué
+* `<input type="radio" checked />` bouton radio - un choix max.
+* `<input type="checkbox" checked />` case à cocher - plusieurs choix possibles
+* `<input type="button" />` bouton, à lier à une action
+* `<input type="reset" />` bouton de remise à zéro du formulaire
+* `<input type="submit" />` bouton de soumission
+* `<input type="image" />` texte court (type par défaut)
+
 ## Phrasé
 * `<abbr title="">` : abréviation 
 * `<cite>` : titre d'une « œuvre de l'esprit » : titre d'un livre, d'un poème, d'un essai, d'un article de presse, d'une oeuvre d'art, d'une pièce de théâtre, d'une affaire juridique, d'un logiciel, d'un script, d'un film, d'une série télé, d'un jeu, d'un spectacle, d'une **page web** etc...
@@ -60,7 +76,7 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<table>` > `<caption>` : légende de tableau
 * `<data>` : donnée sous un format non compréhensible pour un ordinateur, par exemple des chiffres écrits en toutes lettres (l'équivalent de `<time>` pour tout type de données)
 
-###Systèmes informatiques
+### Systèmes informatiques
 * `<code>` : fragment de code informatique
 * `<pre>` > `<code>` : bloc de code informatique
 * `<var>` : variable informatique ou mathématique
