@@ -215,10 +215,9 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * hAtom : article pour syndication
 * hReview : commentaires et avis utilisateurs
 
-Elements courants :
-* Adresse de contact du client
+## Schémas courants
 
-* Détails de l'organisation http://schema.org/Organization
+* Détails de l'organisation
 ```html
 <div itemscope itemtype="http://schema.org/Organization">
 	<a itemprop="telephone" href="tel:0954965050">
@@ -244,7 +243,7 @@ Elements courants :
 * Evénement (agenda) : http://schema.org/Event
 
 
-## HTML Boilerplate
+## Metas propriétaires
 
 ### Tile Windows 8 dans browserconfig.xml 
 
