@@ -48,7 +48,23 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<input type="button" />` bouton, à lier à une action
 * `<input type="reset" />` bouton de remise à zéro du formulaire
 * `<input type="submit" />` bouton de soumission
-* `<input type="image" />` texte court (type par défaut)
+* `<input type="image" height="" width="" src="" alt="" />` bouton de soumission sous forme d'image, récupère au passage les coordonnées de l'endroit où l'on a cliqué sur l'image
+* `<input type="file" multiple accept="image/*,video/*" />` fichier(s). En cliquant sur "Parcourir" seuls les fichiers du mime type précisé dans `accept` s'afficheront. L'élement `<form>` parent doit porter l'attribut `enctype="multipart/form-data"` pour que l'upload fonctionne.
+* `<input type="date" min="" max="" step="" />` date 
+* `<input type="datetime-local" min="" max="" step="" />` date et heure 
+* `<input type="month" min="" max="" step="" />` numéro de mois
+* `<input type="week" min="" max="" step="" />` numéro de semaine 
+* `<input type="number" min="" max="" step="" />` nombre
+* `<input type="range" min="" max="" step="" />` curseur de quantité
+* `<input type="color" />` couleur
+
+* `<datalist id="liste">` liste de propositions rattachées à un champ texte
+* `<textarea row="" cols="" wrap="soft">` texte long
+* `<select><optgroup><option>Mon option</option></optgroup></select>` menu déroulant
+* `<button type="submit">` même usage que les `input` bouton
+* `<output for="">` résultat d'un calcul ou d'une opération (ex: formulaire de calcul de l'IMC)
+* `<progress max="" value="">` barre de progression
+* `<meter low="" high="" max="" value="" optimum="">` jauge. Les attributs `low`, `high` et `optimum` indiquent si la valeur actuelle doit être considérée comme optimale, trop basse ou trop élevée.
 
 ## Phrasé
 * `<abbr title="">` : abréviation 
