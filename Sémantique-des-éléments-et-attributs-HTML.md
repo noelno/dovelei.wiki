@@ -215,15 +215,6 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * hAtom : article pour syndication
 * hReview : commentaires et avis utilisateurs
 
-
-HTML Boilerplate :
-* Tile Windows 8 dans browserconfig.xml https://stackoverflow.com/a/24718196
-* Favicon à la racine du site
-* Tags Facebook
-* Icônes Apple
-* Description
-* Twitter card
-
 Elements courants :
 * Adresse de contact du client
 
@@ -252,6 +243,32 @@ Elements courants :
 
 * Evénement (agenda) : http://schema.org/Event
 
+
+## HTML Boilerplate
+
+### Tile Windows 8 dans browserconfig.xml 
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <tile>
+      <square70x70logo src="images/smalltile.png"/>
+      <square150x150logo src="images/mediumtile.png"/>
+      <wide310x150logo src="images/widetile.png"/>
+      <square310x310logo src="images/largetile.png"/>
+      <TileColor>#009900</TileColor>
+    </tile>
+  </msapplication>
+</browserconfig>
+```
+
+* Favicon à la racine du site
+* Tags Facebook
+* Icônes Apple
+* Description
+* Twitter card
+
 ## Sources
 
 * [HTML 5 - Une référence pour le développeur web, de Rodolphe Rimelé](http://www.eyrolles.com/Informatique/Livre/html-5-une-reference-pour-le-developpeur-web-9782212136388)
@@ -259,3 +276,4 @@ Elements courants :
 * [Working with Schemas in WordPress, sur CSS-Tricks](https://css-tricks.com/working-with-schemas-wordpress/)
 * [Microformats, sur Alsacréations](https://www.alsacreations.com/tuto/lire/1213-microformats-introduction.html)
 * [Microdata et Schema.org, la sémantique chirurgicale](https://www.alsacreations.com/article/lire/1509-microdata-microformats-schema-semantique.html)
+* [msapplication-TileImage favicon backup](https://stackoverflow.com/a/24718196)
