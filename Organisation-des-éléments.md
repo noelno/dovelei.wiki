@@ -4,9 +4,9 @@ Plutôt que de lister toutes les balises autorisées pour chaque élément, les 
 
 ### Flux (_flow_)
 La majorité des éléments HTML5 y appartient.
-####Balises n'appartenant pas au flow
+#### Balises n'appartenant pas au flow
 `<area>` sans parent `<map>`, `<link>` et `<meta>` sans attribut `itemprop`, et `<style>` sans attribut `scoped`
-####Balises flow n'entrant dans aucune autre catégorie
+#### Balises flow n'entrant dans aucune autre catégorie
 `<address>`,`<blockquote>`,`<dialog>`,`<dl>`,`<fieldset>`,`<figure>`,`<footer>`,`<form>`, `<header>`, `<main>`,`<ol>`,`<output>`,`<p>`,`<pre>`, `<table>` et `<ul>`
 
 ### Métadonnées (_metadata_)
