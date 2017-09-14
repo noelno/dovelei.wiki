@@ -257,3 +257,5 @@ Elements courants :
 * [HTML 5 - Une référence pour le développeur web, de Rodolphe Rimelé](http://www.eyrolles.com/Informatique/Livre/html-5-une-reference-pour-le-developpeur-web-9782212136388)
 * [Schema.org](http://schema.org/)
 * [Working with Schemas in WordPress, sur CSS-Tricks](https://css-tricks.com/working-with-schemas-wordpress/)
+* [Microformats, sur Alsacréations](https://www.alsacreations.com/tuto/lire/1213-microformats-introduction.html)
+* [Microdata et Schema.org, la sémantique chirurgicale](https://www.alsacreations.com/article/lire/1509-microdata-microformats-schema-semantique.html)
