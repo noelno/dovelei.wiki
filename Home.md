@@ -12,6 +12,7 @@ Notes de lectures sur le développement web.
 * [[Sections|Sections]]
 * [[DOCTYPE|Doctype]]
 * [[X UA Compatible]]
+* [[Audio / Vidéo]]
 * [[Guide de style HTML]]
 
 ### CSS
@@ -23,6 +24,7 @@ Notes de lectures sur le développement web.
 * [[Valeurs CSS|Valeurs-CSS]]
 * [[Modes de compatibilité|X-UA-Compatible]]
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
+* Guide de style CSS
 
 ### JS
 * [[Bases|Vanilla-JS]]
