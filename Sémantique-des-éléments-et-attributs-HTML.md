@@ -261,7 +261,7 @@ Seuls quatre tags sont nécessaires pour que le résultat soit compatible avec l
 <meta property="og:title" content="Mon super titre" />
 <meta property="og:description" content="Vous allez découvrir dans cet article comment écrire des accroches d'articles génériques." />
 <meta property="og:url" content="https://www.monsite.fr/monsupertitre.html" />
-<meta property="og:url" content="https://www.monsite.fr/img/mavignette.png" />
+<meta property="og:image" content="https://www.monsite.fr/img/mavignette.png" />
 ```
 
 ## Icônes
