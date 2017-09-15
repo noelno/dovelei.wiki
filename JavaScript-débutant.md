@@ -122,10 +122,7 @@ Note sur la console :
 
 Utiliser des id plutôt que des classes pour sélectionner des éléments en JS : plus performants, moins de risques que l’intégrateur renomme / supprime la classe et casse le JS
 
-
-
-
-##AJAX
+## AJAX
 
 **AJAX** : méthode, technique d'appel d'une page en JS, récupération de données, affichage des données  
 Cf. Réseau dans l'inspecteur pour voir les données transmises par le navigateur  
