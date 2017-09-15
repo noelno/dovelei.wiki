@@ -112,45 +112,93 @@ En déclarant deux variables de même nom dans des fichiers .js différents, on 
 `window.clearInterval(id du setInterval à annuler)`  
 `window.clearTimeout(id du setTimeout à annuler)`  
 
-## Closures
-En JS les instructions peuvent s'exécuter immédiatement les unes après les autres (`alert()`, `prompt()`, `confirm()`...) ou en différé (`setInterval()`, `setTimeout()` ).  
-Si je souhaite afficher la valeur de `i` dans une boucle, je peux écrire ceci :  
+## Evénements
+`element.addEventListener(string event, function(e))`  
+`e.preventDefault()` // annule l'événement  
+`e.stopPropagation()` // annule la propagation des événements vers les éléments parents  
 
-    for(var i = 0;i < 10;i++){
-	 console.log(i);//ici le changement de valeur de i et son affichage sont séquentiels : la boucle reprend uniquement après que l'instruction console.log(i) soit lancée.
+**currentTarget** : fait toujours référence à l’élément recevant l’événement (comme le `this`)
+`target` : fait référence à l’élément enfant cliqué
+Note sur la console : 
+	* celle-ci renvoie les valeurs des propriétés au moment où vous dépliez les données, pas au moment où l’action est déclenchée. Pour voir ces valeurs directement, afficher directement la propriété en question OU faire un breakpoint dans l’onglet Sources (Clic-droit sur l’objet > Créer une variable globale).
+	* dans Elements, cliquer sur un élément puis sur le sous-onglet Event Listener pour suivre les éléments avec un Event Listener. Clic-droit > Show function definition : mène vers la définition de l’EventListener dans l’onglet Sources.
+
+`Element.removeEventListener(string, fonctionASupprimer)` //supprime l’événement
+
+Utiliser des id plutôt que des classes pour sélectionner des éléments en JS : plus performants, moins de risques que l’intégrateur renomme / supprime la classe et casse le JS
+
+
+
+
+##AJAX
+
+**AJAX** : méthode, technique d'appel d'une page en JS, récupération de données, affichage des données  
+Cf. Réseau dans l'inspecteur pour voir les données transmises par le navigateur  
+Objet `XMLHttpRequest`  
+Cf. "Ajax Premiers pas" sur MDN
+
+Console : filtre XHR dans l'onglet "Réseaux" => n'affiche que les requêtes AJAX
+Code prêt à l'usage pour créer un objet XMLHttpRequest compatible avec les anciens navigateurs : https://jsfiddle.net/wqamqoj2/  
+
+`httpRequest.open(GET ou POST, page, async ?)` //ouvre une requête  
+`httpRequest.send(//paramètres POST si nécessaire)` //envoie la requête 
+`httpRequest.readyState `//retourne un chiffre allant de 0 à 4 selon le statut de la requête (4 étant la fin de la requête)   
+`httpRequest.onreadystatechange` //propriété à laquelle on assigne une fonction qui se lancera à chaque changement de readyState.
+`httpRequest.responseText` //retourne le texte du fichier appelé
+
+**Throttling** : simule une connexion internet à bas débit  
+
+Interdiction d'appels d'AJAX de domaines externes sauf pour les serveurs embarquant un CORS  
+
+Fonctionne avec d'autres formats que le texte brut : HTML, **JSON**...  
+Il existe un objet JSON qui permet de parser du JSON brut en tableau d'objets : `JSON.parse(httpRequest.responseText)`  
+Dans la fonction affectée à `httpRequest.onreadystatechange`, on peut vérifier avant traitement des données reçues que ces données ont justement bien été reçues en regardant le statut : `httpRequest.status` (200 = réussi)  
+
+En AJAX, on récupère des données en provenance d'une page web en lui envoyant une requête sous forme de requête GET ou POST. 
+On peut accessoirement envoyer des données : 
+* en méthode **GET**, il suffit de communiquer les paramètres dans l'url de la page demandée, dans `.open()`  
+* en méthode **POST**, les paramètres sont envoyés via la méthode `.send()`, associée à `.setRequestHeader()` pour que la page cible comprenne quel type de données lui sont envoyés.
+
+Exemple : 
+
+    httpRequest.open('POST', '/demo.php', true);
+    httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    httpRequest.send("city=Montpellier&nom=Henry");
+
+La méthode `encodeURIComponent()` permet d'échapper les caractères spéciaux d'une chaîne (`&`, `=`...) avant qu'ils ne soient injectés dans l'url.
+
+Exemple : je dois envoyer un paramètre qui contient un &
+
+    var marque = "Ben & Jerry's";
+    httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    httpRequest.send("marque=" + encodeURIComponent(marque) );
+
+Pour les navigateurs récents, l'objet `FormData` permet de faire la même chose plus simplement : 
+
+    var data = new FormData();
+    data.append('marque', 'Ben & Jerry');//je peux faire autant de append que de valeurs à passer
+    httpRequest.send(data);
+
+Cette dernière méthode est particulièrement pratique avec les soumissions de formulaires ( `monFormulaire.submit()` ) : il suffit de passer le formulaire en paramètre du constructeur de `FormData` pour que celui-ci récupère en une seule fois toutes les données postées via le formulaire.
+
+Si je souhaite réaliser une requête AJAX en synchrone, toutes les instructions après le `.send()` ne s'exécutent que si des données ont été reçues, il est donc inutile d'écrire des conditions `httpRequest.readyState === 4` ou `httpRequest.status === 200`
+
+Côté PHP :  
+`$_SERVER['HTTP_X_REQUESTED_WITH'] == 'xmlhttprequest'` //est vrai si une requête Ajax a été envoyée. Nécessite d'envoyer le header `X-Requested-With` dans la requête Ajax via la méthode `.setRequestHeader('X-Requested-With', 'xmlhttprequest')`  
+`echo json_encode($content);` //formate une variable en JSON. Côté navigateur penser à utiliser `JSON.parse(httpRequest.responseText)` pour convertir le résultat
+header('Content-type: application/json'); //le serveur PHP renvoie un header définissant que le contenu envoyé est du json  
+`http_response_code(400);` //le serveur PHP renvoie un header status de type 400   
+`sleep(1)`; //le serveur attend 1 seconde avant d'exécuter la suite
+
+Côté JS :  
+`Object.keys($tableau);` //récupère les clés d'un objet dans un tableau. Utile pour itérer sur toutes les propriétés d'un objet : 
+
+    var objetKeys = Object.keys(objet);
+    for(var i; i < objetKeys.length; i++){
+        var key = objetKeys[i];
+        echo objet[key];
     }
 
-Dans cet exemple, les valeurs de `i` de 0 à 9 s'afficheront quasi-instantanément, dans l'ordre, dans la console. 
-Imaginons maintenant que nous souhaitions que le décompte se fasse seconde après seconde jusqu'à 10. Intuitivement on écrirait quelque chose comme :
-
-    for(var i = 0;i < 10;i++){
-	setTimeout(function(){console.log(i)},1000); //chaque seconde, afficher la valeur de i
-    }
-
-Sauf que l'exécution de la boucle et de la fonction `setTimeout` sont asynchrones : la boucle n'attend pas que `setInterval` ait fini de retourner quelque chose pour passer à la suite. Résultat : `i` vaut déjà 10 avant même que `setTimeout` ne commence à afficher `i`.
-
-Pour contourner ce comportement, on aura recours à ce que l'on appelle une closure : une fonction A contenant la variable i et retournant une sous-fonction B qui elle, va se charger du traitement de `i++`. 
-
-    function a(){
-	var i = 0;
-	return function b(){
-		console.log(i++);
-	}
-    }
-    a();
-
-Ici la fonction `a()` va retourner la fonction `b()` qui va elle-même effectuer les traitements, ici afficher `i` puis l'incrémenter.  
-Reprenons l'exemple du décompte : le traitement à effectuer par la sous-fonction est d'incrémenter `i` et de l'afficher, jusqu'à ce que `i` vale 10.  
-
-    function a(){
-	var i = 0
-	var timer = window.setInterval(function () { //ici on utilise une variable pour stocker la réference du setInterval pour pouvoir faire un clearInterval par la suite.
-		i++
-		console.log(i)
-		if(i === 10){
-			window.clearInterval(timer);
-		}
-	},1000)
-	return timer;
-    }
-    a();
+`ElementInput.value` //le contenu du champ, que l'on peut changer en lui attribuant une nouvelle valeur  
+`ElementBoutonSubmit.disabled` //lui affecter true pour le désactiver, le temps du traitement AJAX.  
+Astuce en sus : changer la valeur du texte du bouton (bouton.innerText ou .textContent) par 'Chargement...' pour que l'utilisateur ait un retour visuel du processus de chargement
