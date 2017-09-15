@@ -287,7 +287,7 @@ On n'y aura pas recours à chaque mention d'une chose, mais uniquement lorsque l
 
 Selon schema.org, plus il y en a, mieux c'est (à l'exception des contenus non accessibles). 
 
-## Rich Social Snippets
+### Rich Social Snippets
 
 Ces tags permettent de gérer l'apparence du lien une fois partagé sur un réseau social : description, format de la vignette etc…
 
