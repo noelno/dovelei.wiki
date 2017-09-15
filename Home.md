@@ -27,4 +27,4 @@ Notes de lectures sur le développement web.
 
 ### JS
 * [[Javascript débutant]]
-* [[APIs HTML]]
+* [[APIs HTML5]]
