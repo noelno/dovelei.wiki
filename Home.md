@@ -26,5 +26,5 @@ Notes de lectures sur le développement web.
 * Guide de style CSS
 
 ### JS
-* [[Bases|Vanilla-JS]]
-* APIs HTML
+* [[Javascript débutant]]
+* [[APIs HTML]]
