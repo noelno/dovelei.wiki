@@ -991,3 +991,26 @@ var newObjBool = Object(primBool);
 Constructeurs spéciaux préconçus : `Function`, `Array`, `RegExp`, `Date`, `Math`… construisent des objets (type `Object`)
 
 initialiseur d'objet, de tableau, d'expression régulière : `[a => 0,b => 1]`, `{a: 0, b:1}`, `/*/`
+
+Dans le cas de l'initialiseur d'expression régulière, en ES3 celui-ci crée une seule instance d'une expression régulière pour tout le script.
+
+```javascript
+/ain/g === /ain/g // vaut 'true' en ES3, 'false' en ES5
+```
+
+Les objets diffèrent des tableaux associatifs en ces points : 
+
+* un objet en JS, même initialisé vide, hérite du prototype de la classe parente et n'est donc jamais vraiment vide, contrairement aux tableaux associatifs.
+
+``javascript
+var newObject = {};
+console.log(newObject) //affiche tout plein de propriétés…
+```
+
+* la syntaxe ["propriete"] et .propriete pointent sur le même résultat, ce qui n'est pas le cas en Ruby, en PHP…
+
+```javascript
+newObject["propriete"] = "Oh, une valeur !"
+console.log(newObject.propriete) // affiche "Oh, une valeur !"
+```
+
