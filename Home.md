@@ -14,6 +14,7 @@ Notes de lectures sur le développement web.
 * [[X UA Compatible]]
 * Images responsives
 * SVG
+* Référencement
 * Guide de style HTML
 
 ### CSS
@@ -25,6 +26,10 @@ Notes de lectures sur le développement web.
 * [[Valeurs CSS|Valeurs-CSS]]
 * [[Modes de compatibilité|X-UA-Compatible]]
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
+* Flexbox
+* CSS Grid
+* Animations
+* Typographie
 * Guide de style CSS
 
 ### JS
