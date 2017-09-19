@@ -1039,3 +1039,30 @@ console.log([
     typeof alsoPrimitiveNumber // `"number"`
 ]);
 ```
+
+Les conversions implicites ont notamment lieu lors de calculs arithmétiques. 
+
+```javascript
+var number = new Number(7);
+console.log(number + 1); //affiche '8'
+```
+
+Il est possible de déclarer dans un objet standard une fonction `valueOf()` pour que celle-ci retourne une valeur primitive dans une opération, exactement comme pour `toString()` dans une concaténation.
+
+```javascript
+var euros = {
+    total : 350.0,
+    taux : 1,
+    valueOf: function (){
+        return this.total * this.taux;
+    }
+}
+var dollars = {
+    total : 170.0,
+    taux : 0.83,
+    valueOf: function(){
+        return this.total * this.taux;
+    }
+}
+console.log(dollars + euros); //affiche 491.10 
+```
