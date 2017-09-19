@@ -5,6 +5,13 @@ Passer de zsh à Bash :
 ```sh
 exec bash
 ```
+
+Rendre un ou plusieurs scripts exécutables :
+
+```sh
+chmod -x ./monscript
+```
+
 Vider un fichier : 
 
 ```sh
