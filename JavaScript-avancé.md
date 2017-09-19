@@ -1099,3 +1099,16 @@ Object.defineProperty(monObjet, "maPropriete", {
 var desc = Object.getOwnPropertyDescriptor(monObjet, "maPropriete");
 console.log(desc.enumerable); // `false`
 ```
+
+## Méthodes et propriétés internes
+
+* `[[Prototype]]` prototype de l'objet
+* `[[Class]]` retourne le type de l'objet
+* `[[Get]]` récupère la valeur d'une propriété
+* `[[Put]]` attribue une valeur à une propriété
+* `[[CanPut]]` indique de quelle manière cette propriété peut être redéfinie
+* `[[HasProperty]]` indique si cette propriété appartient déjà à l'objet
+* `[[Delete]]` retire une propriété de l'objet
+* `[[DefaultValue]]` retourne une valeur primitive correspondant à l'objet, ou lève une exception TypeError
+
+`Object.prototype.toString()` retourne une chaîne `"[object " + [[Class]] + "]"`, mais selon les implémentations cette valeur n'est pas toujours fiable.
