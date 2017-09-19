@@ -984,7 +984,7 @@ Pour certains types primitifs, il existe des objets englobants spéciaux : `Bool
 
 ```javascript
 var objBool = new Boolean(true);
-var primitiveBool = Boolean(objBool); // pas de new : conversion
+var primitiveBool = Boolean(objBool); // pas de new : conversion implicite
 var newObjBool = Object(primBool);
 ```
 
@@ -1007,6 +1007,8 @@ var newObject = {};
 console.log(newObject) //affiche tout plein de propriétés…
 ```
 
+En ES5 il est devenu possible d'initialiser un `Object` vraiment vide grâce à la syntaxe `Object.create(null)`.
+
 * la syntaxe ["propriete"] et .propriete pointent sur le même résultat, ce qui n'est pas le cas en Ruby, en PHP…
 
 ```javascript
@@ -1014,3 +1016,26 @@ newObject["propriete"] = "Oh, une valeur !"
 console.log(newObject.propriete) // affiche "Oh, une valeur !"
 ```
 
+* les propriétés peuvent être accessibles directement sans forcément être modifiables :
+
+```javascript
+var name = new String("Marie");
+name['length'] = 10;
+console.log(name['length']); // affiche '5'
+```
+
+## Conversions
+
+Les conversions d'un type `Object` à un type primitif se fait à l'aide de la fonction `valueOf` interne à chaque objet. C'est cette fonction qui est appelée lors d'une conversion implicite : `var primitiveBool = Boolean(objBool);`, mais elle peut aussi être appelée explicitement.
+
+```javascript
+var number = new Number(7);
+var primitiveNumber = Number(number); // appel implicite de `valueOf`
+var alsoPrimitiveNumber = number.valueOf(); // appel explicite de `valueOf`
+
+console.log([
+    typeof number, // `"object"`
+    typeof primitiveNumber, // `"number"`
+    typeof alsoPrimitiveNumber // `"number"`
+]);
+```
