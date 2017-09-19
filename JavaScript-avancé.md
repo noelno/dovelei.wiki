@@ -1066,3 +1066,36 @@ var dollars = {
 }
 console.log(dollars + euros); //affiche 491.10 
 ```
+
+La méthode `toString()` est d'ailleurs appelée en lieu et place de `valueOf()` quand celle-ci n'est pas définie.
+
+## Attributs de propriétés
+
+En ES3 les attributs suivants existent :
+
+* `{ReadOnly}` : non modifiable par l'utilisateur (mais modifiable par l'hôte - le navigateur)
+* `{DontEnum}` : non énumérable dans une boucle `for…in`
+* `{DontDelete}` : non supprimable avec l'opérateur `delete`
+* `{Internal}` : totalement inaccessible
+
+En ES5 leur tournure a été changée pour qu'elles soient au positif et plus au négatif :
+
+* `[[Writable]]` : modifiable par l'utilisateur (mais modifiable par l'hôte - le navigateur)
+* `[[Enumerable]]` : énumérable dans une boucle `for…in`
+* `[[Configurable]] ` : supprimable avec l'opérateur `delete`
+* `{Internal}` : idem
+
+Il est possible de récupérer tous ces attributs (sauf `{internal}`) en un seul objet descripteur avec `Object.getOwnPropertyDescriptor(monObjet);`.
+
+```javascript
+var monObjet = {"maPropriete": 101}
+Object.defineProperty(monObjet, "maPropriete", {
+    value: 101,
+    writable: true,
+    enumerable: false,
+    configurable: true
+});
+
+var desc = Object.getOwnPropertyDescriptor(monObjet, "maPropriete");
+console.log(desc.enumerable); // `false`
+```
