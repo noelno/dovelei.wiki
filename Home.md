@@ -13,6 +13,7 @@ Notes de lectures sur le développement web.
 * [[DOCTYPE|Doctype]]
 * [[X UA Compatible]]
 * Images responsives
+* SVG
 * Guide de style HTML
 
 ### CSS
@@ -29,3 +30,4 @@ Notes de lectures sur le développement web.
 ### JS
 * [[Javascript débutant]]
 * [[APIs HTML5]]
+* [[Javascript avancé]]
