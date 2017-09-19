@@ -36,3 +36,10 @@ Notes de lectures sur le développement web.
 * [[Javascript débutant]]
 * [[APIs HTML5]]
 * [[Javascript avancé]]
+
+### Général
+
+* Accessibilité
+* Compatibilité
+* Performances
+* Outils et workflow
