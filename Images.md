@@ -48,6 +48,7 @@ Des bibliothèques telles que [paper.js](http://paperjs.org) et bHive permettent
 Canvas ne fonctionnant qu'avec du JavaScript, prévoir une alternative no-js.
 
 Cf. "canvas" sur Codepen : https://codepen.io/tag/canvas/
+"canvas" sur Codrops : https://tympanus.net/codrops/?s=canvas
 
 ## SVG
 
