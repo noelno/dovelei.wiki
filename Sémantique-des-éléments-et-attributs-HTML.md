@@ -20,7 +20,20 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 
 ## Metas
 
-(à venir)
+Les éléments ci-dessous sont présentés uniquement à titre historique, dans les faits ils sont en majorité dispensables car peuvent être déclarés ailleurs dans le document (RDFa) ou au niveau serveur (referer)
+
+* `<meta name="application-name" content="" />` Nom de la webapp (si la page est une application et pas un document)
+* `<meta name="author" content="Jacques FRESNE" />` Un des auteurs de la page
+* `<meta name="description" content="" />` Description brève du contenu de la page. Est éventuellement utilisé par les moteurs de recherche
+* `<meta name="generator" content="" />` Logiciel ayant généré la page
+* `<meta name="keywords" content="pêche,poisson,poissons,ligne" />` Liste de mots-clés pertinents par-rapport au contenu de la page (n'est plus tellement utilisé par les moteurs de recherche à cause des abus)
+* `<meta name="referer" content="same-origin" />` 
+* `<meta name="theme-color" content="#fff" />` couleur du thème choisie par l'utilisateur
+
+D'autres méta-extensions ont été implémentées par les navigateurs, notamment
+* `<meta name="viewport" content="width=device-width,initial-scale=1">` paramètre la taille et l'échelle du viewport
+
+Une liste complète est disponible sur [https://wiki.whatwg.org/wiki/MetaExtensions](https://wiki.whatwg.org/wiki/MetaExtensions)
 
 ## Liens et relations
 * `<a rel="alternate">` version alternative du document courant
