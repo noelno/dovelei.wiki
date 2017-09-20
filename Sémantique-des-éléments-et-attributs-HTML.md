@@ -38,7 +38,7 @@ Bien que les exemples suivants montrent des liens (`<a>`), la recommandation **R
 
 ```html
 <h1>Un article fabuleux !</h1>
-<div>Par <span rel="author">Jean Rochefort</span></p>
+<div>Par <span property="author">Jean Rochefort</span></p>
 <p>Le <time datetime="2017-02-02" pubdate>2 février 2017</time></p>
 <img src="oiseau.jpg" alt="" rel="licence" href="http://creativecommons.org/licenses/by-sa/3.0/" />
 ```
@@ -329,6 +329,47 @@ Seuls quatre tags sont nécessaires pour que le résultat soit compatible avec l
 <meta property="og:url" content="https://www.monsite.fr/monsupertitre.html" />
 <meta property="og:image" content="https://www.monsite.fr/img/mavignette.png" />
 ```
+
+### RDFa
+
+La recommandation **RDFa** (pour « Resource Description Framework dans des Attributs ») permet la réutilisation d'attributs HTML déjà existants (class, rel rev et href) ainsi que de nouveaux attributs (about, content, property, datatype et resource) pour baliser du contenu HTML.
+
+Comme pour les microformats, il faut déclarer le namespace utilisé dans la balise `<html>` :
+  
+```html
+<div xmlns:dc="http://purl.org/dc/terms/">
+```
+Le schéma de métadonnées Dublin Core (http://dublincore.org/) est couramment utilisé pour décrire une ressource numérique.
+
+Comme on l'a vu plus haut, les balises <meta> utilisent un attribut name pour spécifier le type de données fourni dans l'entièreté du document. Avec RDFa, ces métadonnées peuvent être spécifiées sur n'importe quel élément HTML, notamment des blocs de texte et des images (pour spécifier la licence par exemple). L'attribut name en-dehors des meta ayant déjà un rôle en HTML (nom de champ de formulaire), il faudra utiliser à la place l'attribut `property` pour le même rôle.
+
+```html
+<h1>Un article fabuleux !</h1>
+<div>Par <span property="author" content="Jean Rochefort">Jean Rochefort</span></p>
+<p>Le <time datetime="2017-02-02" pubdate>2 février 2017</time></p>
+```
+
+
+L'attribut `content` est facultatif, par défaut la valeur de content est celle du contenu de l'élément cible.
+
+```html
+…
+<div>Par <span property="author">Jean Rochefort</span></p>
+…
+```
+
+En ce qui concerne les relations entre documents (attribut rel vu plus haut), on peut les appliquer aux images, en spécifiant le document lié dans l'attribut `href` :
+ 
+```
+<img src="oiseau.jpg" alt="" rel="licence" href="http://creativecommons.org/licenses/by-sa/3.0/" />
+```
+
+Pour lier une ressource à un document externe, l'attribut `about` peut être utilisé :
+
+```html
+<div xmlns:dc="http://purl.org/dc/terms/">
+```
+
 
 ## Icônes
 
