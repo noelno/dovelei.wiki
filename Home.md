@@ -25,6 +25,7 @@ Notes de lectures sur le développement web.
 * [[Valeurs CSS|Valeurs-CSS]]
 * [[Modes de compatibilité|X-UA-Compatible]]
 * [[Ordre d'empilement et z-index|Ordre-d'empilement]]
+* Navigateur
 * Flexbox
 * CSS Grid
 * Animations
@@ -41,4 +42,4 @@ Notes de lectures sur le développement web.
 * Accessibilité
 * Compatibilité
 * Performances
-* Outils et workflow
+* Workflow
