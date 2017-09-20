@@ -30,7 +30,24 @@ D'autres techniques d'optimisation manuelle consistent à :
 
 ## canvas
 
-## Figure
+`<canvas>` permet de : 
+* dessiner des formes simples
+* insérer du texte
+* importer des médias (images, vidéo, audio) pour appliquer des traitements dessus (filtres, animations…)
+* définir des interactions
+
+Il fait un remplaçant parfait de flash, et une alternative légère : 
+* aux écrans de préchargement
+* aux arrière-plans à motifs géométriques aléatoires
+* aux loaders trop complexes pour être faits en CSS
+* aux diagrammes
+* aux images des hero pages et aux vidéos full page simples. 
+
+Des bibliothèques telles que [paper.js](http://paperjs.org) et bHive permettent de faciliter la création.
+
+Canvas ne fonctionnant qu'avec du JavaScript, prévoir une alternative no-js.
+
+Cf. "canvas" sur Codepen : https://codepen.io/tag/canvas/
 
 ## SVG
 
