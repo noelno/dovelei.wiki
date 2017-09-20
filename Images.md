@@ -1,8 +1,6 @@
-# Format
+# Fichiers images
 
 On choisit un format en fonction de son rapport qualité d'image / poids.
-
-Les formats d'images les plus légers ne sont pas des formats de fichiers mais du texte : svg, canvas, data-uri, voire du [CSS](https://css-tricks.com/examples/ShapesOfCSS/)… Cependant ces formats ont leurs limites, et s'utilisent généralement pour de petites images et/ou des formes simples, facilement vectorisables.
 
 Les formats d'images traditionnels sont : 
 
@@ -26,7 +24,15 @@ D'autres techniques d'optimisation manuelle consistent à :
 * tramer l'image
 * recadrer l'image de façon à ce qu'elle s'aligne avec la grille de 8*8px (spécifique au .jpg)
 
-# Balisage
+# Balisage image
+
+## HTML + CSS
+
+L'époque où l'on faisait des dégradés avec des images est révolue. CSS suffit à faire des formes simples comme des cœurs, des flèches, le signe infini…  
+
+Créer des éléments vides en HTML étant toujours peu recommandé, on limitera cette technique aux éléments existants / contenant déjà du texte, quitte à dissimuler ce dernier.
+
+Cf. https://css-tricks.com/examples/ShapesOfCSS
 
 ## canvas
 
@@ -52,9 +58,13 @@ Cf. "canvas" sur Codepen : https://codepen.io/tag/canvas/
 
 ## SVG
 
+
+
 ## data-uri
 
 ## srcset / picture
+
+La balise <picture> sert pour les images responsives mais pas que.
 
 ## Choisir le balisage approprié
 
