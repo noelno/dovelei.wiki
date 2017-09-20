@@ -12,7 +12,7 @@ Notes de lectures sur le développement web.
 * [[Sections|Sections]]
 * [[DOCTYPE|Doctype]]
 * [[X UA Compatible]]
-* SVG
+* Images
 * Guide de style HTML
 
 ### CSS
