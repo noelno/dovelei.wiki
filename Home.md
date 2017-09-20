@@ -13,6 +13,7 @@ Notes de lectures sur le développement web.
 * [[DOCTYPE|Doctype]]
 * [[X UA Compatible]]
 * [[Images]]
+* [[Accessibilité]]
 * [[Guide de style HTML]]
 
 ### CSS
