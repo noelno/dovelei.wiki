@@ -58,9 +58,13 @@ Cf. "canvas" sur Codepen : https://codepen.io/tag/canvas/
 
 ## SVG
 
+Le SVG s'écrit à l'aide d'un langage de balise et peut être aussi bien intégré en ligne que comme un fichier externe.
 
+Le SVG peut être ciblé par du CSS, ce qui le rend modifiable (possibilité de modifier la couleur, d'appliquer un filtre, d'utiliser les transformations CSS sur toute ou partie du SVG) et animable.
 
 ## data-uri
+
+Tout document peut être converti en data-uri.
 
 ## srcset / picture
 
