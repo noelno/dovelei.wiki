@@ -18,23 +18,6 @@ Dans une section, peut contenir une citation, une remarque, des ressources compl
 Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 * `<hr>` : séparation thématique
 
-## Metas
-
-Les éléments ci-dessous sont présentés uniquement à titre historique, dans les faits ils sont en majorité dispensables car peuvent être déclarés ailleurs dans le document (RDFa) ou au niveau serveur (referer)
-
-* `<meta name="application-name" content="" />` Nom de la webapp (si la page est une application et pas un document)
-* `<meta name="author" content="Jacques FRESNE" />` Un des auteurs de la page
-* `<meta name="description" content="" />` Description brève du contenu de la page. Est éventuellement utilisé par les moteurs de recherche
-* `<meta name="generator" content="" />` Logiciel ayant généré la page
-* `<meta name="keywords" content="pêche,poisson,poissons,ligne" />` Liste de mots-clés pertinents par-rapport au contenu de la page (n'est plus tellement utilisé par les moteurs de recherche à cause des abus)
-* `<meta name="referer" content="same-origin" />` 
-* `<meta name="theme-color" content="#fff" />` couleur du thème choisie par l'utilisateur
-
-D'autres méta-extensions ont été implémentées par les navigateurs, notamment
-* `<meta name="viewport" content="width=device-width,initial-scale=1">` paramètre la taille et l'échelle du viewport
-
-Une liste complète est disponible sur [https://wiki.whatwg.org/wiki/MetaExtensions](https://wiki.whatwg.org/wiki/MetaExtensions)
-
 ## Liens et relations
 * `<a rel="alternate">` version alternative du document courant
 * `<a rel="archives">` archives
@@ -264,22 +247,43 @@ Image découpée en plusieurs : seule la première doit comporter une image alte
 * `aria-posinset` Définit la position d’un élément dans un ensemble d’autres éléments de type listitem ou treeitem.
 * `aria-setsize` Définit le nombre total d’éléments dans l’ensemble courant de type listitem ou treeitem.
 
-## Microdata
+## Métadonnées
+
+### Métas
+
+Les éléments ci-dessous sont présentés uniquement à titre historique, dans les faits ils sont en majorité dispensables car peuvent être déclarés ailleurs dans le document (RDFa) ou au niveau serveur (referer)
+
+* `<meta name="application-name" content="" />` Nom de la webapp (si la page est une application et pas un document)
+* `<meta name="author" content="Jacques FRESNE" />` Un des auteurs de la page
+* `<meta name="description" content="" />` Description brève du contenu de la page. Est éventuellement utilisé par les moteurs de recherche
+* `<meta name="generator" content="" />` Logiciel ayant généré la page
+* `<meta name="keywords" content="pêche,poisson,poissons,ligne" />` Liste de mots-clés pertinents par-rapport au contenu de la page (n'est plus tellement utilisé par les moteurs de recherche à cause des abus)
+* `<meta name="referer" content="same-origin" />` 
+* `<meta name="theme-color" content="#fff" />` couleur du thème choisie par l'utilisateur
+
+D'autres méta-extensions ont été implémentées par les navigateurs, notamment
+* `<meta name="viewport" content="width=device-width,initial-scale=1">` paramètre la taille et l'échelle du viewport
+* `<meta name="version" content="2.3.2">` numéro de version de la webapp
+* `<meta name="application-url" content="https://gmail.com/">` page de démarrage de la webapp (Chrome)
+
+Une liste complète est disponible sur [https://wiki.whatwg.org/wiki/MetaExtensions](https://wiki.whatwg.org/wiki/MetaExtensions). Cette liste précise au passage quel programme se sert de chaque data.
+
+### Microdata
 * `<div itemscope>` encadre les contenus balisés
 * `<div itemprop>` nom des champs
 * `<div itemref>` rattache des balises hors du scope au format
 * `<div itemtype>` url du type de format
 * `<div itemid>` id du format
 
-### Types courants
+#### Types courants
 * XFN : relations entre le propriétaire du site lié et l'auteur du lien  
 * hCard : adresse postale
 * hAtom : article pour syndication
 * hReview : commentaires et avis utilisateurs
 
-### Schémas
+#### Schémas courants
 
-* Organisation
+* Organisation : http://schema.org/Organization
 ```html
 <div itemscope itemtype="http://schema.org/Organization">
 	<a itemprop="telephone" href="tel:0954965050">
@@ -374,3 +378,4 @@ Comme pour Windows, il est possible d'épingler un site sur iOS (iPad, iPhone), 
 * [Microformats, sur Alsacréations](https://www.alsacreations.com/tuto/lire/1213-microformats-introduction.html)
 * [Microdata et Schema.org, la sémantique chirurgicale](https://www.alsacreations.com/article/lire/1509-microdata-microformats-schema-semantique.html)
 * [msapplication-TileImage favicon backup](https://stackoverflow.com/a/24718196)
+* [MetaExtensions - WHATWG Wiki](https://wiki.whatwg.org/wiki/MetaExtensions)
