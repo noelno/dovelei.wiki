@@ -332,23 +332,23 @@ Seuls quatre tags sont nécessaires pour que le résultat soit compatible avec l
 
 ### RDFa
 
-La recommandation **RDFa** (pour « Resource Description Framework dans des Attributs ») permet la réutilisation d'attributs HTML déjà existants (class, rel rev et href) ainsi que de nouveaux attributs (about, content, property, datatype et resource) pour baliser du contenu HTML.
+La recommandation **RDFa** (pour « _Resource Description Framework dans des Attributs_ ») permet la réutilisation d'attributs HTML déjà existants (`class`, `rel` `rev` et `href`) ainsi que de nouveaux attributs (`about`, `content`, `property`, `datatype` et `resource`) pour baliser du contenu HTML.
 
 Comme pour les microformats, il faut déclarer le namespace utilisé dans la balise `<html>` :
   
 ```html
 <div xmlns:dc="http://purl.org/dc/terms/">
 ```
-Le schéma de métadonnées Dublin Core (http://dublincore.org/) est couramment utilisé pour décrire une ressource numérique.
+Le schéma de métadonnées **Dublin Core** (http://dublincore.org/) est couramment utilisé pour décrire une ressource numérique. Ses propriétés sont préfixées `dc:`.
 
-Comme on l'a vu plus haut, les balises <meta> utilisent un attribut name pour spécifier le type de données fourni dans l'entièreté du document. Avec RDFa, ces métadonnées peuvent être spécifiées sur n'importe quel élément HTML, notamment des blocs de texte et des images (pour spécifier la licence par exemple). L'attribut name en-dehors des meta ayant déjà un rôle en HTML (nom de champ de formulaire), il faudra utiliser à la place l'attribut `property` pour le même rôle.
+Comme on l'a vu plus haut, les balises `<meta>` utilisent un attribut `name` pour spécifier le type de données fourni dans l'entièreté du document. Avec RDFa, ces métadonnées peuvent être spécifiées sur n'importe quel élément HTML, notamment des blocs de texte et des images (pour spécifier la licence par exemple).  
+L'attribut `name` en-dehors des `meta` ayant déjà un rôle en HTML (nom de champ de formulaire), il faudra utiliser à la place l'attribut `property` pour le même rôle.
 
 ```html
 <h1>Un article fabuleux !</h1>
 <div>Par <span property="author" content="Jean Rochefort">Jean Rochefort</span></p>
 <p>Le <time datetime="2017-02-02" pubdate>2 février 2017</time></p>
 ```
-
 
 L'attribut `content` est facultatif, par défaut la valeur de content est celle du contenu de l'élément cible.
 
@@ -358,7 +358,7 @@ L'attribut `content` est facultatif, par défaut la valeur de content est celle 
 …
 ```
 
-En ce qui concerne les relations entre documents (attribut rel vu plus haut), on peut les appliquer aux images, en spécifiant le document lié dans l'attribut `href` :
+En ce qui concerne les relations entre documents (attribut `rel` vu plus haut), on peut les appliquer aux images, en spécifiant le document lié dans l'attribut `href` :
  
 ```
 <img src="oiseau.jpg" alt="" rel="licence" href="http://creativecommons.org/licenses/by-sa/3.0/" />
@@ -367,9 +367,29 @@ En ce qui concerne les relations entre documents (attribut rel vu plus haut), on
 Pour lier une ressource à un document externe, l'attribut `about` peut être utilisé :
 
 ```html
-<div xmlns:dc="http://purl.org/dc/terms/">
+<a href="http://www.slideshare.net/fabien_gandon/rdfa-in-a-nutshell-v1">RDFa in a nutshell</a>
+<a about="http://www.slideshare.net/fabien_gandon/rdfa-in-a-nutshell-v1" rel="license" href="http://creativecommons.org/licenses/by/2.5/">CC BY</a>.
 ```
+Dans cet exemple on a deux liens différents : un vers le document cible, un vers la licence utilisée. Pour indiquer que la licence liée s'applique au premier document lié et pas à la page courante, on a utilisé `about`.
 
+Cet attribut porte sur tout le contenu de la balise porteuse.
+
+```html
+<html xmlns:dc="http://purl.org/dc/terms/"> 
+ <head>
+     <title>RDFa: Tout le monde peut avoir une API</title> 
+ </head> 
+ <body>
+     <h1>RDFa: Tout le monde peut avoir une API</h1>
+     <ul>
+           <li>Author: <em property="dc:creator">Mark Birbeck</em></li>
+           <li>Created: <em property="dc:created" content="2009-05-09">May 9th, 2009</em></li>
+           <li>License: <a rel="license" href="http://creativecommons.org/licenses/by-sa/3.0/">CCAttribution-ShareAlike</a></li>
+           <li>Version précédente: <a rel="dc:replaces" href="rdfa.0.8.html">version 0.8</a></li>
+     </ul>
+ </body>
+</html>
+```
 
 ## Icônes
 
@@ -419,4 +439,5 @@ Comme pour Windows, il est possible d'épingler un site sur iOS (iPad, iPhone), 
 * [Microformats, sur Alsacréations](https://www.alsacreations.com/tuto/lire/1213-microformats-introduction.html)
 * [Microdata et Schema.org, la sémantique chirurgicale](https://www.alsacreations.com/article/lire/1509-microdata-microformats-schema-semantique.html)
 * [msapplication-TileImage favicon backup](https://stackoverflow.com/a/24718196)
+* [Introduction à RDFa, traduit par Pierre Choffé. Original de Mark Birbeck](https://la-cascade.io/introduction-a-rdfa/)
 * [MetaExtensions - WHATWG Wiki](https://wiki.whatwg.org/wiki/MetaExtensions)
