@@ -266,7 +266,8 @@ D'autres méta-extensions ont été implémentées par d'autres acteurs du web, 
 * `<meta name="application-url" content="https://gmail.com/">` page de démarrage de la webapp (Chrome)
 * `<meta name="theme-color" content="#fff" />` couleur du thème choisie par l'utilisateur
 
-Une liste complète est disponible sur [https://wiki.whatwg.org/wiki/MetaExtensions](https://wiki.whatwg.org/wiki/MetaExtensions). Cette liste précise au passage quel programme se sert de chaque data.
+Une liste complète est disponible sur [https://wiki.whatwg.org/wiki/MetaExtensions](https://wiki.whatwg.org/wiki/MetaExtensions). Cette liste précise au passage quel programme se sert de chaque data.  
+Plus bas dans cette section se trouvent d'autres exemples de balises meta.
 
 ### Microdata
 * `<div itemscope>` encadre les contenus balisés
