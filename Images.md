@@ -18,10 +18,13 @@ En ce qui concerne le .png, plusieurs modes existent :
 * Niveau de gris avec couche alpha
 * Couleurs RVB avec couche alpha
 
+Des logiciels tels qu'[OptiPNG](http://optipng.sourceforge.net/), [pngcrush](http://pmt.sourceforge.net/pngcrush/) permettent d'optimiser des images bien plus efficacement qu'un "Enregistrer pour le Web" sur Photoshop.
+ 
 D'autres techniques d'optimisation manuelle consistent à : 
 * posteriser l'image (réduire la palette de couleurs utilisées)
 * fractionner l'image (si toute mon image est en nuance de gris sauf un bout par exemple)
 * tramer l'image
+* recadrer l'image de façon à ce qu'elle s'aligne avec la grille de 8*8px (spécifique au .jpg)
 
 # Balisage
 
