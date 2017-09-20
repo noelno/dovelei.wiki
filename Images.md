@@ -10,7 +10,7 @@ Les formats d'images traditionnels sont :
 * Graphiques : .png ou .gif
 * Image animée : .gif 
 
-En ce qui concerne le .png, plusieurs modes existent, du plus léger au plus lourd : 
+En ce qui concerne le .png, plusieurs modes existent : 
 
 * Niveau de gris
 * Couleurs RVB 
@@ -18,11 +18,10 @@ En ce qui concerne le .png, plusieurs modes existent, du plus léger au plus lou
 * Niveau de gris avec couche alpha
 * Couleurs RVB avec couche alpha
 
-Plusieurs algorithmes de compression existent. Ces algorithmes se basent sur les dégradés de cou
-
-Des techniques consistant à : 
+D'autres techniques d'optimisation manuelle consistent à : 
 * posteriser l'image (réduire la palette de couleurs utilisées)
-* fractionner l'image 
+* fractionner l'image (si toute mon image est en nuance de gris sauf un bout par exemple)
+* tramer l'image
 
 # Balisage
 
