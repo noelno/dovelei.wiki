@@ -12,8 +12,8 @@ Notes de lectures sur le développement web.
 * [[Sections|Sections]]
 * [[DOCTYPE|Doctype]]
 * [[X UA Compatible]]
-* Images
-* Guide de style HTML
+* [[Images]]
+* [[Guide de style HTML]]
 
 ### CSS
 * [[Modèle de boîte (lien externe, EN)|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]]
