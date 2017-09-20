@@ -34,7 +34,7 @@ Principales nouveautés :
 - figures : `<figure>`, `<figcaption>` 
 - support des annotations Ruby : `<ruby>`, `<rp>` 
 - formulaires : `<datalist>`, `<output>`
-- autres : `<progress>` (barre de progression), `<meter>` (barre de mesure), `<wbr>` (spécifie à quel endroit dans un mot très long le navigateur peut faire un retour à la ligne), `<menuitem>` (pour spécifier des éléments dans le menu déroulant que s'afiche au clic-droit - seulement Firefox), `<rt>` (retranscription littérale d'idéogrammes)
+- autres : `<progress>` (barre de progression), `<meter>` (barre de mesure), `<wbr>` (spécifie à quel endroit dans un mot très long le navigateur peut faire un retour à la ligne), `<menuitem>` (pour spécifier des éléments dans le menu déroulant que s'afiche au clic-droit - seulement Firefox), `<rt>` (retranscription littérale d'idéogrammes), `<picture>` et `<source>` (images responsives)
 
 Les éléments sont orthographiés comme dans les normes, c'est-à-dire en majuscule pour les normes 1 à 4 et en minuscule pour la norme HTML5.
 
