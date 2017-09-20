@@ -1,5 +1,28 @@
 # Format
 
+On choisit un format en fonction de son rapport qualité d'image / poids.
+
+Les formats d'images les plus légers ne sont pas des formats de fichiers mais du texte : svg, canvas, data-uri, voire du [CSS](https://css-tricks.com/examples/ShapesOfCSS/)… Cependant ces formats ont leurs limites, et s'utilisent généralement pour de petites images et/ou des formes simples, facilement vectorisables.
+
+Les formats d'images traditionnels sont : 
+
+* Photographies : .jpg
+* Graphiques : .png ou .gif
+* Image animée : .gif 
+
+En ce qui concerne le .png, plusieurs modes existent, du plus léger au plus lourd : 
+
+* Niveau de gris
+* Couleurs RVB 
+* Couleurs indexées
+* Niveau de gris avec couche alpha
+* Couleurs RVB avec couche alpha
+
+Plusieurs algorithmes de compression existent. Ces algorithmes se basent sur les dégradés de cou
+
+Des techniques consistant à : 
+* posteriser l'image (réduire la palette de couleurs utilisées)
+* fractionner l'image 
 
 # Balisage
 
