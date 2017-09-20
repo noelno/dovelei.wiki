@@ -18,7 +18,11 @@ Dans une section, peut contenir une citation, une remarque, des ressources compl
 Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune sur une section différente.
 * `<hr>` : séparation thématique
 
-## Liens
+## Metas
+
+(à venir)
+
+## Liens et relations
 * `<a rel="alternate">` version alternative du document courant
 * `<a rel="archives">` archives
 * `<a rel="author">` auteur du document (site perso ou mail)
@@ -33,6 +37,15 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a rel="tag">` étiquette
 * `<a download="">` fichier téléchargeable
 * `<a hreflang="">` langue du lien
+
+Bien que les exemples suivants montrent des liens (`<a>`), la recommandation **RDFa** permet d'utiliser l'attribut `rel` sur n'importe quel élément : 
+
+```html
+<h1>Un article fabuleux !</h1>
+<div>Par <span rel="author">Jean Rochefort</span></p>
+<p>Le <time datetime="2017-02-02" pubdate>2 février 2017</time></p>
+<img src="oiseau.jpg" alt="" rel="licence" href="http://creativecommons.org/licenses/by-sa/3.0/" />
+```
 
 ## Formulaires
 
