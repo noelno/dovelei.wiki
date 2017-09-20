@@ -14,7 +14,6 @@ Notes de lectures sur le développement web.
 * [[X UA Compatible]]
 * Images responsives
 * SVG
-* Référencement
 * Guide de style HTML
 
 ### CSS
