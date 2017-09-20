@@ -12,7 +12,6 @@ Notes de lectures sur le développement web.
 * [[Sections|Sections]]
 * [[DOCTYPE|Doctype]]
 * [[X UA Compatible]]
-* Images responsives
 * SVG
 * Guide de style HTML
 
