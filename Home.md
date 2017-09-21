@@ -40,5 +40,4 @@ Notes de lectures sur le développement web.
 * Accessibilité
 * Compatibilité
 * Performances
-* Workflow
 * [[Guide de style HTML]]
