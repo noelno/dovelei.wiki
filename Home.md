@@ -14,7 +14,6 @@ Notes de lectures sur le développement web.
 * [[X UA Compatible]]
 * [[Images]]
 * [[Accessibilité]]
-* [[Guide de style HTML]]
 
 ### CSS
 * [[Modèle de boîte (lien externe, EN)|http://adamschwartz.co/magic-of-css/chapters/1-the-box/]]
@@ -38,8 +37,8 @@ Notes de lectures sur le développement web.
 * [[Javascript avancé]]
 
 ### Général
-
 * Accessibilité
 * Compatibilité
 * Performances
 * Workflow
+* [[Guide de style HTML]]
