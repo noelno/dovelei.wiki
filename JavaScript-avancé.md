@@ -1113,3 +1113,28 @@ console.log(desc.enumerable); // `false`
 * `[[DefaultValue]]` retourne une valeur primitive correspondant à l'objet, ou lève une exception TypeError
 
 `Object.prototype.toString()` retourne une chaîne `"[object " + [[Class]] + "]"`, mais selon les implémentations cette valeur n'est pas toujours fiable.
+
+# Constructeurs et méthodes
+
+Un objet est créé à l'aide d'un constructeur.
+Un constructeur est une fonction qui créé et initialise un objet.
+Créer un objet consiste à lui allouer de la mémoire à l'aide d'une méthode interne [[Construct]].
+Initialiser un objet consiste à lui attribuer des valeurs à l'aide d'une méthode interne [[Call]], qui va elle-même faire appel au constructeur.
+L'objet est accessible dans le programme dès sa création, dans le constructeur : c'est `this`.
+
+function Player() {
+    this.level = 10;
+    return this;
+}
+currentGame.player = new Player;
+
+On a vu précédemment qu'un objet natif est un objet fourni par l'implémentation JS (défini par l'utilisateur dans le code ou apparaîssant dans les spécifications), par opposition à un objet hôte qui lui est fourni par le navigateur. 
+On a aussi vu l'algorithme de création des fonctions : la première étape de la création d'une fonction est la création et l'initialisation d'un objet natif inaccessible dans l'implémentation.
+
+```
+F = new NativeObject();
+F.[[Class]] = "Function"
+…
+F.[[Call]] = Référence à la fonction (pas à l'objet natif F)
+F.[[Construct]] = Référence au constructeur général qui gère l'allocation mémoire
+```
