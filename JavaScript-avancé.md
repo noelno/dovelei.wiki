@@ -758,7 +758,7 @@ Ce qu'il se passe lorsqu'une fonction est créée :
 3. La propriété interne `[[call]]` est définie et contient une référence vers la fonction
 4. La propriété interne `[[construct]]` est définie et contient une référence vers le constructeur général
 5. La propriété interne `[[scope]]` est définie et contient une référence vers le scope du contexte parent, ou vers le scope global s'il s'agit d'une fonction créée à partir de Function
-6. La propriété length répertorie le nombre de paramètres attendus
+6. La propriété `length` répertorie le nombre de paramètres attendus
 7. Le prototype des objets créés par cette fonction est initialisé
 
 # Principes de programmation fonctionnelle et des closures
@@ -1002,7 +1002,7 @@ Les objets diffèrent des tableaux associatifs en ces points :
 
 * un objet en JS, même initialisé vide, hérite du prototype de la classe parente et n'est donc jamais vraiment vide, contrairement aux tableaux associatifs.
 
-``javascript
+```javascript
 var newObject = {};
 console.log(newObject) //affiche tout plein de propriétés…
 ```
