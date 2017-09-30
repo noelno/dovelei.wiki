@@ -111,8 +111,8 @@ Quand l'auto-merging échoue, un message indiquant qu'il y a conflit apparaît. 
 
 Une branche sans fast-forward peut être supprimée. Git conservera son historique séparément de la branche d'accueil, mais on ne pourra plus faire de checkout sur cette branche.  
 
-`git branch -d <nom_de_la_branche> | supprime la branche (si aucune modification en attente de commit sur cette branche)  
-`git branch | affiche la liste des branches
+`git branch -d <nom_de_la_branche>` | supprime la branche (si aucune modification en attente de commit sur cette branche)  
+`git branch` | affiche la liste des branches
 
 
 ## Manipulation de l'historique
