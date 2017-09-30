@@ -140,3 +140,63 @@ Utile lorsque l'on a fait plusieurs modifications mais que l'on ne veut pas les 
 `git stash pop stash@{0} | combinaison de git stash apply et git stash drop.  
 Pas forcément recommandé, car le apply donne des indications qui peuvent être importantes à connaître avant de droper.  
 `git stash branch <nom_de_la_branche>` | crée une nouvelle branche, récupère le stash dedans et le drop.  
+
+## Remote
+
+`git init --bare` | initialise un repo vide  
+`git remote -v` | affiche la liste des différents remotes  
+`git remote add <nom_du_dépôt_distant> <chemin_du_depot_distant>` | ajoute un nouveau dépôt distant au dépôt courant. Par convention on nommera ce dépôt origin.  
+`git remote rename <nom_actuel> <nouveau_nom>` | renomme le dépôt distant  
+`git remote remove <nom_du_dépôt_distant>` | supprime le dépôt distant  
+`git push <nom_du_dépôt_distant> <branche_du_dépôt_courant>` | copie une branche précise du dépôt local vers le dépôt distant  
+`git branch -r` | affiche la liste de branches disponibles sur le dépôt distant  
+`git push <nom_du_dépôt_distant> --delete <branche_du_dépôt_distant>` | supprime la branche du dépôt distant (la supprimer du dépôt courant ne la supprime pas automatiquement à distance)  
+`git pull <nom_du_dépôt_distant> <branche_du_dépôt_courant>` | copie une branche précise du dépôt distant sur le dépôt local  
+`git clone <chemin_du_depot_distant> <nom_du_nouveau_répertoire>` | copie un dépôt complet dans un nouveau répertoire, historique des commits inclus  
+`git clone <chemin_du_depot_distant> <nom_du_nouveau_répertoire> --depth 2` | le flag --depth permet de spécifier le nombre de commits à récupérer. Ici on récupèrerait les deux derniers.  
+Si le dépôt distant a changé entre le dernier pull local et le push courant, il faudra refaire un pull avant de pusher. Ce pull n'écrasera pas les dernières modifications mais les mergera automatiquement.  
+`git pull --rebase origin master` | contrairement à un git pull classique, les commits locaux seront placés après ceux du distant dans l'historique des commits, ce qui provoquera un fast-forward au moment du pull et pas un auto-merging.  
+ Il est possible de configurer tous les pull en rebase grâce à l'option de configuration `git config --global branch.autosetuprebase always`.  
+ 
+ 
+## Github & Bitbucket
+
+### Clés SSH
+
+Pour éviter d'avoir à donner son mot de passe à chaque pull et push sur Github et Bitbucket, il est possible de générer une clé SSH sur son ordinateur, et de la spécifier dans les options du compte Github ou Bitbucket en ligne.
+
+Les clés SSH sont généralement stockées à la racine du dossier de l'utilisateur (home sur Mac et Linux). Elles sont accessibles via le chemin d'accès ~/.ssh sur Mac, Linux ou Git Bash for Windows, ou dans C:\Users\<nom_utilisateur>\.ssh sur Windows.
+
+Pour générer une nouvelle clé : `ssh-keygen -t rsa -C "<adresse@email.com>"`
+
+id_rsa : clé secrète personnelle, à ne jamais communiquer.
+
+
+### Issues
+
+Système de tickets disponibles sur Github et Bitbucket. Pour fermer automatiquement un ticket avec un fix, le commit doit avoir un message au format suivant : "fixes #<numero_de_lissue>, mon message" 
+
+
+### Fork et Pull Request
+
+On ne peut pas éditer le projet d'un autre, par contre on peut le forker, c'est à dire en faire une copie distante que l'on pourra modifier.
+
+Ensuite il est conseillé de créer une nouvelle branche sur ce dépôt, d'y faire ses modifications, et une fois qu'on a terminé, de faire une "pull request", c'est à dire d'accepter les modifications faites sur la branche directement sur son dépôt d'origine. 
+
+Pour faire une pull request il faut passer par l'interface graphique du projet forké sur Github, il devrait y avoir un bouton "pull request".
+
+Une fois la pull request ouverte, un fil de conversation s'ouvre.  
+
+Ce fil permet de discuter de la pull request avec le propriétaire du dépôt d'origine, et de suivre l'historique des modifications faites après l'ouverture de la pull request. 
+
+Il reste possible de faire des commits sur le fork, et ces commits apparaitront dans la conversation.
+
+Si le dépôt d'origine est modifié entre temps, il est possible de récupérer les modifications dans le fork sans avoir à le recréer :
+
+* en créeant un nouveau remote pointant vers le dépôt d'origine et que l'on nommera "upstream" par convention (`git remote upstream master <adresse_du_depot_distant>`)
+* en faisant un `git fetch` de ce remote (donc `git fetch upstream`) pour récupérer la branche `remotes/upstream/master` dans la liste des branches disponibles
+* en faisant un `git merge` de ce remote avec la branche master.
+
+## Hooks
+
+Github et Bitbucket proposent tous deux un système de hook qui permet d'automatiser certaines actions quand le code change.
