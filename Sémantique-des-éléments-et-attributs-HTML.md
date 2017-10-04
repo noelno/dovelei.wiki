@@ -19,10 +19,13 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<hr>` : séparation thématique
 
 ## Liens et relations
-* `<a rel="alternate">` version alternative du document courant
+* `<a rel="alternate">` version alternative du document courant, par exemple une traduction (utiliser l'attribut `hreflang` pour préciser la langue) ou un autre format de fichier (utiliser l'attribut `type` pour préciser le format).  
+Fonctionne aussi avec `<link>`, pour citer toutes les pages du site courant étant des versions alternatives du document courant.  
 * `<a rel="archives">` archives
 * `<a rel="author">` auteur du document (site perso ou mail)
 * `<a rel="bookmark">` permalien de la section
+* `<link rel="canonical">` version "préférée" ou originale du document courant, par opposition à `rel="alternate"`.  
+Google recommande de toujours préciser le lien canonique de chaque document, que ce soit [avec cet élément ou par d'autres moyens](https://support.google.com/webmasters/answer/139066).
 * `<a rel="external">` lien externe au site
 * `<a rel="first">`, `last>`, `prev>`, `next>` et `up>` liens séquentiels pour les contenus sur plusieurs pages
 * `<a rel="help">` aide contextuelle 
@@ -32,7 +35,6 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 * `<a rel="prefetch">` moteur de recherche
 * `<a rel="tag">` étiquette
 * `<a download="">` fichier téléchargeable
-* `<a hreflang="">` langue du lien
 
 Bien que les exemples suivants montrent des liens (`<a>`), la recommandation **RDFa** permet d'utiliser l'attribut `rel` sur n'importe quel élément : 
 
