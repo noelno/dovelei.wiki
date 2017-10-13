@@ -165,9 +165,33 @@ Si le dépôt distant a changé entre le dernier pull local et le push courant, 
 
 Pour éviter d'avoir à donner son mot de passe à chaque pull et push sur Github et Bitbucket, il est possible de générer une clé SSH sur son ordinateur, et de la spécifier dans les options du compte Github ou Bitbucket en ligne.
 
-Les clés SSH sont généralement stockées à la racine du dossier de l'utilisateur (home sur Mac et Linux). Elles sont accessibles via le chemin d'accès ~/.ssh sur Mac, Linux ou Git Bash for Windows, ou dans C:\Users\<nom_utilisateur>\.ssh sur Windows.
+Les clés SSH sont généralement stockées à la racine du dossier de l'utilisateur (home sur Mac et Linux). Elles sont accessibles via le chemin d'accès `~/.ssh` sur Mac, Linux ou Git Bash for Windows, ou dans `C:\Users\<nom_utilisateur>\.ssh` sur Windows.
 
-Pour générer une nouvelle clé : `ssh-keygen -t rsa -C "<adresse@email.com>"`
+Après s'être placé en ligne de commande dans le dossier `.ssh` (`cd ~/.ssh`) générer une nouvelle clé dans le dossier courant : `ssh-keygen -t rsa -C "<adresse@email.com>"`.
+
+S'il est prévu d'utiliser plusieurs comptes sur le même poste, ne pas garder le nom proposé par défaut (`id_rsa`), lui donner un nom plus explicite comme `github_rsa_monnomutilisateur`. Choisir et mémoriser une passphrase différente par clé. Générer une clé par compte.
+
+Une fois que toutes les clés sont générées, créer un nouveau fichier `config` dans le répertoire `.ssh`, et décrire la configuration pour chaque compte : 
+
+```
+# GITHUB Home @monnomutilisateur
+Host github.com:monnomutilisateur
+   HostName github.com/monnomutilisateur
+   PreferredAuthentications publickey
+   IdentityFile ~/.ssh/github_rsa_monnomutilisateur
+
+# BITBUCKET Home @monnomutilisateur
+Host bitbucket.org
+   HostName bitbucket.org
+   PreferredAuthentications publickey
+   IdentityFile ~/.ssh/bitbucket_rsa_monnomutilisateur
+
+# GITLAB Company @monnomutilisateurpro
+Host gitlab.monentreprise.com
+   HostName gitlab.monentreprise.com
+   PreferredAuthentications publickey
+   IdentityFile ~/.ssh/gitlab_rsa_monnomutilisateurpro
+```
 
 id_rsa : clé secrète personnelle, à ne jamais communiquer.
 
