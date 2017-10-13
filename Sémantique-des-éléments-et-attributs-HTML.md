@@ -279,16 +279,16 @@ Plus bas dans cette section se trouvent d'autres exemples de balises meta.
 * `<div itemtype>` url du type de format
 * `<div itemid>` id du format
 
-#### Types courants
+### Microformats
 
-##### XFN
+#### XFN
 Relations entre le propriétaire du site lié et l'auteur du lien  
 
-##### hCard
-Profil d'un individu (carte de visite)
+#### h-card
+Profil d'un individu (carte de visite).  V2 de `hCard`. ([Source](http://microformats.org/wiki/h-card))
 
 ##### h-entry
-Article pour syndication. V2 de `hAtom`.
+Article pour syndication. V2 de `hAtom`. ([Source](http://microformats.org/wiki/h-entry))
 
 ```html
 <article class="h-entry">
@@ -304,10 +304,16 @@ Article pour syndication. V2 de `hAtom`.
 </article>
 ```
 
-##### hReview
-Commentaires et avis utilisateurs
+#### h-review
+Commentaires et avis utilisateurs.  V2 de `hReview`. ([Source](http://microformats.org/wiki/h-review))
 
-#### Schémas courants
+#### h-resume
+CV.
+
+#### h-event
+Événement.
+
+### Schémas courants
 
 * Organisation : http://schema.org/Organization
 ```html
