@@ -175,13 +175,13 @@ Une fois que toutes les clés sont générées, créer un nouveau fichier `confi
 
 ```
 # GITHUB Home @monnomutilisateur
-Host github.com:monnomutilisateur
-   HostName github.com/monnomutilisateur
+Host monnomutilisateur.github.com
+   HostName github.com
    PreferredAuthentications publickey
    IdentityFile ~/.ssh/github_rsa_monnomutilisateur
 
 # BITBUCKET Home @monnomutilisateur
-Host bitbucket.org
+Host monnomutilisateur.bitbucket.org
    HostName bitbucket.org
    PreferredAuthentications publickey
    IdentityFile ~/.ssh/bitbucket_rsa_monnomutilisateur
@@ -192,6 +192,12 @@ Host gitlab.monentreprise.com
    PreferredAuthentications publickey
    IdentityFile ~/.ssh/gitlab_rsa_monnomutilisateurpro
 ```
+
+`ssh-add -D` vide le cache des clés mémorisées.   
+Vérifier les clés existantes avec `ssh-add -l`.   
+Rajouter les clés nouvellement créées avec `ssh-add ~/.ssh/nom_de_la_cle` (sans l'extension .pub). La passphrase de chaque clé sera demandée.  
+
+Tester le bon fonctionnement avec `ssh -T git@github.com`.
 
 id_rsa : clé secrète personnelle, à ne jamais communiquer.
 
