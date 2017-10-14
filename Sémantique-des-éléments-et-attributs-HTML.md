@@ -273,49 +273,37 @@ Une liste complète est disponible sur [https://wiki.whatwg.org/wiki/MetaExtensi
 Plus bas dans cette section se trouvent d'autres exemples de balises meta.
 
 ### Microdata
+
+Les microdatas permettent de baliser sémantiquement le texte visible par les internautes. Ils sont essentiellement utilisés par les moteurs de recherche. 
+
+Il existe des microdatas pour baliser beaucoup de types d'informations : **actions**, **oeuvres de l'esprit** ("page web" inclus), **lieux**, **organisations**, **événements**, **personnes**… Il est aussi possible de créer son propre format de données, mais la référence reste **schema.org** et ses schémas de données.
+
+Selon **schema.org**, plus il y a d'informations balisées, mieux c'est (à l'exception des contenus non accessibles). 
+
+#### Schémas courants (schema.org)
+
+* Organisation : http://schema.org/Organization
+
+* Entreprise : http://schema.org/Corporation 
+
+* Personne dans un trombinoscope : http://schema.org/Person
+
+* Evénement (agenda) : http://schema.org/Event
+
+* Article de blog : http://schema.org/BlogPosting
+
+#### Format
+
+En HTML5 sont apparus des attributs permettant d'utiliser les microdata directement sur les balises HTML des données concernées : 
+
 * `<div itemscope>` encadre les contenus balisés
 * `<div itemprop>` nom des champs
 * `<div itemref>` rattache des balises hors du scope au format
 * `<div itemtype>` url du type de format
 * `<div itemid>` id du format
 
-### Microformats
+Exemple avec le schéma Organization : 
 
-#### XFN
-Relations entre le propriétaire du site lié et l'auteur du lien  
-
-#### h-card
-Profil d'un individu (carte de visite).  V2 de `hCard`. ([Source](http://microformats.org/wiki/h-card))
-
-##### h-entry
-Article pour syndication. V2 de `hAtom`. ([Source](http://microformats.org/wiki/h-entry))
-
-```html
-<article class="h-entry">
-  <h1 class="p-name">Microformats are amazing</h1>
-  <p>Published by <a class="p-author h-card" href="http://example.com">W. Developer</a>
-     on <time class="dt-published" datetime="2013-06-13 12:00:00">13<sup>th</sup> June 2013</time></p>
- 
-  <p class="p-summary">In which I extoll the virtues of using microformats.</p>
- 
-  <div class="e-content">
-    <p>Blah blah blah</p>
-  </div>
-</article>
-```
-
-#### h-review
-Commentaires et avis utilisateurs.  V2 de `hReview`. ([Source](http://microformats.org/wiki/h-review))
-
-#### h-resume
-CV.
-
-#### h-event
-Événement.
-
-### Schémas courants
-
-* Organisation : http://schema.org/Organization
 ```html
 <div itemscope itemtype="http://schema.org/Organization">
 	<a itemprop="telephone" href="tel:0954965050">
@@ -335,43 +323,40 @@ CV.
 	</address>
 </div>
 ```
-* Entreprise : http://schema.org/Corporation 
 
-* Personne dans un trombinoscope : http://schema.org/Person
+Cependant aujourd'hui les principaux moteurs de recherche comprennent le format **JSON-LD**, et Google préfère même celui-ci aux autres formats : 
 
-* Evénement (agenda) : http://schema.org/Event
-
-* Article de blog : http://schema.org/BlogPosting
-
-Il existe des schémas pour beaucoup de choses, comme des **actions**, des **oeuvres de l'esprit** ("page web" inclus), des **lieux**, des **organisations**, des **événements**, des **personnes**…  
-
-On n'y aura pas recours à chaque mention d'une chose, mais uniquement lorsque la chose en question est décrite avec suffisamment de détail et/ou est le sujet entier d'une section.
-
-Selon schema.org, plus il y en a, mieux c'est (à l'exception des contenus non accessibles). 
-
-### Rich Social Snippets
-
-Ces tags permettent de gérer l'apparence du lien une fois partagé sur un réseau social : description, format de la vignette etc…
-
-Seuls quatre tags sont nécessaires pour que le résultat soit compatible avec la plupart des réseaux sociaux, le reste est récupéré automatiquement.
-
-```html
-<meta property="og:title" content="Mon super titre" />
-<meta property="og:description" content="Vous allez découvrir dans cet article comment écrire des accroches d'articles génériques." />
-<meta property="og:url" content="https://www.monsite.fr/monsupertitre.html" />
-<meta property="og:image" content="https://www.monsite.fr/img/mavignette.png" />
+```json
+    <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "Organization",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Strasbourg, France",
+        "postalCode": "67000",
+        "streetAddress": "10 Place du Temple Neuf"
+      },
+      "email": "contact(at)alsacreations.fr",
+      "telephone": "0954965050",
+      "name": "Alsacreations"
+    }
+    </script>
 ```
+
+Ce format permet de ne pas avoir à altérer les balises en y ajoutant des attributs. Cependant il ne faut pas utiliser cette méthode pour ajouter des données dans une page où ces mêmes données ne sont pas visibles aux utilisateurs humains.
 
 ### RDFa
 
-La recommandation **RDFa** (pour « _Resource Description Framework dans des Attributs_ ») permet la réutilisation d'attributs HTML déjà existants (`class`, `rel` `rev` et `href`) ainsi que de nouveaux attributs (`about`, `content`, `property`, `datatype` et `resource`) pour baliser du contenu HTML.
+La recommandation **RDFa** (pour « _Resource Description Framework dans des Attributs_ ») permet la réutilisation d'attributs HTML déjà existants (`class`, `rel` `rev` et `href`) ainsi que de nouveaux attributs (`about`, `content`, `property`, `datatype` et `resource`) pour baliser du contenu HTML.
 
-Comme pour les microformats, il faut déclarer le namespace utilisé dans la balise `<html>` :
+Comme pour les microdatas, il faut déclarer le namespace utilisé dans la balise `<html>` :
   
 ```html
 <div xmlns:dc="http://purl.org/dc/terms/">
 ```
-Le schéma de métadonnées **Dublin Core** (http://dublincore.org/) est couramment utilisé pour décrire une ressource numérique. Ses propriétés sont préfixées `dc:`.
+
+RDFa peut être utilisé avec les schémas de schema.org, bien que le format favori reste JSON-LD et pas RDFa. Le schéma de métadonnées **Dublin Core** (http://dublincore.org/) est aussi couramment utilisé pour décrire une ressource numérique. Ses propriétés sont préfixées `dc:`.
 
 Comme on l'a vu plus haut, les balises `<meta>` utilisent un attribut `name` pour spécifier le type de données fourni dans l'entièreté du document. Avec RDFa, ces métadonnées peuvent être spécifiées sur n'importe quel élément HTML, notamment des blocs de texte et des images (pour spécifier la licence par exemple).  
 L'attribut `name` en-dehors des `meta` ayant déjà un rôle en HTML (nom de champ de formulaire), il faudra utiliser à la place l'attribut `property` pour le même rôle.
@@ -421,6 +406,57 @@ Cet attribut porte sur tout le contenu de la balise porteuse.
      </ul>
  </body>
 </html>
+```
+
+### Microformats
+
+Les microformats ont le même rôle et un principe de fonctionnement très similaire aux microdatas, et ont été très populaires par le passé (surtout `XFN`).
+
+Ils ont été lancés en réaction à la mise de côté de la spécification RDFa pendant un temps. RDFa ayant été relancé, les microformats sont désormais considérés comme obsolètes par le W3C, bien qu'une nouvelle version soit sortie récemment : [microformats2](http://microformats.org/wiki/microformats2).
+
+#### XFN
+Relations entre le propriétaire du site lié et l'auteur du lien  
+
+#### h-card
+Profil d'un individu (carte de visite).  V2 de `hCard`. ([Source](http://microformats.org/wiki/h-card))
+
+##### h-entry
+Article pour syndication. V2 de `hAtom`. ([Source](http://microformats.org/wiki/h-entry))
+
+```html
+<article class="h-entry">
+  <h1 class="p-name">Microformats are amazing</h1>
+  <p>Published by <a class="p-author h-card" href="http://example.com">W. Developer</a>
+     on <time class="dt-published" datetime="2013-06-13 12:00:00">13<sup>th</sup> June 2013</time></p>
+ 
+  <p class="p-summary">In which I extoll the virtues of using microformats.</p>
+ 
+  <div class="e-content">
+    <p>Blah blah blah</p>
+  </div>
+</article>
+```
+
+#### h-review
+Commentaires et avis utilisateurs.  V2 de `hReview`. ([Source](http://microformats.org/wiki/h-review))
+
+#### h-resume
+CV.
+
+#### h-event
+Événement.
+
+### Rich Social Snippets
+
+Ces tags permettent de gérer l'apparence du lien une fois partagé sur un réseau social : description, format de la vignette etc…
+
+Seuls quatre tags sont nécessaires pour que le résultat soit compatible avec la plupart des réseaux sociaux, le reste est récupéré automatiquement.
+
+```html
+<meta property="og:title" content="Mon super titre" />
+<meta property="og:description" content="Vous allez découvrir dans cet article comment écrire des accroches d'articles génériques." />
+<meta property="og:url" content="https://www.monsite.fr/monsupertitre.html" />
+<meta property="og:image" content="https://www.monsite.fr/img/mavignette.png" />
 ```
 
 ## Icônes
