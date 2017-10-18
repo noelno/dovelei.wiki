@@ -20,4 +20,4 @@ Si left et right ne sont pas définis (par défaut valent auto), le bloc prend u
 * http://iamvdo.me/blog/la-cascade-css-avancee-all-initial-et-unset
 * https://blog.goetter.fr/2011/11/30/width-100-tu-es-le-mal/
 * https://la-cascade.io/css-initial-inherit-unset-et-revert/
-* https://developer.mozilla.org/en-US/docs/Web/CSS/specified_value, https://developer.mozilla.org/en-US/docs/Web/CSS/computed_value
+* https://developer.mozilla.org/fr/docs/Web/CSS/Valeur_sp%C3%A9cifi%C3%A9e, https://developer.mozilla.org/fr/docs/Web/CSS/Valeur_calcul%C3%A9e
