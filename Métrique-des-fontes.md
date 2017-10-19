@@ -7,7 +7,7 @@ http://iamvdo.me/blog/css-avance-metriques-des-fontes-line-height-et-vertical-al
 Les métriques des fontes :
 
 * **Cadratin** (ou _em square_) : bloc carré de référence dans lequel s'inscrit chaque caractère de la fonte.  
-  Traditionnellement les dimensions de l'`em square` se calaient sur la largeur du `M`, d'où l'appellation « em ».
+  Traditionnellement les dimensions de l'`em square` se calaient sur la largeur du `M`, d'où l'appellation « em ».
   Selon le format de la fonte, un em square vaut 1000 unités (OpenType), ou 1024 ou 2048 (TrueType). 
   De ce nombre d'unités dépend la valeur des autres métriques (ces valeurs sont relatives à celle de l'em square). 
   Certains caractères dépassent de l'em square.
@@ -40,4 +40,14 @@ Si ce gap vaut zéro, la virtual-area est égale à la content-area. Dans l'exem
 
 On comprend donc que la valeur normale de line-height dépend des métriques de chaque fonte, et ne vaut pas forcément 1em par défaut. Si on décide de mettre line-height :1 à une fonte qui a une virtual-area de plus d'1em, on risque des chevauchements.
 
-Exemple 2 : Arial.
+Pour les éléments inline, padding et border augmentent la zone de l'arrière-plan (background), mais pas la hauteur du content-area (et n'ont donc pas d'incidence sur la hauteur de la line-box). margin-top et margin-bottom n’ont pas d’effet
+pour les éléments inline remplacés, inline-* et éléments inline blocksifiés : padding, margin et border augmentent la hauteur, et donc le content-area et la line-box
+
+On a vu précédemment que la hauteur de la line-box dépendait de la hauteur des boîtes inline la plus haute et la plus basse. On pourrait s'attendre, lorsqu'il n'y a qu'une seule boîte inline dans la line-box, que la hauteur de la line-box corresponde pile poil à la virtual-area de la boîte inline. Ce serait sans compter sur le strut : les navigateurs font leurs calculs comme si chaque line-box commençait par un caractère d’une largeur de 0px, que la spec appelle le strut. Ce caractère peut fausser l'alignement sur la baseline, puisque sa boîte anonyme va caler sa baseline au même niveau que celle de la boîte inline, quitte à monter plus haut que cette dernière, et donc agrandir la line-box. Notre boîte inline sera donc visuellement placée un peu plus bas que prévu dans la line-box.
+
+vertical-align : middle utilise une baseline comme référence pour déterminer le milieu de la boîte inline (baseline du parent + hauteur d'x du parent / 2). Les baselines pouvant être faussées, et les hauteurs d'x différentes, on ne peut pas être sûr que la boîte inline soit bien alignée sur le milieu de la ligne parente.
+
+Par contre vertical-align top et bottom restent des valeurs sûres puisque le bloc inline s'aligne sur la line-box (en haut ou en bas), et text-top / text-bottom sur la content-area (somme des ascendantes et descendantes du bloc inline). C'est la virtual-area qui s'aligne avec.
+vertical-align accepte des valeurs numériques qui décalent d'autant les boîtes inline de la baseline.
+
+Au final les métriques des fontes sont des valeurs constantes qui ne peuvent pas être manipulées en CSS, et dont les valeurs sont interprétées différemment selon le navigateur, donc on comprendra que l'alignement vertical soit une science inexacte.
