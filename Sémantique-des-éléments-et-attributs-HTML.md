@@ -83,7 +83,7 @@ Bien que les exemples suivants montrent des liens (`<a>`), la recommandation **R
 
 ## Phrasé
 * `<abbr title="">` : abréviation ou acronyme. La signification de l'acronyme peut être spécifié dans l'attribut `title`    
-* l'attribut `title` peut aussi être utilisé sur un lien quand l'intitulé de celui-ci n'est pas très clair sur le contenu de la cible.
+* l'attribut `title` **doit** être utilisé sur un lien quand l'intitulé de celui-ci n'est pas très clair sur le contenu de la cible.
 * `<cite>` : titre d'une « œuvre de l'esprit » : titre d'un livre, d'un poème, d'un essai, d'un article de presse, d'une oeuvre d'art, d'une pièce de théâtre, d'une affaire juridique, d'un logiciel, d'un script, d'un film, d'une série télé, d'un jeu, d'un spectacle, d'une **page web** etc...
 * `<small>` : petits caractères (= conditions) : copyright, mentions légales, licence et attribution, avertissement, précision sur ce qui est inclus ou non dans le prix...
 * `<time>` : date et/ou heure. Utilisé dans un élément `<article>` avec l'attribut `pubdate`, elle devient la date de publication de l'article.
