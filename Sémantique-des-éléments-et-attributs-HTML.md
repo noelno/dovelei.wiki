@@ -41,7 +41,7 @@ Bien que les exemples suivants montrent des liens (`<a>`), la recommandation **R
 ```html
 <h1>Un article fabuleux !</h1>
 <div>Par <span property="author">Jean Rochefort</span></p>
-<p>Le <time datetime="2017-02-02" pubdate>2 février 2017</time></p>
+<p>Le <time datetime="2017-02-02">2 février 2017</time></p>
 <img src="oiseau.jpg" alt="" rel="licence" href="http://creativecommons.org/licenses/by-sa/3.0/" />
 ```
 
@@ -86,7 +86,7 @@ Bien que les exemples suivants montrent des liens (`<a>`), la recommandation **R
 * l'attribut `title` **doit** être utilisé sur un lien quand l'intitulé de celui-ci n'est pas très clair sur le contenu de la cible.
 * `<cite>` : titre d'une « œuvre de l'esprit » : titre d'un livre, d'un poème, d'un essai, d'un article de presse, d'une oeuvre d'art, d'une pièce de théâtre, d'une affaire juridique, d'un logiciel, d'un script, d'un film, d'une série télé, d'un jeu, d'un spectacle, d'une **page web** etc...
 * `<small>` : petits caractères (= conditions) : copyright, mentions légales, licence et attribution, avertissement, précision sur ce qui est inclus ou non dans le prix...
-* `<time>` : date et/ou heure. Utilisé dans un élément `<article>` avec l'attribut `pubdate`, elle devient la date de publication de l'article.
+* `<time>` : date et/ou heure.
 * `<q>` : citation courte (inline).
 * `<blockquote>` : bloc de citation. Peut contenir un footer avec la référence de la citation
 * `<ul><li>` : entrées d'un menu, d'un fil d'Ariane, d'une liste des réseaux sociaux...
@@ -364,7 +364,7 @@ L'attribut `name` en-dehors des `meta` ayant déjà un rôle en HTML (nom de cha
 ```html
 <h1>Un article fabuleux !</h1>
 <div>Par <span property="author" content="Jean Rochefort">Jean Rochefort</span></p>
-<p>Le <time datetime="2017-02-02" pubdate>2 février 2017</time></p>
+<p>Le <time datetime="2017-02-02">2 février 2017</time></p>
 ```
 
 L'attribut `content` est facultatif, par défaut la valeur de content est celle du contenu de l'élément cible.
