@@ -21,7 +21,7 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 ## Liens et relations
 * `<a rel="alternate">` version alternative du document courant, par exemple une traduction (utiliser l'attribut `hreflang` pour préciser la langue) ou un autre format de fichier (utiliser l'attribut `type` pour préciser le format).  
 Fonctionne aussi avec `<link>`, pour citer toutes les pages du site courant étant des versions alternatives du document courant.  
-* `<a rel="archives">` archives
+* `<link rel="archives">` archives
 * `<a rel="author">` auteur du document (site perso ou mail)
 * `<a rel="bookmark">` permalien de la section
 * `<link rel="canonical">` version "préférée" ou originale du document courant, par opposition à `rel="alternate"`.  
