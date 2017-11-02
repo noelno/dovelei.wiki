@@ -20,19 +20,18 @@ Plusieurs hiérarchies de titres sont possibles, tant qu'elles portent chacune s
 
 ## Liens et relations
 * `<a rel="alternate">` version alternative du document courant, par exemple une traduction (utiliser l'attribut `hreflang` pour préciser la langue) ou un autre format de fichier (utiliser l'attribut `type` pour préciser le format).  
-Fonctionne aussi avec `<link>`, pour citer toutes les pages du site courant étant des versions alternatives du document courant.  
-* `<link rel="archives">` archives
+Fonctionne aussi avec `<link>`, pour citer toutes les pages du site courant étant des versions alternatives du document courant.
 * `<a rel="author">` auteur du document (site perso ou mail)
 * `<a rel="bookmark">` permalien de la section
 * `<link rel="canonical">` version "préférée" ou originale du document courant, par opposition à `rel="alternate"`.  
 Google recommande de toujours préciser le lien canonique de chaque document, que ce soit [avec cet élément ou par d'autres moyens](https://support.google.com/webmasters/answer/139066).
 * `<a rel="external">` lien externe au site
-* `<a rel="first">`, `last>`, `prev>`, `next>` et `up>` liens séquentiels pour les contenus sur plusieurs pages
+* `<a rel="prev>` et `next>` liens séquentiels pour les contenus sur plusieurs pages
 * `<a rel="help">` aide contextuelle 
 * `<a rel="index">` table des matières 
 * `<a rel="license">` licence d'utilisation
-* `<a rel="nofollow">` non approuvé par le posteur (n'améliorera pas le référencement du lien)
-* `<a rel="prefetch">` moteur de recherche
+* `<a rel="nofollow">` non approuvé par le posteur (n'améliorera pas le pagerank du lien)
+* `<a rel="noopener noreferer">` empêche la page cible d'accéder au contexte de navigation et au référent. Surtout utilisé avec target=_blank par sécurité.
 * `<a rel="tag">` étiquette
 * `<a download="">` fichier téléchargeable
 
