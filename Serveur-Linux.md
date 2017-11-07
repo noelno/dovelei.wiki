@@ -10,6 +10,7 @@ Connexion en ssh : root@ip_du_vps
 
 # Bases
 
+ctrl -c : arrête l'exécution d'une commande
 cd /home : chemin absolu
 cd myfolder/mysub : chemin relatif
 cd ../myfolder : remonte d'un cran
@@ -33,5 +34,59 @@ mv monfichier ../mondossier : déplace le fichier à l'adresse 1 vers l'adresse 
 mv monfichier monfichierrenomme : renomme le fichier
 cp monfichier monfichiercopie : copie mon fichier
 ln -s monfichier monliensymbolique
+Attention : si votre lien symbolique est relatif, le lien cassera quand vous le déplacerez. Faites un lien absolu pour éviter cela. ()
+Activer la coloration de ls dans debian : décommenter les lignes du .bashrc par défaut avec vi ~/.bashrc
+clear : nettoie le terminal
 
-13:00
+Permissions
+Premier caractère : directory (d), link (l) ou file (-)
+Par lot de trois (utilisateur - groupe - tout le monde) : read (r), write (w) et execute (x)
+execute pour un directory : droit d'accès au contenu du dossier
+chmod g : groupe
+chmod a : all
+chmod u : user
+chmod o : owner
+chmod g+w fichier (ou dossier): le groupe a le droit de modifier le fichier/dossier
+chmod g-w fichier : le groupe n'a plus le droit de modifier le fichier
+en octal : read = 4, write = 2, execute = 1.
+donc chmod 755 fichier équivaut à -rwxr-xr-x
+chmod -R 755 dossier : récursif, applique la modification au contenu
+chown john:doe : le propriétaire devient john et le groupe devient doe
+chown :doe : change juste le groupe à doe
+chown john : change juste le propriétaire à john
+
+Architecture
+/bin et /sbin : contient les programmes
+/sbin/ifconfig : config réseau de la machine
+/etc : toutes les configurations des programmes
+/media : périphériques connectés à l'ordinateur
+/mtn : point de montage (?)
+/root : dossier home de  l'utilisateur root
+/var/log : log
+/home : dossier des utilisateurs
+
+sudo -s : super admin
+sudo apt-get update : actualise l'annuaire des packages disponibles
+sudo apt-get upgrade : met à jour la distribution linux
+sudo apt-get install htop : installe htop
+sudo nano /etc/apt/sources.list : édite le fichier listes des dépôts. Adresse absolue obligatoire. La touche ^ correspond à ctrl
+sudo !! : relance la commande précédente en sudo
+
+Vi(m)
+Intérêt : tous les raccourcis
+mode navigation : utiliser les flèches pour déplacer le curseur
+mode insertion : touche i, échap pour quitter
+:wq : quitte vi
+sudo apt-get install vim
+.vimrc pour configurer vim
+
+sudo apt-get install ssh
+Dans les paramètres de votre machine virtuelle Vbox, aller à Réseaux, bouton Redirection de ports
+Nom : SSH
+Protocole : TCP
+IP hôte : 127.0.0.1
+Port hôte : 2222 (on pourrait choisir n'importe quel autre port mais comme on se connecte sur le port 22 en SSH, 2222 ca rappelle et ca ne risque pas d'être déjà utilisé)
+IP invite : ip de la carte réseau de la machine virtuelle (faire un ifconfig dans le terminal)
+Port invite : 22
+
+en faisant ssh@127.0.0.1:2222 sur la machine hôte on accède en ssh à la machine virtuelle.
