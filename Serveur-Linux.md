@@ -71,6 +71,7 @@ sudo apt-get upgrade : met à jour la distribution linux
 sudo apt-get install htop : installe htop
 sudo nano /etc/apt/sources.list : édite le fichier listes des dépôts. Adresse absolue obligatoire. La touche ^ correspond à ctrl
 sudo !! : relance la commande précédente en sudo
+sudovi : ouvre avec nano le fichier sudoers.tmp pour accorder les droits root à un utilisateur
 
 Vi(m)
 Intérêt : tous les raccourcis
@@ -81,6 +82,7 @@ sudo apt-get install vim
 .vimrc pour configurer vim
 
 sudo apt-get install ssh
+
 Dans les paramètres de votre machine virtuelle Vbox, aller à Réseaux, bouton Redirection de ports
 Nom : SSH
 Protocole : TCP
@@ -89,4 +91,16 @@ Port hôte : 2222 (on pourrait choisir n'importe quel autre port mais comme on s
 IP invite : ip de la carte réseau de la machine virtuelle (faire un ifconfig dans le terminal)
 Port invite : 22
 
-en faisant ssh@127.0.0.1:2222 sur la machine hôte on accède en ssh à la machine virtuelle.
+en faisant ssh utilisateur@ipmachine -p 2222 (la syntaxe  ssh@127.0.0.1:2222 n'est pas valide) sur la machine hôte on accède en ssh à la machine virtuelle.
+On peut se connecter en ssh via Git Bash et Putty sur Windows. Sur Linux et MacOS le terminal suffit.
+vim /etc/ssh/ssdh_config
+Options à modifier pour sécuriser le serveur
+* port
+* ip en écoute (ListenAddress). Attention, si l'ip change il ne sera plus possible d'accéder au serveur à distance
+* permitrootlogin : no
+Sauvegarder les modifs, et relancer ssh sur le serveur avec la commande service ssh restart
+
+adduser utilisateur
+su - utilisateur sudo
+passwd (en root, permet de changer le mot de passe)
+ssh-keygen -t rsa -b 4096 -C "emailperso"
