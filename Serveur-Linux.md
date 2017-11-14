@@ -143,11 +143,12 @@ Options à modifier pour sécuriser le serveur dans le fichier de configuration 
 `vim /etc/ssh/ssdh_config`  
 
 * `port` : spécifier un autre port que le port par défaut.
-* `permitrootlogin : no` (créer un autre compte avec les droits `sudo` avant)
+* `permitrootlogin : no` (créer un autre compte avec les droits `sudo` avant !)
+* `PasswordAuthentification : no` (configurer un accès par clé ssh avant !)
 
 Sauvegarder les modifs dans le fichier, et relancer `ssh` sur le serveur avec la commande `service ssh restart`.
 
-Il est aussi possible de se connecter en SSH sans mot de passe, grâce à une clé ssh : 
+Il est possible de se connecter en SSH sans mot de passe, grâce à une clé ssh : 
 
 **Créer une clé rsa en local**
 
@@ -171,4 +172,3 @@ Changer les permissions de ce fichier pour que ssh l'accepte
 chmod 600 .ssh/authorized_keys
 ```
 Quittez la connexion, puis essayez de vous reconnecter. Si l'installation a réussi, aucun mot de passe utilisateur ne sera demandé au moment de la connexion `ssh`.
-
