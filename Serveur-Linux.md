@@ -99,7 +99,6 @@ La commande `chmod` permet de changer les permissions du fichier ou du dossier p
 L'adresse **absolue** du fichier est obligatoire pour nano, vim…   
 La touche `^` indiquée dans les raccourcis de nano correspond à la touche `ctrl`   
 `sudo !!` : relance la commande précédente en `sudo`  
-`sudovi` : ouvre avec nano le fichier `sudoers.tmp` pour accorder les droits root à un utilisateur  
 
 # Vi(m)
 Intérêt par-rapport à nano : les nombreux raccourcis.  
@@ -112,9 +111,16 @@ Deux modes :
 `sudo apt-get install vim`   
 `.vimrc` pour configurer vim   
 
+## Utilisateur
+
+`adduser utilisateur` : crée un nouvel utilisateur  
+`su - utilisateur sudo` : ouvre une nouvelle session avec l'utilisateur   
+`passwd` : permet de changer le mot de passe de l'utilisateur courant  
+`sudovi` : ouvre avec nano le fichier `sudoers.tmp` pour accorder les droits root à un utilisateur  
 
 ## SSH
 
+### Installation
 Par défaut les VPS OVH ont forcément `ssh` d'installé (sinon on ne pourrait pas y accéder à distance).
 
 Pour l'installer sur les Linux locaux (par exemple machine virtuelle VirtualBox) : `sudo apt-get install ssh`
@@ -130,6 +136,8 @@ Port invite : 22
 en faisant `ssh utilisateur@ipmachine -p 2222` (la syntaxe `ssh@127.0.0.1:2222` n'est pas valide) sur la machine hôte on accède en ssh à la machine virtuelle.
 
 On peut se connecter en ssh via Git Bash et Putty sur Windows. Sur Linux et MacOS le terminal suffit.
+
+### Sécurisation
 
 Options à modifier pour sécuriser le serveur dans le fichier de configuration `sshd_config` :  
 `vim /etc/ssh/ssdh_config`  
@@ -147,8 +155,8 @@ Il est aussi possible de se connecter en SSH sans mot de passe, grâce à une cl
 cd ~/.ssh
 ssh-keygen -t rsa -b 4096 -C "emailperso"
 ```
-Mémoriser la passphrase si vous décidez d'en utiliser une.  
-Si vous décidez d'utiliser un autre nom que id_rsa pour votre clé, configurez ssh-agent avec un fichier `.ssh/config`
+Mémorisez la passphrase si vous décidez d'en utiliser une.  
+Si vous décidez d'utiliser un autre nom que id_rsa pour votre clé, configurez ssh-agent avec un fichier `.ssh/config` : https://github.com/noelno/dovelei/wiki/Git#cl%C3%A9s-ssh
 
 **Ajouter la clé sur le serveur distant**, dans un nouveau dossier `.ssh` placé à la racine du dossier de l'utilisateur courant.
 
@@ -162,7 +170,5 @@ Changer les permissions de ce fichier pour que ssh l'accepte
 ```
 chmod 600 .ssh/authorized_keys
 ```
+Quittez la connexion, puis essayez de vous reconnecter. Si l'installation a réussi, aucun mot de passe utilisateur ne sera demandé au moment de la connexion `ssh`.
 
-adduser utilisateur
-su - utilisateur sudo
-passwd (en root, permet de changer le mot de passe)
