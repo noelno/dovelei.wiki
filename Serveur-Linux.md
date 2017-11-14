@@ -61,79 +61,108 @@ Ensuite il y a trois trigrammes (lot de trois caractères) :
 * 2e trigramme pour le groupe
 * 3e trigramme pour le reste du monde
 
-Chaque trigramme peut contenir les permissions suivantes : read (r), write (w) et execute (x)  
+Chaque trigramme peut contenir les permissions suivantes : read (r), write (w) et execute (x). En octal : read = 4, write = 2, execute = 1.  
 `execute` pour un directory : droit d'accès au contenu du dossier.  
+
 Exemple : `drwxr-xr-x` autorise l'utilisateur propriétaire à lire, écrire et exécuter le dossier, et aux autres (groupe et reste du monde) à lire et à accéder au contenu du dossier.  
 
 La commande `chmod` permet de changer les permissions du fichier ou du dossier pour les autres (**o** pour others), le groupe (**g** pour group), tout le monde (**a** pour all), ou l'utilisateur propriétaire (**u** pour user)
 
+`chmod g+w fichier` (ou `dossier`): le groupe a le droit de modifier le fichier/dossier  
+`chmod g-w fichier` : le groupe n'a plus le droit de modifier le fichier
 
-chmod g+w fichier (ou dossier): le groupe a le droit de modifier le fichier/dossier
-chmod g-w fichier : le groupe n'a plus le droit de modifier le fichier
-en octal : read = 4, write = 2, execute = 1.
-donc chmod 755 fichier équivaut à -rwxr-xr-x
-chmod -R 755 dossier : récursif, applique la modification au contenu
-chown john:doe : le propriétaire devient john et le groupe devient doe
-chown :doe : change juste le groupe à doe
-chown john : change juste le propriétaire à john
+`chmod` accepte aussi les permissions en octal :   
+`chmod 755` fichier équivaut à `-rwxr-xr-x`  
+`chmod -R 755 dossier` : récursif, applique la modification au contenu  
+`chown john:doe` : le propriétaire devient john et le groupe devient doe  
+`chown :doe` : change juste le groupe à doe  
+`chown john` : change juste le propriétaire à john  
 
-Architecture
-/bin et /sbin : contient les programmes
-/sbin/ifconfig : config réseau de la machine
-/etc : toutes les configurations des programmes
-/media : périphériques connectés à l'ordinateur
-/mtn : point de montage (?)
-/root : dossier home de  l'utilisateur root
-/var/log : log
-/home : dossier des utilisateurs
+# Architecture
 
-sudo -s : super admin
-sudo apt-get update : actualise l'annuaire des packages disponibles
-sudo apt-get upgrade : met à jour la distribution linux
-sudo apt-get install htop : installe htop
-sudo nano /etc/apt/sources.list : édite le fichier listes des dépôts. Adresse absolue obligatoire. La touche ^ correspond à ctrl
-sudo !! : relance la commande précédente en sudo
-sudovi : ouvre avec nano le fichier sudoers.tmp pour accorder les droits root à un utilisateur
+`/bin` et `/sbin` : contient les programmes  
+`/sbin/ifconfig` : config réseau de la machine  
+`/etc` : toutes les configurations des programmes  
+`/media` : périphériques connectés à l'ordinateur  
+`/mtn` : point de montage (?)  
+`/root` : dossier home de l'utilisateur `root`  
+`/var/log` : log  
+`/home` : dossier des utilisateurs  
 
-Vi(m)
-Intérêt : tous les raccourcis
-mode navigation : utiliser les flèches pour déplacer le curseur
-mode insertion : touche i, échap pour quitter
-:wq : quitte vi
-sudo apt-get install vim
-.vimrc pour configurer vim
+# Installation et mises à jour
 
-sudo apt-get install ssh
+`sudo -s` : super admin  
+`sudo apt-get update` : actualise l'annuaire des packages disponibles  
+`sudo apt-get upgrade` : met à jour la distribution Linux  
+`sudo apt-get install htop` : installe le programme `htop`  
+`sudo nano /etc/apt/sources.list` : affiche le fichier contenant la liste des dépôts accessibles par apt-get.   
+L'adresse **absolue** du fichier est obligatoire pour nano, vim…   
+La touche `^` indiquée dans les raccourcis de nano correspond à la touche `ctrl`   
+`sudo !!` : relance la commande précédente en `sudo`  
+`sudovi` : ouvre avec nano le fichier `sudoers.tmp` pour accorder les droits root à un utilisateur  
 
-Dans les paramètres de votre machine virtuelle Vbox, aller à Réseaux, bouton Redirection de ports
-Nom : SSH
-Protocole : TCP
-IP hôte : 127.0.0.1
-Port hôte : 2222 (on pourrait choisir n'importe quel autre port mais comme on se connecte sur le port 22 en SSH, 2222 ca rappelle et ca ne risque pas d'être déjà utilisé)
-IP invite : ip de la carte réseau de la machine virtuelle (faire un ifconfig dans le terminal)
+# Vi(m)
+Intérêt par-rapport à nano : les nombreux raccourcis.  
+
+Deux modes : 
+* mode navigation : utiliser les flèches pour déplacer le curseur  
+* mode insertion : pour passer en mode insertion appuyer sur la touche i, échap pour quitter  
+
+`:wq` : quitte vi   
+`sudo apt-get install vim`   
+`.vimrc` pour configurer vim   
+
+
+## SSH
+
+Par défaut les VPS OVH ont forcément `ssh` d'installé (sinon on ne pourrait pas y accéder à distance).
+
+Pour l'installer sur les Linux locaux (par exemple machine virtuelle VirtualBox) : `sudo apt-get install ssh`
+
+Dans les paramètres de votre machine virtuelle VirtualBox, aller à Réseaux, bouton Redirection de ports, et saisir les paramètres suivants : 
+* Nom : SSH
+* Protocole : TCP
+* IP hôte : 127.0.0.1
+* Port hôte : 2222 (on pourrait choisir n'importe quel autre port mais comme on se connecte sur le port 22 en SSH, 2222 ca rappelle et ça ne risque pas d'être déjà utilisé)
+* IP invite : ip de la carte réseau de la machine virtuelle (faire un `ifconfig` dans le terminal)
 Port invite : 22
 
-en faisant ssh utilisateur@ipmachine -p 2222 (la syntaxe  ssh@127.0.0.1:2222 n'est pas valide) sur la machine hôte on accède en ssh à la machine virtuelle.
+en faisant `ssh utilisateur@ipmachine -p 2222` (la syntaxe `ssh@127.0.0.1:2222` n'est pas valide) sur la machine hôte on accède en ssh à la machine virtuelle.
+
 On peut se connecter en ssh via Git Bash et Putty sur Windows. Sur Linux et MacOS le terminal suffit.
-vim /etc/ssh/ssdh_config
-Options à modifier pour sécuriser le serveur
-* port
-* ip en écoute (ListenAddress). Attention, si l'ip change il ne sera plus possible d'accéder au serveur à distance
-* permitrootlogin : no
-Sauvegarder les modifs, et relancer ssh sur le serveur avec la commande service ssh restart
+
+Options à modifier pour sécuriser le serveur dans le fichier de configuration `sshd_config` :  
+`vim /etc/ssh/ssdh_config`  
+
+* `port` : spécifier un autre port que le port par défaut.
+* `permitrootlogin : no` (créer un autre compte avec les droits `sudo` avant)
+
+Sauvegarder les modifs dans le fichier, et relancer `ssh` sur le serveur avec la commande `service ssh restart`.
+
+Il est aussi possible de se connecter en SSH sans mot de passe, grâce à une clé ssh : 
+
+**Créer une clé rsa en local**
+
+```
+cd ~/.ssh
+ssh-keygen -t rsa -b 4096 -C "emailperso"
+```
+Mémoriser la passphrase si vous décidez d'en utiliser une.  
+Si vous décidez d'utiliser un autre nom que id_rsa pour votre clé, configurez ssh-agent avec un fichier `.ssh/config`
+
+**Ajouter la clé sur le serveur distant**, dans un nouveau dossier `.ssh` placé à la racine du dossier de l'utilisateur courant.
+
+```
+mkdir -m 700 .ssh
+vim .ssh/authorized_keys
+````
+
+Coller la clé dans le fichier `authorized_keys` distant et enregistrer.  
+Changer les permissions de ce fichier pour que ssh l'accepte
+```
+chmod 600 .ssh/authorized_keys
+```
 
 adduser utilisateur
 su - utilisateur sudo
 passwd (en root, permet de changer le mot de passe)
-
-
-Créer une clé rsa en local :
-ssh-keygen -t rsa -b 4096 -C "emailperso"
-
-Ajouter la clé sur le serveur distant :
-mkdir -m 700 .ssh
-vim .ssh/authorized_keys, coller la clé dans le fichier et enregistrer
-chmod 600 .ssh/authorized_keys
-exit
-
-Utiliser ssh-agent pour gérer automatiquement les clés sans devoir saisir la passphrase à chaque fois : https://github.com/noelno/dovelei/wiki/Git#cl%C3%A9s-ssh
