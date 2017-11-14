@@ -42,21 +42,32 @@ Fonctionne aussi avec les fichiers.
 Ici le fichier `monfichier` dans le répertoire courant va être déplacé au même niveau que le répertoire courant.  
 `mv monfichier monfichierrenomme` : renomme le fichier `monfichier` en `monfichierrenomme`  
 `cp monfichier monfichiercopie` : crée une copie du fichier `monfichier` appelée `monfichiercopie`  
+
 `ln -s monfichier monliensymbolique` : crée un lien symbolique (raccourci) vers `monfichier`  
 Attention : si votre lien symbolique est relatif, le lien cassera si le déplacez, et apparaîtra en rouge (d'où l'intérêt d'activer la coloration syntaxique dans les options).  
 Faites un lien absolu vers le fichier pour éviter cela : `ln -s ~/monfichier monliensymbolique`.  
-Activer la coloration syntaxique de la commande `ls` dans Debian : décommenter la ligne `alias ls='ls --color=auto'` dans le fichier .bashrc par défaut avec la commande `vi ~/.bashrc`. Cf la sous-section Vi(m) de ce fichier.
-`clear` : nettoie le terminal
+
+Activer la coloration syntaxique de la commande `ls` dans Debian : décommenter la ligne `alias ls='ls --color=auto'` dans le fichier .bashrc par défaut avec la commande `vi ~/.bashrc`. Cf la sous-section Vi(m) de ce fichier.  
+`clear` : nettoie le terminal  
+`exit` : quitte le terminal
 
 # Permissions
 
-Premier caractère : directory (d), link (l) ou file (-)
-Par lot de trois (utilisateur - groupe - tout le monde) : read (r), write (w) et execute (x)
-execute pour un directory : droit d'accès au contenu du dossier
-chmod g : groupe
-chmod a : all
-chmod u : user
-chmod o : owner
+La commande `ls -l` affiche les permissions de chaque répertoire et fichier. Par exemple `drwxr-xr-x`.  
+Le premier caractère indique s'il s'agit d'un répertoire, d'un lien symbolique ou d'un fichier : directory (d), link (l) ou file (aucun caractère)
+
+Ensuite il y a trois trigrammes (lot de trois caractères) : 
+* 1er trigramme pour le propriétaire
+* 2e trigramme pour le groupe
+* 3e trigramme pour le reste du monde
+
+Chaque trigramme peut contenir les permissions suivantes : read (r), write (w) et execute (x)  
+`execute` pour un directory : droit d'accès au contenu du dossier.  
+Exemple : `drwxr-xr-x` autorise l'utilisateur propriétaire à lire, écrire et exécuter le dossier, et aux autres (groupe et reste du monde) à lire et à accéder au contenu du dossier.  
+
+La commande `chmod` permet de changer les permissions du fichier ou du dossier pour les autres (**o** pour others), le groupe (**g** pour group), tout le monde (**a** pour all), ou l'utilisateur propriétaire (**u** pour user)
+
+
 chmod g+w fichier (ou dossier): le groupe a le droit de modifier le fichier/dossier
 chmod g-w fichier : le groupe n'a plus le droit de modifier le fichier
 en octal : read = 4, write = 2, execute = 1.
