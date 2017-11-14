@@ -5,40 +5,51 @@
 * Linux Debian
 * 1Go de ram, 20Go de disque dur
 
-L'ip du VPS, le nom d'utilisateur (root) et le mdp sont envoyés par mail à l'inscription.
-Connexion en ssh : root@ip_du_vps
+## OVH
 
-# Bases
+L'ip du VPS, le nom d'utilisateur (`root`) et le mdp sont envoyés par mail à l'inscription.  
+Connexion en ssh : `ssh root@ip_du_vps` (par exemple `ssh root@150.94.68.69`)
 
-ctrl -c : arrête l'exécution d'une commande
-cd /home : chemin absolu
-cd myfolder/mysub : chemin relatif
-cd ../myfolder : remonte d'un cran
-cd ./myfolder : chemin par-rapport au dossier courant
+# Commandes de base
 
-ls : list
-ls -a : affiche les fichiers cachés
-ls -la : verbeux + fichiers cachés (les attributs sont combinables)
-ls -Ra : affiche aussi le contenu des sous-répertoires du dossier courant
-ls -t : trie par date de modification
-ls -F : ajoute un slash en fin de nom de répertoire (permet de les différencier des fichiers)
+## Navigation dans les répertoires
 
-mkdir test : crée un répertoire nommé test dans le répertoire courant
-rmdir test ou rm -r : supprime le dossier test, si vide
-touch myfile : crée un fichier nommé myfile
-rm myfile : supprime un fichier
-rm -r test : supprime le dossier ou le fichier nommé test ainsi que son contenu dans le répertoire courant
-rm -r / : attention, vide le serveur ! 
-Vérifier la règle avec ls avant de lancer rm -r
-mv monfichier ../mondossier : déplace le fichier à l'adresse 1 vers l'adresse 2
-mv monfichier monfichierrenomme : renomme le fichier
-cp monfichier monfichiercopie : copie mon fichier
-ln -s monfichier monliensymbolique
-Attention : si votre lien symbolique est relatif, le lien cassera quand vous le déplacerez. Faites un lien absolu pour éviter cela. ()
-Activer la coloration de ls dans debian : décommenter les lignes du .bashrc par défaut avec vi ~/.bashrc
-clear : nettoie le terminal
+`ctrl -c` : arrête l'exécution d'une commande  
+`cd /home` : chemin absolu vers le répertoire `home`  
+`cd myfolder/mysubfolder` : chemin relatif vers le sous-répertoire `mysubfolder`  
+`cd ../myfolder` : chemin relatif vers le dossier `myfolder`, au même niveau que le dossier courant (on remonte d'un cran)  
+`cd ./myfolder` : chemin relatif par-rapport au dossier courant (équivaut à `cd myfolder`)  
 
-Permissions
+`ls` : list  
+`ls -a` : affiche les fichiers cachés  
+`ls -la` : verbeux + fichiers cachés (les attributs sont combinables, équivaut à `ls -l -a`, à `ls -al`…)  
+`ls -Ra` : affiche aussi le contenu des sous-répertoires du dossier courant  
+`ls -t` : trie par date de modification  
+`ls -F` : ajoute un slash en fin de nom de répertoire (permet de les différencier des fichiers)  
+ls *.doc
+
+## Création et suppression
+
+`mkdir myfolder` : crée un répertoire nommé `myfolder` dans le répertoire courant  
+`rmdir myfolder` : supprime le dossier `myfolder`, si vide  
+`touch myfile` : crée un fichier vide nommé `myfile`  
+`rm myfile` : supprime un fichier  
+`rm -r myfolder` : supprime le dossier nommé myfolder ainsi que son contenu dans le répertoire courant.  
+Fonctionne aussi avec les fichiers.  
+`rm -r /` : attention, vide le serveur ! Vérifier le résultat avec `ls -laR` avant de lancer `rm -r`  
+
+`mv monfichier ../mondossier` : déplace le fichier à l'adresse 1  vers l'adresse 2.  
+Ici le fichier `monfichier` dans le répertoire courant va être déplacé au même niveau que le répertoire courant.  
+`mv monfichier monfichierrenomme` : renomme le fichier `monfichier` en `monfichierrenomme`  
+`cp monfichier monfichiercopie` : crée une copie du fichier `monfichier` appelée `monfichiercopie`  
+`ln -s monfichier monliensymbolique` : crée un lien symbolique (raccourci) vers `monfichier`  
+Attention : si votre lien symbolique est relatif, le lien cassera si le déplacez, et apparaîtra en rouge (d'où l'intérêt d'activer la coloration syntaxique dans les options).  
+Faites un lien absolu vers le fichier pour éviter cela : `ln -s ~/monfichier monliensymbolique`.  
+Activer la coloration syntaxique de la commande `ls` dans Debian : décommenter la ligne `alias ls='ls --color=auto'` dans le fichier .bashrc par défaut avec la commande `vi ~/.bashrc`. Cf la sous-section Vi(m) de ce fichier.
+`clear` : nettoie le terminal
+
+# Permissions
+
 Premier caractère : directory (d), link (l) ou file (-)
 Par lot de trois (utilisateur - groupe - tout le monde) : read (r), write (w) et execute (x)
 execute pour un directory : droit d'accès au contenu du dossier
@@ -113,3 +124,5 @@ mkdir -m 700 .ssh
 vim .ssh/authorized_keys, coller la clé dans le fichier et enregistrer
 chmod 600 .ssh/authorized_keys
 exit
+
+Utiliser ssh-agent pour gérer automatiquement les clés sans devoir saisir la passphrase à chaque fois : https://github.com/noelno/dovelei/wiki/Git#cl%C3%A9s-ssh
