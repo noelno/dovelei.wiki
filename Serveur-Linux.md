@@ -172,3 +172,5 @@ Changer les permissions de ce fichier pour que ssh l'accepte
 chmod 600 .ssh/authorized_keys
 ```
 Quittez la connexion, puis essayez de vous reconnecter. Si l'installation a réussi, aucun mot de passe utilisateur ne sera demandé au moment de la connexion `ssh`.
+
+Restreindre la connexion à certaines adresses ip : https://debian-administration.org/article/87/Keeping_SSH_access_secure
