@@ -193,7 +193,11 @@ Host gitlab.monentreprise.com
    IdentityFile ~/.ssh/gitlab_rsa_monnomutilisateurpro
 ```
 
-`ssh-add -D` vide le cache des clés mémorisées.   
+`ssh-add -D` vide le cache des clés mémorisées.  
+Sur Windows il faudra peut-être lancer manuellement ssh-agent avec la commande 
+```
+eval `ssh-agent -s`   
+```
 Vérifier les clés existantes avec `ssh-add -l`.   
 Rajouter les clés nouvellement créées avec `ssh-add ~/.ssh/nom_de_la_cle` (sans l'extension .pub). La passphrase de chaque clé sera demandée.  
 
