@@ -174,3 +174,11 @@ chmod 600 .ssh/authorized_keys
 Quittez la connexion, puis essayez de vous reconnecter. Si l'installation a réussi, aucun mot de passe utilisateur ne sera demandé au moment de la connexion `ssh`.
 
 Restreindre la connexion à certaines adresses ip : https://debian-administration.org/article/87/Keeping_SSH_access_secure
+
+# Apache
+
+Installer Apache  
+`sudo apt-get update`  
+`sudo apt-get install apache2`  
+aller dans le navigateur saisir l'adresse ip ou l'adresse de l'hébergement vérifier que apache2 est bien installé  
+Recherche avec vim : \marecherche, puis Entrée  
