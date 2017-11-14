@@ -103,4 +103,13 @@ Sauvegarder les modifs, et relancer ssh sur le serveur avec la commande service 
 adduser utilisateur
 su - utilisateur sudo
 passwd (en root, permet de changer le mot de passe)
+
+
+Créer une clé rsa en local :
 ssh-keygen -t rsa -b 4096 -C "emailperso"
+
+Ajouter la clé sur le serveur distant :
+mkdir -m 700 .ssh
+vim .ssh/authorized_keys, coller la clé dans le fichier et enregistrer
+chmod 600 .ssh/authorized_keys
+exit
