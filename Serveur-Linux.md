@@ -182,3 +182,33 @@ Installer Apache
 `sudo apt-get install apache2`  
 aller dans le navigateur saisir l'adresse ip ou l'adresse de l'hébergement vérifier que apache2 est bien installé  
 Recherche avec vim : \marecherche, puis Entrée  
+/etc/apache2/apache2.conf | Fichier principal de configuration d'Apache
+/etc/apache2/ports.conf | Configuration des ports d'écoute d'Apache
+/etc/apache2/mods-enabled/ | Fichiers de configuration des mods
+/etc/apache2/sites-enabled/ | Fichiers de configuration de VirtualHost
+/etc/apache2/conf-enabled/ | Fichiers de configuration supplémentaires
+
+000-default.conf | Fichier de configuration d'un site (dans sites-available)
+Cette configuration est chargée en premier (ordre alphabétique)
+VirtualHost = Serveur virtuel. Apache permet de créer pour chaque site un serveur virtuel.
+Directive <VirtualHost IP_d_ecoute:port_d_ecoute>
+
+* ServerAdmin : mail de l'administrateur serveur, affiché en cas d'erreur.
+* DocumentRoot : chemin du répertoire du site sur le serveur. par défaut /var/www/html
+* ErrorLog et CustomLog : configuration des logs (chemin d'accès, niveau d'importance des erreurs…)
+par défaut dans /var/log/apache2
+Par défaut Apache n'a pas accès à tous les répertoires du serveur, il faut les whitelister dans /etc/apache2/apache2.conf
+Dans ce fichier, pour chaque répertoire autorisé, on peut configurer l'accès :
+<Directory /usr/www/>
+	Options Indexes FollowSymLinks		# liste le contenu des répertoires en l'absence d'un fichier index, permet de suivre les liens symboliques
+	AllowOverride None						# interdit la surcharge des paramètres de configuration à l'aide de fichiers .htaccess
+	Require all granted						# équivalent de Allow from all, tout le monde a accès au répertoire
+</Directory>
+
+Les tentatives d'accès au site interdites sont enregistrées dans /var/log/apache2/error.log
+sudo service apache2 reload après avoir modifié un fichier de config
+pour lire un log, utiliser la commande tail
+tail -n 30 /var/log/apache2
+vim 
+* qq : efface toute la ligne
+* c$ : efface tout du curseur à la fin de la ligne
