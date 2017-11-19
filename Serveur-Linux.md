@@ -240,22 +240,22 @@ Grâce à ce système, des sites différents peuvent être servis sur la même a
  
 Les fichiers de configuration de chaque site sont dans le répertoire `/etc/apache2/sites-available/`.  
 
-Pour créer un nouveau site il suffit de créer dans ce répertoire un nouveau fichier .conf  contenant la configuration de ce site, par exemple 001-monsupersite.conf.  
+Pour créer un nouveau site il suffit de créer dans ce répertoire un nouveau fichier .conf contenant la configuration de ce site, par exemple `001-monsupersite.conf`.  
 Par défaut il y a un site pré-installé : `000-default.conf`.
 
 Exemple de configuration pour `/etc/apache2/sites-available/001-monsupersite.conf` :
 
-	<VirtualHost *:80> 										# IP_d_ecoute:port_d_ecoute
+	<VirtualHost *:80> 						# IP_d_ecoute:port_d_ecoute
 
 		ServerAdmin contact@monsupersite.fr			# mail de l'admin serveur
-		ServerName monsupersite.fr						# domaine du site
+		ServerName monsupersite.fr				# domaine du site
 		ServerAlias www.monsupersite.fr				# domaine alternatif du site
 		
-		DocumentRoot /var/www/monsupersite		# répertoire du site sur le serveur
+		DocumentRoot /var/www/monsupersite			# répertoire du site sur le serveur
 		
 		<Directory /var/www/monsupersite>
-			Options -Indexes +FollowSymLinks			# désactivation de l'option d'affichage de l'index of
-			AllowOverride All									# permet la modification de la configuration avec des fichiers .htaccess
+			Options -Indexes +FollowSymLinks		# désactivation de l'option d'affichage de l'index of
+			AllowOverride All				# permet la modification de la configuration avec des fichiers .htaccess
 		</Directory>
 		
 		ErrorLog /home/utilisateur/logs/error.log		# répertoire d'enregistrement des logs
@@ -274,7 +274,7 @@ Si vous n'avez pas acheté de nom de domaine, utilisez le fichier `hosts` (`C:\W
 	92.80.123.13 monsupersite.fr
 	
 Apache fait une résolution du nom de domaine dans la requête utilisateur pour fournir le site qui correspond. 
-À noter que le ServerName est optionnel, le site reste accessible par son IP.
+À noter que le `ServerName` est optionnel, le site reste accessible par son IP.
 
 #### Répertoire du site
 
@@ -283,54 +283,54 @@ Par défaut Apache n'a accès qu'au répertoire `/var/www` et à ses sous-réper
 ##### Whitelister un autre répertoire dans /etc/apache2/apache2.conf
 
 Dans  `/etc/apache2/apache2.conf`, on peut configurer l'accès à n'importe quel répertoire du serveur.   
-Exemple pour des sites rangé dans `www`, sous-répertoire de mon dossier utilisateur :
+Exemple pour des sites rangés dans `www`, sous-répertoire de mon dossier utilisateur :
 
 	<Directory /home/utilisateur/www/>
 		Options -Indexes +FollowSymLinks	# liste le contenu des répertoires en l'absence d'un fichier index, permet de suivre les liens symboliques
-		AllowOverride None						# interdit la surcharge des paramètres de configuration à l'aide de fichiers .htaccess
-		Require all granted						# équivalent de Allow from all, tout le monde a accès au répertoire
+		AllowOverride None			# interdit la surcharge des paramètres de configuration à l'aide de fichiers .htaccess
+		Require all granted			# équivalent de Allow from all, tout le monde a accès au répertoire
 	</Directory>
 
 ##### Créer un lien symbolique dans /var/www (recommandé)
 	
-Pour chaque site, créer un lien symbolique portant le nom du site dans /var/www.
+Pour chaque site, créer un lien symbolique portant le nom du site dans `/var/www`.
 
 	ln -s /home/utilisateur/www/monsupersite /var/www/monsupersite
 
-Il suffira ensuite, dans la config du site en question, de déclarer comme DocumentRoot /var/www/monsupersite, et de ne pas désactiver l'option `FollowSymLinks`. 
+Il suffira ensuite, dans la config du site en question, de déclarer comme `DocumentRoot` `/var/www/monsupersite`, et de ne pas désactiver l'option `FollowSymLinks`. 
 
 #### Logs
 
-Les tentatives d'accès au site interdites sont enregistrées dans /var/log/apache2/error.log
+Les tentatives d'accès au site interdites sont enregistrées dans `/var/log/apache2/error.log`.
 
 Pour lire un log, privilégier la commande `tail` :   
-`tail -n 30 /var/log/apache2/error.log` affiche les 30 dernières entrées du log 
+`tail -n 30 /var/log/apache2/error.log` affiche les 30 dernières entrées du log  
 `tail -f /var/log/apache2/error.log` garde le log ouvert et affiche les nouvelles entrées en direct
 
-Deux options sont intéressantes à utiliser dans une directive VirtualHost : CustomLog et LogLevel.
-CustomLog permet de générer des logs supplémentaires à partir de règles précises sur ce que celui-ci doit contenir
-LogLevel permet de spécifier pour chaque log le degré de verbosité de celui-ci.
+Deux options sont intéressantes à utiliser dans une directive `VirtualHost` : `CustomLog` et `LogLevel`.  
+`CustomLog` permet de générer des logs supplémentaires à partir de règles précises sur ce que celui-ci doit contenir.  
+`LogLevel` permet de spécifier pour chaque log le degré de verbosité de celui-ci.
 
 Prévoir un système de rotation des logs pour que ceux-ci ne deviennent pas trop lourds avec le temps.
 
 #### Réecriture 
 
-Activer mod_rewrite : `sudo a2enmod rewrite`.
+Activer `mod_rewrite` : `sudo a2enmod rewrite`.
 
-Il est conseillé de configurer la réecriture d'url dans le .conf du site plutôt que dans le .htaccess. 
+Il est conseillé de configurer la réecriture d'url dans le fichier de configuration du site plutôt que dans un fichier `.htaccess`. 
 
 Exemple de configuration :
 
 	RewriteEngine On
-	RewriteCond %{HTTP_HOST} ^monsupersite.fr$ [NC]				# si le domaine est monsupersite.fr…
+	RewriteCond %{HTTP_HOST} ^monsupersite.fr$ [NC]			# si le domaine est monsupersite.fr…
 	RewriteRule ^(.*)$ http://www.monsupersite.fr/$1 [R=301,L]	# le rediriger vers www.monsupersite.fr
 
 ### Désactivation d'un site
 
 Le plus simple pour désactiver un site est de retirer son lien symbolique dans `/etc/apache2/sites-enabled/`. (ou de lancer `sudo a2dissite 000-default`, qui va lui-même supprimer le lien)
 
-Il est aussi possible de garder le site activé, mais de commenter dans son .conf le DocumentRoot, les logs (ErrorLog, CustomLog et LogLevel), et de mettre en place une redirection vers un des sites restants :
+Il est aussi possible de garder le site activé, mais de commenter dans son .conf le `DocumentRoot`, les logs (`ErrorLog`, `CustomLog` et `LogLevel`), et de mettre en place une redirection vers un des sites restants :
 
 	Redirect 301 / http://mondeuxiemesupersite.fr
 	
-Si vous avez utilisé le fichier hosts de votre ordinateur, pensez à retirer le nom de domaine du fichier. 
+Si vous avez utilisé le fichier `hosts` de votre ordinateur, pensez à retirer le nom de domaine du fichier. 
