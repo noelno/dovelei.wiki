@@ -334,3 +334,79 @@ Il est aussi possible de garder le site activé, mais de commenter dans son .con
 	Redirect 301 / http://mondeuxiemesupersite.fr
 	
 Si vous avez utilisé le fichier `hosts` de votre ordinateur, pensez à retirer le nom de domaine du fichier. 
+
+# Nginx
+
+Prononcer « Engine-x » (enjaïn-ex)  
+Intérêt par-rapport à Apache : sa scalabilité (s'adapte aux montées en charge)  
+Ne prend pas en charge les .htaccess, mais des outils en ligne permettent de convertir nos .htaccess en .conf nginx  
+
+## Installation
+
+`apt-cache search nginx` Vérifie si nginx est dans la liste des dépôts d'apt
+`apt-get install nginx` Installe la dernière version de nginx
+
+Pour installer une version plus récente :
+
+`wget http://nginx.org/keys/nginx_signing.key` Télécharge la clé PGP dans le dossier courant
+`sudo apt-key add nginx_signing.key` Enregistre la clé
+
+Éditer la liste de dépôt : ajouter à la fin du fichier `/etc/apt/sources.list` ou dans un nouveau fichier `etc/apt/sources.list.d/nginx.list`
+
+	deb http://nginx.org/packages/debian/ stretch nginx		# remplacer stretch par le nom de la distribution Debian utilisée
+	deb-src http://nginx.org/packages/debian/ stretch nginx 
+
+`apt-get update` : met à jour la liste des packages disponibles
+
+## Démarrage
+
+`sudo nginx`  
+Aller sur l'ip serveur regarder si la page par défaut de nginx s'affiche.
+
+## Configuration
+
+`/etc/nginx/nginx.conf` Fichier de configuration général  
+`/etc/nginx/conf.d` Dossier des fichiers de configurations par sites  
+À noter que lorsque nginx est téléchargé à partir du dépôt par défaut, les fichiers de config des sites ne sont pas dans `conf.d` mais dans `/etc/nginx/sites-available` et `sites-enabled` comme pour Apache
+
+### Créer un nouveau site 
+
+Créer un nouveau fichier de config dans le répertoire des sites : `sudo vim /etc/nginx/conf.d/monsupersite` ou `sudo vim /etc/nginx/sites-available/monsupersite` en fonction du type d'installation.
+
+
+	server{
+		listen 			80;
+		server_name 	www.monsupersite.fr;
+		
+		location / {
+			root 	/usr/share/nginx/html;			# racine des fichiers
+			index index.html index.htm;			# fichier d'index
+			try_files $uri $uri/ $uri.html =404 		# quand l'utilisateur demande une ressource, cherche un fichier dont le nom correspond, puis un dossier, puis un fichier .html, puis la page 404
+			autoindex on 					# active l'index of
+		}
+		
+		error_page 500 502 503 504 /50x.html;  # en cas d'erreur 500, 501, 503 ou 504, afficher la page 50x.
+		error_page 404 /404.html;
+		error_log /home/utilisateur/logs/error_log
+		access_log /home/utilisateur/logs/access_log
+		
+		location = /50x.html {			# récupère le fichier 50x.html dans /usr/share/nginx/html
+			root 	/usr/share/nginx/html;
+		}
+		location - /\. {			# désactive l'accès aux fichiers qui commencent par un point
+			deny all;						
+			access_log off;			# n'inscrit pas la tentative d'accès dans le log (perso je le laisserais…)
+			log_not_found off;		# n'inscrit pas la tentative d'accès à un fichier inexistant dans le log (je le laisserais aussi…)
+		}
+		rewrite ^/logo$ /img/logo.png last;     # /logo pointe sur /img/logo.png
+	}
+	server{
+		listen 			80;
+		server_name  monsupersite.fr;
+		return 301 http://www.monsupersite.fr$request_url
+	}
+	
+Attention aux points-virgules !
+
+`sudo service nginx restart` pour que la nouvelle configuration soit prise en compte.  
+`sudo nginx -t` teste la configuration
