@@ -123,11 +123,15 @@ Modifier le fichier de config `.vimrc`
 `:wq` : enregistre et quitte vim   
 
 `\marecherche` puis Entrée : recherche un terme dans le document  
-Pour rechercher un slash dans Vim, l'échapper avec un anti-slash  
+Pour rechercher un slash dans Vim, l'échapper avec un anti-slash   
+`/%s/textearemplacer/textederemplacement` : rechercher/remplacer dans tout le document
+
 `s` : efface la lettre à droite du curseur et passe en mode insertion  
 `dd` : efface toute la ligne  
 `c$` : efface tout du curseur à la fin de la ligne et passe en mode insertion  
 `dw` : supprime le mot placé après le curseur
+`0` : saut en début de ligne
+`$` : saut en fin de ligne
 
 ## Utilisateur
 
@@ -225,11 +229,12 @@ Aller dans le navigateur saisir l'adresse IP ou l'adresse de l'hébergement vér
 `sudo service apache2 start` Démarrer Apache   
 `sudo service apache2 reload` Recharger Apache après un changement de configuration.  
 S'il y a une erreur dans la configuration, c'est à ce moment qu'il y a un message d'erreur.  
-`sudo apache2ctl configtest` Teste la configuration Apache et renvoie éventuellement un message d'erreur plus précis
-`sudo service apache2 stop` Arrête Apache  
-`sudo a2enmod rewrite` Active le mod_rewrite
-`sudo a2ensite 001-monsupersite.conf` Active le site monsupersite 
-`sudo a2dissite 000-default` Désactive le site
+`sudo apache2ctl configtest` Teste la configuration Apache et renvoie éventuellement un message d'erreur plus précis  
+`sudo service apache2 status` Vérifie le statut d'Apache (s'il est activé ou non)  
+`sudo service apache2 graceful-stop` Arrête Apache  
+`sudo a2enmod rewrite` Active le mod_rewrite  
+`sudo a2ensite 001-monsupersite.conf` Active le site monsupersite   
+`sudo a2dissite 000-default` Désactive le site  
 
 
 ### Configuration d'un site 
@@ -360,7 +365,8 @@ Pour installer une version plus récente :
 
 ## Démarrage
 
-`sudo nginx`  
+Si vous avez déjà Apache, pensez à le désactiver avant de démarrer nginx : `sudo service apache2 status` pour vérifier s'il est activé, `sudo service apache2 stop` pour l'éteindre  
+Démarrer nginx : `sudo nginx`  
 Aller sur l'ip serveur regarder si la page par défaut de nginx s'affiche.
 
 ## Configuration
