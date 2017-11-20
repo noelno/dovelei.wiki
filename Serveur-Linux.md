@@ -340,6 +340,11 @@ Il est aussi possible de garder le site activé, mais de commenter dans son .con
 	
 Si vous avez utilisé le fichier `hosts` de votre ordinateur, pensez à retirer le nom de domaine du fichier. 
 
+## PHP
+
+`apt-cache search mod-php` pour rechercher une version de PHP  
+`sudo apt-get install libapache2-mod-php php` installe php et le module PHP  
+
 # Nginx
 
 Prononcer « Engine-x » (enjaïn-ex)  
@@ -416,3 +421,5 @@ Attention aux points-virgules !
 
 `sudo service nginx restart` pour que la nouvelle configuration soit prise en compte.  
 `sudo nginx -t` teste la configuration
+
+
