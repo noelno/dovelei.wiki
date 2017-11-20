@@ -232,10 +232,10 @@ S'il y a une erreur dans la configuration, c'est à ce moment qu'il y a un messa
 `sudo apache2ctl configtest` Teste la configuration Apache et renvoie éventuellement un message d'erreur plus précis  
 `sudo service apache2 status` Vérifie le statut d'Apache (s'il est activé ou non)  
 `sudo service apache2 graceful-stop` Arrête Apache  
+`sudo apache2ctl -S` affiche les détails des sites actifs  
 `sudo a2enmod rewrite` Active le mod_rewrite  
 `sudo a2ensite 001-monsupersite.conf` Active le site monsupersite   
 `sudo a2dissite 000-default` Désactive le site  
-
 
 ### Configuration d'un site 
 
