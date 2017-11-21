@@ -17,10 +17,10 @@ Par exemple il permet de :
 ## Installation 
 (nécessite d’installer node.js)
 
-   npm install -g grunt-cli
+    npm install -g grunt-cli
 
 ## Nouveau package.json
-`npm init` (dans le dossier de travail)
+`npm init` (dans le dossier de travail), puis éditer le fichier pour ne conserver que ce qui est nécessaire (au minimum _name_ et _version_) 
 
 ## Ajouter une dépendance dans package.json
      npm install grunt --save-dev
