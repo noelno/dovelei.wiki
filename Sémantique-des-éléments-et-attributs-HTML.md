@@ -108,7 +108,7 @@ Bien que les exemples suivants montrent des liens (`<a>`), la recommandation **R
 * `<data>` : donnée sous un format non compréhensible pour un ordinateur, par exemple des chiffres écrits en toutes lettres (l'équivalent de `<time>` pour tout type de données)
 
 ### Systèmes informatiques
-* `<code>` : fragment de code informatique
+* `<code>` : fragment de code informatique, notamment nom et chemin de fichier
 * `<pre>` > `<code>` : bloc de code informatique
 * `<var>` : variable informatique ou mathématique
 * `<kbd>` : saisie clavier
