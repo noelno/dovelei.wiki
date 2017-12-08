@@ -47,9 +47,13 @@ Le métacaractère `\r` correspond au retour chariot.
 Le métacaractère `\n` correspond à une nouvelle ligne.  
 Le métacaractère `\s` est le caractère de remplacement des espaces normaux, tabulations, retours chariot, nouvelle ligne (mais pas des espaces insécables).  
 
-`/^abc/` indique que la chaîne doit commencer par abc
-`/abc$/` indique que la chaîne doit finir par abc
-`/^abc$/` indique que la chaîne entière vaut abc
+`/^abc/` indique que la chaîne doit commencer par abc  
+`/abc$/` indique que la chaîne doit finir par abc  
+`/^abc$/` indique que la chaîne entière vaut abc  
 Le caractère `^` sert donc à la fois de caractère d'exclusion (`/[^a-i]/`) et de caractère de début de chaîne, **attention à ne pas confondre !**
 
+Avec le motif `/abc/`, "mon abcdaire est arrivé" aurait pour correspondance la portion "abc" du mot "abcdaire".  
+Si l'on voulait le mot complet il faudrait préciser le motif : `/abc[a-z]+/`  
+Si l'on voulait récupérer la partie du mot "abcdaire" sans le "abc", il faudrait utiliser l'opérateur de groupement : les parenthèses. `/abc([a-z]+)/`. Le groupe ciblé serait donc "daire".   
 
+Autre exemple : `/([a-z0-9_]+)\.pdf$/` permet de vérifier si la chaîne est bien un nom de fichier pdf (en alphadécimal, sans accent, sans majuscule, et se termine par .pdf), et retourne en plus le nom de fichier sans extension.
