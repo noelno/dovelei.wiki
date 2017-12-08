@@ -30,3 +30,7 @@ Contrairement au caractère `d` qui une fois échappé avec une barre oblique in
 **767** et **888**8 correspondent.  
 L'expression `/\d\d\d\d/` vue plus haut peut être raccourcie à `/\d{4}/`.
 
+`/\d+/` correspond quand il y a entre 1 et une infinité de chiffres qui se suivent.  
+(`/\d*/` correspond quand il y a entre 0 et une infinité de chiffres qui se suivent. N'importe quel caractère seul correspondrait, donc inutile.)  
+`/[lo]+/` correspond quand il y a un enchaînement de caractères l et o.  
+Par exemple **o**k, **lol**, tr**ololol** et **olllollololo** correspondent.
