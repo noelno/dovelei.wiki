@@ -89,4 +89,3 @@ En PHP :
 
 * https://regexone.com | Tutoriel interactif (Anglais)
 * https://regex101.com | Outil de test des expressions régulières
-* http://leaverou.github.io/regexplained/
