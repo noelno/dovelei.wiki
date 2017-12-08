@@ -7,9 +7,9 @@ Ex : **abc** d**abc**d d**abc**
 Note : fonctionne aussi avec les nombres. `/123/` fait matcher 4**123**, **123**4…  
 
 `/\d\d\d\d/` contient quatre chiffres à la suite.  
-`\d` est le caractère de remplacement des chiffres ("d" pour digit)  
+`\d` est le joker des chiffres ("d" pour digit)  
 Ex : vato**1234**east **1664** 11/07/**2012**  
-`\D` est le caractère de remplacement des non-chiffres.
+`\D` est le joker des non-chiffres.
 
 `/..../` contient quatre caractères à la suite, n'importe lesquels, même un espace.  
 Contrairement au caractère `d` qui une fois échappé avec une barre oblique inversée devient un métacaractère, `.` est d'office un métacaractère et devient un point normal une fois échappé avec une barre oblique.  
@@ -27,6 +27,8 @@ Contrairement au caractère `d` qui une fois échappé avec une barre oblique in
 **6e** et b**2b** correspondent, 6E et 6ème ne correspondent pas.  
 
 `/[A-Za-z0-9_]/` correspond avec tout ce qui contient un caractère alphanumérique sans accent ou un tiret bas.
+\w est le joker des caractères alphanumériques et du tiret bas. On pourrait donc écrire `/[\w_]/` à la place de `/[A-Za-z0-9_]/`, mais c'est moins lisible.  
+\W est le joker des caractères non-alphanumériques, équivalent de `/[^A-Za-z0-9_]/`
 
 `/\d{2,5}/` correspond quand il y a une suite de deux à trois chiffres.  
 **767** et **888**8 correspondent.  
@@ -45,7 +47,9 @@ Comme le point, le point d'interrogation doit être échappé avec une barre obl
 Le métacaractère `\t` correspond à une tabulation.  
 Le métacaractère `\r` correspond au retour chariot.  
 Le métacaractère `\n` correspond à une nouvelle ligne.  
-Le métacaractère `\s` est le caractère de remplacement des espaces normaux, tabulations, retours chariot, nouvelle ligne (mais pas des espaces insécables).  
+Le métacaractère `\s` est le joker des espaces normaux, tabulations, retours chariot, nouvelle ligne (mais pas des espaces insécables).  
+
+`\S` est le joker des caractères non espaces/tab/retours/nouvelle ligne. Il équivaut à `[^\s]`
 
 `/^abc/` indique que la chaîne doit commencer par abc  
 `/abc$/` indique que la chaîne doit finir par abc  
@@ -56,4 +60,9 @@ Avec le motif `/abc/`, "mon abcdaire est arrivé" aurait pour correspondance la 
 Si l'on voulait le mot complet il faudrait préciser le motif : `/abc[a-z]+/`  
 Si l'on voulait récupérer la partie du mot "abcdaire" sans le "abc", il faudrait utiliser l'opérateur de groupement : les parenthèses. `/abc([a-z]+)/`. Le groupe ciblé serait donc "daire".   
 
-Autre exemple : `/([a-z0-9_]+)\.pdf$/` permet de vérifier si la chaîne est bien un nom de fichier pdf (en alphadécimal, sans accent, sans majuscule, et se termine par .pdf), et retourne en plus le nom de fichier sans extension.
+Autre exemple : `/([a-z0-9_]+)\.pdf$/` permet de vérifier si la chaîne est bien un nom de fichier pdf (en alphadécimal, sans accent, sans majuscule, et se termine par .pdf), et retourne en plus le nom de fichier sans extension. Correspond avec **compte_rendu_commission_20170202.pdf** (groupe "compte_rendu_commission_20170202")
+
+Les groupes sont imbriquables :   
+`/[A-Z][a-z]{2} \d{4}/` correspond avec **May 2012**, **Feb 1977**…  
+`/([A-Z][a-z]{2} (\d{4}))/` permet d'extraire à la fois l'ensemble et juste le mois.  
+`/([A-Z][a-z]{2}) (\d{4})/` permet d'extraire le mois et l'année séparément.  
