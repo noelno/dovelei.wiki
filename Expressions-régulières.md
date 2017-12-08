@@ -46,3 +46,10 @@ Le métacaractère `\t` correspond à une tabulation.
 Le métacaractère `\r` correspond au retour chariot.  
 Le métacaractère `\n` correspond à une nouvelle ligne.  
 Le métacaractère `\s` est le caractère de remplacement des espaces normaux, tabulations, retours chariot, nouvelle ligne (mais pas des espaces insécables).  
+
+`/^abc/` indique que la chaîne doit commencer par abc
+`/abc$/` indique que la chaîne doit finir par abc
+`/^abc$/` indique que la chaîne entière vaut abc
+Le caractère `^` sert donc à la fois de caractère d'exclusion (`/[^a-i]/`) et de caractère de début de chaîne, **attention à ne pas confondre !**
+
+
