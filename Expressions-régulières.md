@@ -20,4 +20,8 @@ Contrairement au caractère `d` qui une fois échappé avec une barre oblique in
 
 `/[0-6][a-z]/` contient la suite de caractères suivantes :  
 * un premier caractère qui est forcément soit 0, soit 1… jusqu'à 6 (n'importe quel chiffre de 0 à 6)  
-* un deuxième caractère qui est une lettre minuscule (n'importe quelle lettre de a à z)  
+* un deuxième caractère qui est une lettre minuscule non accentuée (n'importe quelle lettre de a à z)  
+**6e** et b**2b** correspondent, 6E et 6ème ne correspondent pas.  
+
+`/[A-Za-z0-9_]/` correspond avec tout ce qui contient un caractère alphanumérique sans accent ou un tiret bas.
+
