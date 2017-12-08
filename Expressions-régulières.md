@@ -41,3 +41,8 @@ Le métacaractère ? indique que le caractère qui le précède est optionnel.
 Par exemple `/[0-9]+ fichiers? trouvés?/` correspond avec "**1 fichier trouvé**" ou "**54 fichiers trouvés**".  
 
 Comme le point, le point d'interrogation doit être échappé avec une barre oblique inversée pour pouvoir être recherché en tant que point d'interrogation et pas comme caractère optionnel. 
+
+Le métacaractère `\t` correspond à une tabulation.  
+Le métacaractère `\r` correspond au retour chariot.  
+Le métacaractère `\n` correspond à une nouvelle ligne.  
+Le métacaractère `\s` est le caractère de remplacement des espaces normaux, tabulations, retours chariot, nouvelle ligne (mais pas des espaces insécables).  
