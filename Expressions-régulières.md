@@ -1,3 +1,4 @@
+# Bases
 Une expression régulière est encadrée par des barres obliques, à la différence des chaînes de caractère qui sont entre guillemets.  
 
 Quand l'expression est suivie du fanion `g`, cela indique que la recherche de termes correspondants ne doit pas s'arrêter à la première correspondance : toutes les correspondances doivent être retournées.
@@ -65,7 +66,7 @@ Autre exemple : `/([a-z0-9_]+)\.pdf$/` permet de vérifier si la chaîne est bie
 Les groupes permettent aussi de délimiter les suites de caractères qui précèdent certains métacaractères comme `?` ou `*`.   
 Par exemple **pigeon** et **pigeonneau** correspondent à `/^pigeon(neau)?$/`.
 
-Les groupes sont imbriquables :   
+Les groupes sont imbricables :   
 `/[A-Z][a-z]{2} \d{4}/` correspond avec **May 2012**, **Feb 1977**…  
 `/([A-Z][a-z]{2} (\d{4}))/` permet d'extraire à la fois l'ensemble et juste le mois.  
 `/([A-Z][a-z]{2}) (\d{4})/` permet d'extraire le mois et l'année séparément.  
@@ -75,3 +76,11 @@ Par exemple "**chiens**", "**chat**" et "**pigeons**" correspondent à l'express
 
 `\b` est le joker correspondant au caractère espace juste avant le début d'un mot. 
 L'expression `/\b\w+/` permet de sélectionner tous les mots de la chaîne.
+
+# Langages
+
+En PHP : 
+* `preg_match($pattern, $subject, $matches)` retourne 1 si le pattern fourni correspond, 0 s'il ne correspond pas, ou FALSE si une erreur survient. `preg_match()` ne retourne que la première occurence qui correspond (et ses groupes), dans `$matches`.
+* `preg_match_all($pattern, $subject, $matches)` fait la même chose que `preg_match()` mais retourne toutes les occurrences dans `$matches`
+* `preg_replace($pattern, "$1 of $2", $subject)` retourne la chaîne cible après avoir substitué le texte des occurences par un autre.  
+`$1` fait référence au premier groupe de l'expression régulière, `$2` au deuxième… Cela permet par-exemple d'intervertir le texte des groupes, de l'encadrer avec des guillemets droits etc… 
