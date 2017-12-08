@@ -84,3 +84,9 @@ En PHP :
 * `preg_match_all($pattern, $subject, $matches)` fait la même chose que `preg_match()` mais retourne toutes les occurrences dans `$matches`
 * `preg_replace($pattern, "$1 of $2", $subject)` retourne la chaîne cible après avoir substitué le texte des occurences par un autre.  
 `$1` fait référence au premier groupe de l'expression régulière, `$2` au deuxième… Cela permet par-exemple d'intervertir le texte des groupes, de l'encadrer avec des guillemets droits etc… 
+
+# Sources
+
+* https://regexone.com | Tutoriel interactif (Anglais)
+* https://regex101.com | Outil de test des expressions régulières
+* http://leaverou.github.io/regexplained/
