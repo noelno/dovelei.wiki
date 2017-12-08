@@ -1,4 +1,6 @@
-Une expression régulière est encadrée par des barres obliques, à la différence des chaînes de caractère qui sont entre guillemets.
+Une expression régulière est encadrée par des barres obliques, à la différence des chaînes de caractère qui sont entre guillemets.  
+
+Quand l'expression est suivie du fanion `g`, cela indique que la recherche de termes correspondants ne doit pas s'arrêter à la première correspondance : toutes les correspondances doivent être retournées.
 
 `/abc/` contient exactement la suite de caractères "abc"  
 Ex : **abc** d**abc**d d**abc**  
@@ -34,3 +36,8 @@ L'expression `/\d\d\d\d/` vue plus haut peut être raccourcie à `/\d{4}/`.
 (`/\d*/` correspond quand il y a entre 0 et une infinité de chiffres qui se suivent. N'importe quel caractère seul correspondrait, donc inutile.)  
 `/[lo]+/` correspond quand il y a un enchaînement de caractères l et o.  
 Par exemple **o**k, **lol**, tr**ololol** et **olllollololo** correspondent.
+
+Le métacaractère ? indique que le caractère qui le précède est optionnel.  
+Par exemple `/[0-9]+ fichiers? trouvés?/` correspond avec "**1 fichier trouvé**" ou "**54 fichiers trouvés**".  
+
+Comme le point, le point d'interrogation doit être échappé avec une barre oblique inversée pour pouvoir être recherché en tant que point d'interrogation et pas comme caractère optionnel. 
