@@ -62,7 +62,13 @@ Si l'on voulait récupérer la partie du mot "abcdaire" sans le "abc", il faudra
 
 Autre exemple : `/([a-z0-9_]+)\.pdf$/` permet de vérifier si la chaîne est bien un nom de fichier pdf (en alphadécimal, sans accent, sans majuscule, et se termine par .pdf), et retourne en plus le nom de fichier sans extension. Correspond avec **compte_rendu_commission_20170202.pdf** (groupe "compte_rendu_commission_20170202")
 
+Les groupes permettent aussi de délimiter les suites de caractères qui précèdent certains métacaractères comme `?` ou `*`.   
+Par exemple **pigeon** et **pigeonneau** correspondent à `/^pigeon(neau)?$/`.
+
 Les groupes sont imbriquables :   
 `/[A-Z][a-z]{2} \d{4}/` correspond avec **May 2012**, **Feb 1977**…  
 `/([A-Z][a-z]{2} (\d{4}))/` permet d'extraire à la fois l'ensemble et juste le mois.  
 `/([A-Z][a-z]{2}) (\d{4})/` permet d'extraire le mois et l'année séparément.  
+
+La barre verticale permet de lister différents motifs possibles.  
+Par exemple "**chiens**", "**chat**" et "**pigeons**" correspondent à l'expression régulière `/^(chien|chat|pigeon)s?/`.
