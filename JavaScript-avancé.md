@@ -76,7 +76,7 @@ Cet OG est initialisé avec des propriétés de base : `Math`, `String`, `Date`,
 
 ## Objet d'Activation
 
-L'Objet d'Activation (**A0**) est l'objet des variables spécifiques à une fonction. Il est crée lorsque l'on entre dans une fonction (contexte actif). Il contient au moins une propriété, l'Objet des arguments (**ArgO**). 
+L'Objet d'Activation (**A0**) est l'objet des variables spécifiques à une fonction. Il est crée lorsque l'on entre dans une fonction (quand cette fonction devient le contexte actif). Il contient au moins une propriété, l'Objet des arguments (**ArgO**). 
  
 L'ArgO contient trois propriétés : `callee` (équivalent du this), `length` (le nombre d'arguments réellement passés) et [properties-index] (les valeurs des arguments réellement passés).  
 
