@@ -62,7 +62,7 @@ Chaque contexte d'exécution a son propre objet des variables (**VO**) lui perme
 * les déclarations de fonction (**FD**)
 * les paramètres formels (**FP**) de fonction s'il s'agit d'un contexte de fonction
 
-("formels" = définis dans la signature de la fonction, "réels" = ont été initialisés. Il est autorisé d'appeler une fonction en lui communiquant moins de paramètres que ce qui est formellement attendu, les autres paramètres non initialisés auront pour valeur `undefined`)
+("formels" = définis dans la signature de la fonction, "réels" = définis ET initialisés. Il est autorisé d'appeler une fonction en lui communiquant moins de paramètres que ce qui est formellement attendu, les autres paramètres non initialisés auront pour valeur `undefined`)
 
 ## Objet Global
 
