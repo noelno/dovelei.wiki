@@ -115,7 +115,7 @@ Ce qui se passe au moment de l'exécution de l'instruction `numbers(3)` :
    }
 ```
 3. Création (ou surcharge si existant) d'une propriété pour chaque fonction déclarée dans `AO(<number>)`.
-    Les (II)FE (Expressions de Fonctions, comme `k()` dans l'exemple) ne sont pas concernés
+    Les (II)FE (Expressions de Fonctions, comme `k()` dans l'exemple) ne sont pas concernées
 ```
    AO(<numbers>) = {
     i: 3,
