@@ -82,7 +82,7 @@ L'ArgO contient trois propriétés : `callee` (équivalent du this), `length` (l
 
 L'AO d'une fonction a en commun avec son Objet Arguments les paramètres de fonction qui ont bien été initialisés à l'appel de fonction, et uniquement ceux-là.  
 
-À tester : `console.log(mafonction().arguments); debugger;` pour visualiser le contenu de l'`ArgO` de cette fonction.  
+À tester : `console.log(mafonction(); debugger;` pour visualiser le contenu de l'`ArgO` de cette fonction.  
 
 À partir de ES5, le concept de l'AO est remplacé par les _environnements lexicaux_.  
 
