@@ -78,7 +78,7 @@ Cet OG est initialisé avec des propriétés de base : `Math`, `String`, `Date`,
 
 L'Objet d'Activation (**A0**) est l'objet des variables spécifiques à une fonction. Il est crée lorsque l'on entre dans une fonction (quand cette fonction devient le contexte actif). Il contient au moins une propriété, l'Objet des arguments (**ArgO**). 
  
-L'ArgO contient trois propriétés : `callee` (équivalent du this), `length` (le nombre d'arguments réellement passés) et [properties-index] (les valeurs des arguments réellement passés).  
+L'ArgO contient trois propriétés : `callee` (équivalent du this), `length` (le nombre d'arguments réellement passés) et `[properties-index]` (les valeurs des arguments réellement passés).  
 
 L'AO d'une fonction a en commun avec son Objet Arguments les paramètres de fonction qui ont bien été initialisés à l'appel de fonction, et uniquement ceux-là.  
 
@@ -120,8 +120,8 @@ Ce qui se passe au moment de l'exécution de l'instruction `numbers(3)` :
    AO(<numbers>) = {
     i: 3,
     j: undefined,
-	show: référence à la fonction déclarée dans numbers()
-	toString: toString() //une des nombreuses fonctions par défaut. Les autres sont masquées ici par souci de simplification
+    show: référence à la fonction déclarée dans numbers()
+    toString: toString() //une des nombreuses fonctions par défaut. Les autres sont masquées ici par souci de simplification
 	…
    }
 ```
