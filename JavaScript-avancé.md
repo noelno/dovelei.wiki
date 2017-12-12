@@ -1192,3 +1192,20 @@ Les objets qui auront été créés avant le changement de prototype ne seront p
 
 Certaines implémentations JS fournissent la propriété non standard `__proto__` qui permet de modifier directement le prototype d'une instance en lui affectant une valeur.  
 En ES5 `Object.getPrototypeOf` permet de récupérer en lecture la valeur de `[[prototype]]`.
+
+Détruire la fonction construtrice, par exemple en la mettant à `null`, n'empêche pas de pouvoir continuer à construire d'autres objets de même type grâce à la propriété `constructor` que possèdent les instances.
+
+```javascript
+function Character() {}
+Character.prototype.level = 10;
+var player1 = new Character;
+Character = null;
+var player2 = new player1.constructor();
+console.log(player1.level); //10
+console.log(player2.level); //10
+
+delete player1.constructor.prototype.constructor;
+var player3 = new player1.constructor(); 
+console.log(player3.level); //undefined
+console.log(player1.level); //10
+```
