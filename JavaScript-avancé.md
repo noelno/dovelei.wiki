@@ -977,7 +977,7 @@ Les **types primitifs** n'ont ni constructeur ni prototype.
 
 Un **objet** est une collection non ordonnée de paires de clés/valeurs appelées **propriétés** (ou méthodes quand la valeur est une fonction).
 
-En JS les objets sont **dynamiques**, c'est-à-dire que ses propriétés peuvent être modifiées, ajoutées ou supprimées à la volée (durant l'exécution).  
+En JS les objets sont **dynamiques**, c'est-à-dire que leurs propriétés peuvent être modifiées, ajoutées ou supprimées à la volée (durant l'exécution).  
 Certaines propriétés ne peuvent être modifiées ou supprimées car porteuses d'un attribut `read-only` ou `non-configurable`.
 
 En ES5, il est possible de geler un objet, c'est-à-dire empêcher toute création, modification ou suppression de ses propriétés, avec `Object.freeze(monObjet)`. Si c'est juste la création que l'on souhaite empêcher, on peut utiliser `Object.preventExtensions(monObjet)`, et si on ne souhaite limiter que certaines propriétés et pas l'objet entier, on peut utiliser `Object.defineProperty(monObjet,maPropriete,objDescripteur)`
