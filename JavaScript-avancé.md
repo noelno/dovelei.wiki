@@ -467,8 +467,8 @@ function Happy() {
     console.log(this);
     this.halloween = 10;
 }
-var happy = new Happy();
-happy.halloween; // affiche une réference vers l'objet happy et retourne `10`
+var happy = new Happy(); // affiche une réference vers l'objet happy de type Happy
+console.log(happy.halloween); // affiche `10`
 ```
 
 ### Affectation manuelle de this pour les fonctions
