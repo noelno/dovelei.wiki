@@ -991,12 +991,16 @@ Pour certains types primitifs, il existe des objets englobants spéciaux : `Bool
 ```javascript
 var objBool = new Boolean(true);
 var primitiveBool = Boolean(objBool); // pas de new : conversion implicite
-var newObjBool = Object(primBool);
+console.log(objBool); // affiche un objet Boolean
+console.log(primitiveBool); // affiche true
+
+var newObjBool = Object(primitiveBool);
+console.log(newObjBool); // affiche un objet Boolean
 ```
 
 Constructeurs spéciaux préconçus : `Function`, `Array`, `RegExp`, `Date`, `Math`… construisent des objets (type `Object`)
 
-initialiseur d'objet, de tableau, d'expression régulière : `[a => 0,b => 1]`, `{a: 0, b:1}`, `/*/`
+Initialiseurs d'objet, de tableau, d'expression régulière : `[a => 0,b => 1]`, `{a: 0, b:1}`, `/*/`
 
 Dans le cas de l'initialiseur d'expression régulière, en ES3 celui-ci crée une seule instance d'une expression régulière pour tout le script.
 
