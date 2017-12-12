@@ -1188,4 +1188,7 @@ Character.prototype = {
 ```
 Penser à réaffecter `constructor` après avoir changé le prototype, sinon la référence vers le constructeur (via `monObjet.constructor`) sera perdue. Par défaut les propriétés de `O.constructor` sont non-énumérables, mais après réaffectation du prototype elles le sont de nouveau.
 
-Les objets qui auront été créés avant le changement de prototype ne seront pas affectés et garderont le prototype initial. Le seul moyen de modifier le prototype et de répercuter les modifications dans les instances existantes, est de déclarer explicitement un objet qui servira de prototype, et d'assigner la référence de cet objet dans le constructeur. On pourra ensuite modifier l'objet.
+Les objets qui auront été créés avant le changement de prototype ne seront pas affectés et garderont le prototype initial. Le seul moyen de modifier le prototype en répercutant les modifications dans les instances existantes, est de modifier directement les propriétés existantes dans le prototype plutôt que de réaffecter un nouvel objet prototype.
+
+Certaines implémentations JS fournissent la propriété non standard `__proto__` qui permet de modifier directement le prototype d'une instance en lui affectant une valeur.  
+En ES5 `Object.getPrototypeOf` permet de récupérer en lecture la valeur de `[[prototype]]`.
