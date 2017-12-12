@@ -1250,3 +1250,12 @@ Character.prototype = (function () {
     };
 })();
 ```
+
+La méthode interne `[[Get]]` résout le nom de propriété demandé en regardant dans l'ordre dans :
+* les propriétés de l'objet courant
+* les propriétes du prototype de l'objet courant (et retourne `undefined` si le prototype est nul)
+* les propriétes du prototype du prototype de l'objet courant…
+* et récursivement jusqu'à ce que le dernier prototype en bout de chaîne soit nul
+
+Si une propriété n'existe pas, elle vaut `undefined` (et équivaut à `false` après conversion en booléen).  
+On préfèrera utiliser l'opérateur `in` pour tester la présence d'une propriété dans un objet, car `if(window.monObjet)` retourne false même si la propriété est présente si celle-ci vaut `false` ou `0`.
