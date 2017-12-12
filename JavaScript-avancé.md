@@ -503,7 +503,7 @@ function a(){
 a();
 ```
 
-Dans l'exemple ci-dessus, `console.log(i)` affiche bien `2` bien que `i` ne fasse pas partie de son contexte. `[[scope]]` contient dans l'ordre : le VO de b(), le VO de a() et GO.
+Dans l'exemple ci-dessus, `console.log(i)` affiche bien `2` bien que `i` ne fasse pas partie de son contexte. `[[scope]]` contient dans l'ordre : le VO de `b()`, le VO de `a()` et GO.
 
 ```javascript
 var i = 2;
