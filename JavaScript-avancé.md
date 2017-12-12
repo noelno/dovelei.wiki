@@ -492,6 +492,8 @@ Au passage une propriété `[[scope]]` est créée directement dans la fonction,
 
 A la phase d'**activation** de la fonction (à partir du moment où celle-ci est appelée), la fonction se sert de `[[scope]]` pour la résolution de nom / d'identifiant : on regarde dans chacune des VO référencées par `[[scope]]` si une propriété ne porte pas le nom que l'on recherche, en commençant par la VO du sommet de la pile, et en s'arrêtant à la première occurence trouvée.
 
+### Exemple 1
+
 ```javascript
 var i = 2;
 function a(){
@@ -519,6 +521,8 @@ a();
 Le VO de `a()` arrivant avant le GO dans le scope, la valeur de `i` est 3.
 
 Ici la chaîne de portées se compose de l'AO de `b()`, l'AO de `a()` et le GO
+
+### Exemple 2
 
 ```javascript
     var i = 20;
