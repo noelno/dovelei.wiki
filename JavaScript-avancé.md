@@ -1036,7 +1036,7 @@ console.log(name['length']); // affiche '5'
 
 ## Conversions
 
-Les conversions d'un type `Object` à un type primitif se fait à l'aide de la fonction `valueOf` interne à chaque objet. C'est cette fonction qui est appelée lors d'une conversion implicite : `var primitiveBool = Boolean(objBool);`, mais elle peut aussi être appelée explicitement.
+Les conversions d'un type `Object` à un type primitif se font à l'aide de la fonction `valueOf` interne à chaque objet. C'est cette fonction qui est appelée lors d'une conversion implicite : `var primitiveBool = Boolean(objBool);`, mais elle peut aussi être appelée explicitement.
 
 ```javascript
 var number = new Number(7);
