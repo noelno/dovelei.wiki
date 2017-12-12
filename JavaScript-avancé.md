@@ -581,7 +581,7 @@ Le `[[scope]]` du contexte global se limite à GO.
 Le `[[scope]]` de tout code déclaré via eval() est égal au `[[scope]]` du contexte appelant.
 
 ### with et catch
-Comme vu plus haut dans la partie sur la valeur de this, with et catch peuvent ajouter au début de la chaîne de portée un objet with et un objet catch. On peut passer en paramètre de ces structures un objet contenant des propriétés, et c'est parmi ces propriétés que la résolution de nom commencera.
+Comme vu plus haut dans la partie sur la valeur de `this`, `with` et `catch` peuvent ajouter au début de la chaîne de portée un objet `with` et un objet `catch`. On peut passer en paramètre de ces structures un objet contenant des propriétés, et c'est parmi ces propriétés que la résolution de nom commencera.
 
 ```javascript
     var collectibles = { letters: 20, almanacs: 36 };
