@@ -211,9 +211,9 @@ Dans un contexte de fonction, la valeur de `this` dépend de la manière dont ce
 Lorsqu'on assigne un objet à une variable ou une propriété, on lui assigne en fait une réference, autrement dit une valeur de type `Reference`, vers cet objet.
 
 Une valeur de type `Reference` détient les propriétés suivantes :
-* base : le VO auquel appartient la variable ou propriété contenant la véritable valeur (soit GO, soit un AO)
-* propertyName : le nom de la propriété contenant la véritable valeur
-* strict (depuis ES5) : un booléen indiquant si la réference doit être résolue en mode strict
+* `base` : le VO auquel appartient la variable ou propriété contenant la véritable valeur (soit GO, soit un AO)
+* `propertyName` : le nom de la propriété contenant la véritable valeur
+* `strict` (depuis ES5) : un booléen indiquant si la référence doit être résolue en mode strict
 
 ## GetValue et résolution de nom
 
@@ -236,7 +236,7 @@ La valeur de `this` dépend de la forme de l'instruction d'appel :
 Exemple : `a;` `reset();`…
 
 * Cas n°2 : il s'agit d'un accesseur à une propriété d'un objet 
-Exemples : dome.start(); user.cartridge.save()…
+Exemples : `dome.start();` `user.cartridge.save()`…
 
 * Cas n°3 : il ne s'agit de ni l'un ni l'autre : par exemple une expression qui retourne une fonction / un objet…
 
