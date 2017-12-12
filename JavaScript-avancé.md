@@ -1166,3 +1166,15 @@ Pour initialiser un objet à partir d'une fonction, il faut impérativement util
 5. Retourne l'objet créé (explicitement avec `return`, ou `this` par défaut)
 
 ## Prototype
+
+Le prototype d'un objet peut être un objet ou la valeur `null`.  
+La propriété interne `[[Prototype]]` permet d'y accéder indirectement.
+
+```javascript
+Character.prototype = {
+    constructor: Character,
+    hp: 100
+};
+```
+
+Le prototype a une propriété `constructor` qui fait référence à la fonction qui construit l'objet.  
