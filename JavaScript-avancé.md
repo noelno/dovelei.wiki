@@ -539,15 +539,17 @@ Ici la chaîne de portées se compose de l'AO de `b()`, l'AO de `a()` et le GO
 	
 Dans l'exemple précédent, la déclaration `var i = 16` se fait dans le contexte de `a()`. Or c'est dans `b()` que se fait le `console.log(i)`. La chaîne de portées du contexte de `b()` se limite au GO.
 
+### Exemple 3
+
 ```javascript
 var i = 20;
 	
-    function a() {
-        var i = 16;
-        return function(){
-	    console.log(i);//16
-	}
-    };
+function a() {
+    var i = 16;
+    return function(){
+        console.log(i); //16
+    }
+};
 
 var b = a();
 b();
