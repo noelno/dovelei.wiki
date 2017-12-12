@@ -192,6 +192,14 @@ Ajouter des titres aux navigations pour les différencier.
 Tous les éléments interactifs doivent être associés à un nom : nom caché (visually-hidden), aria-label,
 ... Placer le bouton dans la nav, au-dessus de la liste d'items
 Utiliser aria-expanded pour indiquer que le menu est ouvert aux lecteurs d'écran
+Utiliser display:none plutôt que height:0 pour empêcher la navigation tabulaire sur le menu quand il est réduit.
+
+« personne ne veut utiliser votre produit. Les gens veulent juste faire ce qu'ils ont à faire et basta ».
+
+Boutons et liens sur mobile : un par ligne, et suffisamment de marge entre.
+
+Prototype papier : une grande feuille format raisin, pleins de papier prédécoupé représentant les composants, de la patafix, du plastique transparent, des ciseaux et des feutres à tableau blanc
+
 
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
