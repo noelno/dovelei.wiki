@@ -1162,7 +1162,7 @@ Pour initialiser un objet à partir d'une fonction, il faut impérativement util
 1. Création d'un nouvel objet natif `O`
 2. `[[Class]]` de l'objet natif = "Object"
 3. Récupération de la propriété `prototype` de la fonction F, ou à défaut du prototype de `Object`
-4. Appel de `F.[[Call]]` pour affecter `this` et les arguments passés au constructeur
+4. Appel de `Function.[[Call]]` pour affecter `this` et les arguments passés au constructeur
 5. Retourne l'objet créé (explicitement avec `return`, ou `this` par défaut)
 
 ## Prototype
@@ -1186,3 +1186,8 @@ Character.prototype = {
     level: 10
 };
 ```
+Penser à réaffecter `constructor` après avoir changé le prototype, sinon la référence vers le constructeur (via `monObjet.constructor`) sera perdue. Par défaut les propriétés de `O.constructor` sont non-énumérables, mais après réaffectation du prototype elles le sont de nouveau.
+
+Les objets qui auront été créés avant le changement de prototype ne seront pas affectés et garderont le prototype initial. Le seul moyen de modifier le prototype et de répercuter les modifications dans les instances existantes, est de déclarer explicitement un objet qui servira de prototype, et d'assigner la référence de cet objet dans le constructeur. On pourra ensuite modifier l'objet.
+
+//exemple
