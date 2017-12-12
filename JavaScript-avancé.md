@@ -627,7 +627,7 @@ function maFonction(arguments){
 
 Ce type de fonction se déclare soit au niveau programme, soit dans une autre fonction.
 
-```javascript
+```html
 <script>
   //cette fonction est déclarée au niveau programme
   function a(){}
