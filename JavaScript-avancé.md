@@ -1108,6 +1108,7 @@ Object.defineProperty(monObjet, "maPropriete", {
 
 var desc = Object.getOwnPropertyDescriptor(monObjet, "maPropriete");
 console.log(desc.enumerable); // `false`
+console.log(desc.writable); // `true`
 ```
 
 ## Méthodes et propriétés internes
