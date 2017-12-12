@@ -1209,3 +1209,18 @@ var player3 = new player1.constructor();
 console.log(player3.level); //undefined
 console.log(player1.level); //10
 ```
+
+`monObjet instanceof Character` : `instanceof` regarde si le prototype de Character (`Character.prototype`) est présent dans `monObjet.[[prototype]]` grâce à la méthode interne `[[HasInstance]]`.  
+`instanceof` ne permet donc pas de savoir avec certitude par quel constructeur a été construit l'objet, puisque les prototypes peuvent être modifiés après coup avec `__proto__`.
+
+```javascript
+function Animal() {}
+function Mammal() {}
+
+var cat = new Animal;
+cat.__proto__ = Mammal.prototype;
+
+console.log(cat instanceof Animal); //false
+console.log(cat instanceof Mammal); //true
+```
+
