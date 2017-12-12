@@ -1130,7 +1130,7 @@ Un objet est créé à l'aide d'un constructeur.
 Un constructeur est une fonction qui créé et initialise un objet.  
 Créer un objet consiste à lui allouer de la mémoire à l'aide d'une méthode interne `[[Construct]]`.  
 Initialiser un objet consiste à lui attribuer des valeurs à l'aide d'une méthode interne `[[Call]]`, qui va elle-même faire appel au constructeur.  
-L'objet est accessible dans le programme dès sa création, dans le constructeur : c'est `this`.  
+L'objet est accessible dans le programme à partir du début de son initialisation, dans le constructeur : c'est `this`.  
 
 ```js
 function Player() {
