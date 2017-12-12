@@ -1224,3 +1224,29 @@ console.log(cat instanceof Animal); //false
 console.log(cat instanceof Mammal); //true
 ```
 
+Le prototype est particulièrement utile pour mettre en commun des méthodes, des états par défaut et des propriétés partagées entre toutes les instances.
+
+```javascript
+function Character(stat) {
+    this.stat = stat || 100;
+}
+Character.prototype = (function () {
+    var sharedStat = 500;
+    function helper() {
+        console.log('stat partagée : ' + sharedStat);
+    }
+    function attack() {
+        console.log('attaque : ' + this.stat);
+    }
+    function defence() {
+        console.log('défense : ' + this.stat);
+        helper();
+    }
+    // le prototype lui-même.
+    return {
+        constructor: Character,
+        attack: attack,
+        defence: defence
+    };
+})();
+```
