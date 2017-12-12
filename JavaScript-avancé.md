@@ -1143,7 +1143,7 @@ currentGame.player = new Player;
 On a vu précédemment qu'un objet natif est un objet fourni par l'implémentation JS (défini par l'utilisateur dans le code ou apparaîssant dans les spécifications), par opposition à un objet hôte qui lui est fourni par le navigateur.  
 On a aussi vu l'algorithme de création des fonctions : la première étape de la création d'une fonction est la création et l'initialisation d'un objet natif inaccessible dans l'implémentation.  
 
-```javascript
+```
 F = new NativeObject();
 F.[[Class]] = "Function"
 …
@@ -1189,5 +1189,3 @@ Character.prototype = {
 Penser à réaffecter `constructor` après avoir changé le prototype, sinon la référence vers le constructeur (via `monObjet.constructor`) sera perdue. Par défaut les propriétés de `O.constructor` sont non-énumérables, mais après réaffectation du prototype elles le sont de nouveau.
 
 Les objets qui auront été créés avant le changement de prototype ne seront pas affectés et garderont le prototype initial. Le seul moyen de modifier le prototype et de répercuter les modifications dans les instances existantes, est de déclarer explicitement un objet qui servira de prototype, et d'assigner la référence de cet objet dans le constructeur. On pourra ensuite modifier l'objet.
-
-//exemple
