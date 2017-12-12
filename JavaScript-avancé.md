@@ -1157,7 +1157,7 @@ Dans le cas des fonctions hôtes, typeof peut en fonction de l'implémentation n
 
 Pour initialiser un objet à partir d'une fonction, il faut impérativement utiliser le mot-clé `new`. Les parenthèses sont optionnelles quand il n'y a aucun argument à passer.
 
-## Étapes d'initialisation à partir d'une fonction F
+## Création d'une fonction
 
 1. Création d'un nouvel objet natif `O`
 2. `[[Class]]` de l'objet natif = "Object"
@@ -1178,3 +1178,11 @@ Character.prototype = {
 ```
 
 Le prototype a une propriété `constructor` qui fait référence à la fonction qui construit l'objet.  
+Les propriétés `constructor` et `prototype` peuvent être redéfinies après la création de la fonction : 
+
+```javascript
+function Character() {}
+Character.prototype = {
+    level: 10
+};
+```
