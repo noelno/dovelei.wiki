@@ -253,7 +253,7 @@ a();
 
 L'appel de la fonction `a()` est fait sous la forme `a();`. On est donc dans le cas d'un identifiant (cas n°1) qui retourne une réference vers la fonction `a()`. `[[GetValue]]` se déclenche, et remplace cette réference par une vraie valeur, ici de type Function.
 
-La base d'un identifiant correspond au VO où est enregistré la vraie valeur de la référence : ici window puisque nous sommes dans le contexte global (root) du programme, et non à l'intérieur d'une autre fonction.
+La base d'un identifiant correspond au VO où est enregistré la vraie valeur de la référence : ici `window` puisque nous sommes dans le contexte global (root) du programme, et non à l'intérieur d'une autre fonction.
 'a' est l'identifiant de la fonction `a()` dans GO.
 
 Cette réference `aReference` peut donc être représentée de la façon suivante :
@@ -297,7 +297,7 @@ bcReference = {
 }
 ```
 
-La base est `b` puisque `c` est une propriété de `b`. Le propertyName est 'c'.
+La base est `b` puisque `c` est une propriété de `b`. Le `propertyName` est 'c'.
 
 Dans cet exemple, `this `fait réference à `b`.
 
@@ -319,7 +319,7 @@ d();
 </script>
 ```
 
-L'exemple est quasiment le même que le précédent, sauf que l'appel de la fonction `a()` est fait sous la forme `d();`. On se retrouve dans le cas n°1 avec un identifiant. La base de dReference est window puisque c'est dans le contexte global qu'est déclaré `a()`. _On voit bien avec ces deux exemples que pour une même fonction, selon la forme de l'instruction d'appel, `this` peut avoir des valeurs différentes_.
+L'exemple est quasiment le même que le précédent, sauf que l'appel de la fonction `a()` est fait sous la forme `d();`. On se retrouve dans le cas n°1 avec un identifiant. La base de `dReference` est `window` puisque c'est dans le contexte global qu'est déclaré `a()`. _On voit bien avec ces deux exemples que pour une même fonction, selon la forme de l'instruction d'appel, `this` peut avoir des valeurs différentes_.
 
 Cette réference peut être représentée de la façon suivante :
 
