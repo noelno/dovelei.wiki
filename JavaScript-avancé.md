@@ -559,13 +559,13 @@ Dans ce nouvel exemple, la propriété `b` appartient au même contexte que `i =
 
 ## Chaîne des prototypes
 
-Au moment de la résolution des noms, on regarde dans chaque VO de la fonction si celle-ci contient l'identifiant recherché, et si ce n'est pas le cas avant de passer à la VO parente, on regarde si le prototype de la fonction ne contiendrait pas une propriété du même nom (déclarée directement dedans ou héritée de `Function`, ou `Object`). Le prototype n'est pas référencé dans la VO.
+Au moment de la résolution des noms, on regarde dans chaque VO de la fonction si celle-ci contient l'identifiant recherché, et si ce n'est pas le cas avant de passer à la VO parente, on regarde si le prototype de la fonction ne contiendrait pas une propriété du même nom (déclarée directement dedans ou héritée de `Function`, ou `Object`). Le prototype n'est pas référencé comme variable dans la VO.
 
 ```javascript
 function a() {
     alert(b);
 }
-Function.prototype.b = 12; //ou Object.prototype.b
+Object.prototype.b = 12;
 a();//affiche 12
 ```
 
