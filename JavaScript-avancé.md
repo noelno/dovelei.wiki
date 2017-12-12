@@ -1143,10 +1143,26 @@ currentGame.player = new Player;
 On a vu précédemment qu'un objet natif est un objet fourni par l'implémentation JS (défini par l'utilisateur dans le code ou apparaîssant dans les spécifications), par opposition à un objet hôte qui lui est fourni par le navigateur.  
 On a aussi vu l'algorithme de création des fonctions : la première étape de la création d'une fonction est la création et l'initialisation d'un objet natif inaccessible dans l'implémentation.  
 
-```
+```javascript
 F = new NativeObject();
 F.[[Class]] = "Function"
 …
 F.[[Call]] = Référence à la fonction (pas à l'objet natif F)
 F.[[Construct]] = Référence au constructeur général qui gère l'allocation mémoire
 ```
+
+Un objet qui peut être activé par deux parenthèses est une fonction. Une fonction a une propriété `[[Call]]` ainsi qu'une propriété `[[Class]]` qui vaut `"Function"`, et `typeof` retourne "function".
+
+Dans le cas des fonctions hôtes, typeof peut en fonction de l'implémentation ne pas retourner "function" mais "Object". Par exemple sous IE8 `console.log(typeof window.console.log)` retourne `object`.
+
+Pour initialiser un objet à partir d'une fonction, il faut impérativement utiliser le mot-clé `new`. Les parenthèses sont optionnelles quand il n'y a aucun argument à passer.
+
+## Étapes d'initialisation à partir d'une fonction F
+
+1. Création d'un nouvel objet natif `O`
+2. `[[Class]]` de l'objet natif = "Object"
+3. Récupération de la propriété `prototype` de la fonction F, ou à défaut du prototype de `Object`
+4. Appel de `F.[[Call]]` pour affecter `this` et les arguments passés au constructeur
+5. Retourne l'objet créé (explicitement avec `return`, ou `this` par défaut)
+
+## Prototype
