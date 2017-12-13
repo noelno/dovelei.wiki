@@ -218,6 +218,11 @@ Prototype papier : une grande feuille format raisin, pleins de papier prédécou
 </li>
 ```
 
+* liste de definition : indique à l'utilisateur d'un lecteur d'écran qu'il va entendre un ensemble de clés-valeurs. De plus les listes ont un style par défaut (intéressant si la feuille de style ne charge pas pour une raison x ou y)
+* x est lu "iks" par les lecteurs d'écran. × ("fois") est un caractère différent.
+* "Taille" (Size) est moins correct que "Dimension" mais plus utilisé dans l'usage courant et plus clair
+* les étoiles sont en SVG comme vu précédemment. Un texte alternatif serait redondant.
+
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
 https://www.nngroup.com/articles/drop-down-menus-use-sparingly/
