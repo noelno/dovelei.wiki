@@ -233,6 +233,25 @@ Prototype papier : une grande feuille format raisin, pleins de papier prédécou
 * Utiliser le schéma Product (http://schema.org/Product)
 * Utiliser <title>
 
+# Système de tri
+
+<form role="form" class="sorter" method="get">
+    <fieldset>
+        <legend>Sort by</legend>
+        <input type="radio" name="sort-method" id="most-recent" value="most-recent" checked>
+        <label for="most-recent">most recent</label>        
+        <input type="radio" name="sort-method" id="popularity" value="popularity">
+        <label for="popularity">popularity</label>
+        <input type="radio" name="sort-method" id="price-low-high" value="price-low-high">
+        <label for="price-low-high">price (low to high)</label>
+        <input type="radio" name="sort-method" id="price-high-low" value="price-high-low">
+        <label for="price-high-low">price (high to low)</label>
+    </fieldset>
+    <button type="submit">sort</button>
+</form>
+
+* donner le rôle form à un <form> n'est pas redondant, cela permet de rendre le formulaire navigable.
+
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
 https://www.nngroup.com/articles/drop-down-menus-use-sparingly/
