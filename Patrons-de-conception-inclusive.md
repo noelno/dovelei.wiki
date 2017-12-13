@@ -200,6 +200,23 @@ Boutons et liens sur mobile : un par ligne, et suffisamment de marge entre.
 
 Prototype papier : une grande feuille format raisin, pleins de papier prédécoupé représentant les composants, de la patafix, du plastique transparent, des ciseaux et des feutres à tableau blanc
 
+# Liste de produits
+```html
+<li>
+    <h3>
+        Naked Man In Garage Forecourt       
+        <a href="/artist/kenny-mulbarton">by <cite>Kenny Mulbarton</cite></a>
+    </h3>
+    <dl>
+        <dt>Size:</dt>
+        <dd>90cm × 30cm</dd>
+        <dt>Price:</dt>
+        <dd>€35.95</dd>
+        <dt>Rating:</dt>
+        <dd><img src="/images/rating_4_5.svg" alt="">4 out of 5 stars</dd>
+    </dl>
+</li>
+```
 
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
