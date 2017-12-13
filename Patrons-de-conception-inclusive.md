@@ -207,6 +207,7 @@ Prototype papier : une grande feuille format raisin, pleins de papier prédécou
         Naked Man In Garage Forecourt       
         <a href="/artist/kenny-mulbarton">by <cite>Kenny Mulbarton</cite></a>
     </h3>
+    <img src="/images/naked-forecourt-man.jpg" alt="High-contrast black and white image of a naked man nonchalantly leaning against a gas pump." />
     <dl>
         <dt>Size:</dt>
         <dd>90cm × 30cm</dd>
@@ -222,6 +223,8 @@ Prototype papier : une grande feuille format raisin, pleins de papier prédécou
 * x est lu "iks" par les lecteurs d'écran. × ("fois") est un caractère différent.
 * "Taille" (Size) est moins correct que "Dimension" mais plus utilisé dans l'usage courant et plus clair
 * les étoiles sont en SVG comme vu précédemment. Un texte alternatif serait redondant.
+* La vignette principale est l'image canonique du produit. Sur cette image le produit doit être entier, sans altération et élement distrayant. Les versions alternatives (autres couleurs) doivent être présentées de la même façon, sous le même angle.
+* stratégies de réduction de poids de l'image : compression, lazy loading sous la ligne de flottaison, images responsives avec `<picture>`.
 
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
