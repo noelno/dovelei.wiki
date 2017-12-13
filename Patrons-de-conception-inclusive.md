@@ -226,6 +226,11 @@ Prototype papier : une grande feuille format raisin, pleins de papier prédécou
 * La vignette principale est l'image canonique du produit. Sur cette image le produit doit être entier, sans altération et élement distrayant. Les versions alternatives (autres couleurs) doivent être présentées de la même façon, sous le même angle.
 * stratégies de réduction de poids de l'image : compression, lazy loading sous la ligne de flottaison, images responsives avec `<picture>`.
 
+* Des styles distincts pour les liens normaux, pour les liens d'appel à l'action et pour les vrais boutons. Conserver un lien graphique, par exemple du bleu, pour indiquer que les trois sont cliquables.
+* Ne pas rajouter cursor:pointer sur les boutons (réservé aux liens)
+* Éviter les liens niveau bloc (risque de mistap sur écran tactile)
+* L'objectif n'est pas de cocher toutes les cases des pré-requis du WCAG mais de faire en sorte que l'utilisateur puisse faire ce qu'il a à faire (utilisabilité)
+
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
 https://www.nngroup.com/articles/drop-down-menus-use-sparingly/
