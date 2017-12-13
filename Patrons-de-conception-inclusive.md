@@ -230,6 +230,8 @@ Prototype papier : une grande feuille format raisin, pleins de papier prédécou
 * Ne pas rajouter cursor:pointer sur les boutons (réservé aux liens)
 * Éviter les liens niveau bloc (risque de mistap sur écran tactile)
 * L'objectif n'est pas de cocher toutes les cases des pré-requis du WCAG mais de faire en sorte que l'utilisateur puisse faire ce qu'il a à faire (utilisabilité)
+* Utiliser le schéma Product (http://schema.org/Product)
+* Utiliser <title>
 
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
