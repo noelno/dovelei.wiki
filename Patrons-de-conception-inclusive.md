@@ -255,7 +255,8 @@ Prototype papier : une grande feuille format raisin, pleins de papier prédécou
 Anti-patterns :
 * dropdown menu. Préférer les tables de matières ouvertes (ex: Wikipédia)
 https://www.nngroup.com/articles/drop-down-menus-use-sparingly/
-* carousel (contenu texte).
+* carousel (contenu texte)
+* infinite scrolling. Souvent mal implémenté.
 
 ```html
 <form role="form" class="sorter" method="get">
