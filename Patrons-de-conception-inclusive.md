@@ -258,6 +258,7 @@ https://www.nngroup.com/articles/drop-down-menus-use-sparingly/
 * carousel (contenu texte)
 * infinite scrolling. Souvent mal implémenté.
 * boutons désactivés. Les laisser activés et montrer un message d'erreur.
+* captcha
 
 ```html
 <form role="form" class="sorter" method="get">
