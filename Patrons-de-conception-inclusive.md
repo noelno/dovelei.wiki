@@ -257,7 +257,7 @@ Anti-patterns :
 https://www.nngroup.com/articles/drop-down-menus-use-sparingly/
 * carousel (contenu texte).
 
-``html
+```html
 <form role="form" class="sorter" method="get">
     <fieldset>
         <legend>Sort by</legend>
