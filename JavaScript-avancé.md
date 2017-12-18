@@ -1260,3 +1260,39 @@ La méthode interne `[[Get]]` résout le nom de propriété demandé en regardan
 
 Si une propriété n'existe pas, elle vaut `undefined` (et équivaut à `false` après conversion en booléen).  
 On préfèrera utiliser l'opérateur `in` pour tester la présence d'une propriété dans un objet, car `if(window.monObjet)` retourne false même si la propriété est présente si celle-ci vaut `false` ou `0`.
+
+# Méthode [[Put]]
+
+Modifie la propriété de l'objet…
+ ou s'il n'a pas le droit (propriété en lecture seule, la méthode interne monObjet.[[canPut]] retourne false), ne fait rien en ES3, ou lève une erreur TypeError en mode strict…
+ ou si elle n'existe pas, la crée en la laissant modifiable, énumérable, accessible et supprimable.
+ 
+Ce qui implique qu'une propriété héritée dans le prototype n'est pas supprimée quand une affectation est faite directement dans l'objet mais juste masquée.
+Les propriétés héritée en prototype en lecture seule ne peuvent pas être surchargées.
+
+var luxendarc = new String("Abc");
+console.log(luxendarc.length); // `3`, la longeur de `abc`
+// essayons de la masquer
+luxendarc.length = 5;
+console.log(luxendarc.length) // toujours `3`
+
+
+# toObject()
+
+Lorsque l'on tente d'appeler les méthodes [[Get]] et [[Put]] sur des primitives, la méthode toObject() convertit juste le temps de l'instruction la primitive en objet
+
+var level = 10; // valeur primitive
+console.log(level.toString()); // `"10"`
+
+toString opère en fait sur un nouvel objet équivalent à new Number(level), et cet objet est supprimé juste après l'exécution du toString() (toString est hérité du prototype de Number). Ce qui explique pourquoi créer une nouvelle propriété sur cette primitive n'a aucun effet :
+
+var level = 10; // valeur primitive
+level.test = "test";
+console.log(level.test); // affiche undefined
+
+1..toString() équivaut à faire 1.0.toString(), ou new Number(1.0).toString(). (et affiche "1")
+La syntaxe 1.toString() n'est pas autorisée car il y a une ambiguité sur le rôle du point : point décimal ou point d'appel d'une propriété ?
+Par contre (1).toString() ne laisse pas de place au doute et est autorisé, tout comme 
+1 .toString(), 1['toString'](); …
+
+# Chaîne de prototype
