@@ -1137,7 +1137,8 @@ function Player() {
     this.level = 10;
     return this;
 }
-currentGame.player = new Player;
+var player = new Player;
+console.log(player) // affiche {level: 10}
 ```
 
 On a vu précédemment qu'un objet natif est un objet fourni par l'implémentation JS (défini par l'utilisateur dans le code ou apparaîssant dans les spécifications), par opposition à un objet hôte qui lui est fourni par le navigateur.  
