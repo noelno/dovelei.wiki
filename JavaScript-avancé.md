@@ -1334,3 +1334,12 @@ class Humanoid extends Monster {
 var goblin = new Humanoid('Goblin');
 console.log(goblin.getName()); // `"Goblin Archer"`
 ```
+
+# Stratégie d'évaluation.
+
+Mode de passage des valeurs en paramètre d'une fonction.
+ 
+Souvent simplifiée comme étant « par valeur quand celle-ci est primitive, ou par référence quand celle-ci est un objet », en réalité les objets sont passés par partage, c'est à dire qu'une copie de référence est communiquée. Les propriétés de cet objet sont mutables (les modifications se répercutent à l'extérieur de la fonction), mais changer directement la valeur de l'objet lui-même n'a pas d'effet sur la valeur en dehors de la fonction puisqu'il s'agit d'une référence.
+
+var a = {test: "Test";}
+a = b; // simple affectation où il y a deux objets différents, mais avec une valeur identique (la copie d'adresse).
