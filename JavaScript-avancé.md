@@ -1296,3 +1296,41 @@ Par contre (1).toString() ne laisse pas de place au doute et est autorisé, tout
 1 .toString(), 1['toString'](); …
 
 # Chaîne de prototype
+
+Enchaîner les prototypes
+
+```
+    Object.create ||
+    Object.create = function (parent, properties) {
+        function F() {}
+        F.prototype = parent;
+        var child = new F;
+        for (var k in properties) {
+            child[k] = properties[k].value;
+        }
+        return child;
+    }
+    var monster = { attack: 10 };
+    var goblin = Object.create(monster, { defence: { value: 20 } });
+    console.log(goblin.attack, goblin.attack); // `10`, `20`
+```
+	
+En ES6 : 
+
+```
+class Monster {
+    constructor(name) {
+       this._name = name;
+    }
+    getName() {
+        return this._name;
+    }
+}
+class Humanoid extends Monster {
+    getName() {
+        return super.getName() + ' Archer';
+    }
+}
+var goblin = new Humanoid('Goblin');
+console.log(goblin.getName()); // `"Goblin Archer"`
+```
