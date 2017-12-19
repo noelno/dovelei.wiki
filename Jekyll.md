@@ -2,9 +2,12 @@
 
 ## Jekyll, pourquoi ?
 
-Intérêt : temps de chargement imbattable, simple pour un dev
+### Intérêt
 
-Limites :  
+Temps de chargement imbattable, simple pour un dev
+
+### Limites  
+
 * peu de code tiers existant (thèmes et plugins)
 * pas en PHP donc :
   * mise en oeuvre plus complexe que de simplement acheter un mutualisé OVH
