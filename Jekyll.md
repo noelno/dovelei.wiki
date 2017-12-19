@@ -86,6 +86,8 @@ layout: default
 Un layout peut hériter d’un autre layout 
 
 `_layouts/post.html` :
+
+```
 ---
 layout: default
 ---
@@ -93,22 +95,27 @@ layout: default
 <p>{{ page.date | date: '%B %d, %Y' }}</p>
 
 {{ content }}
+```
 
 Le layout post s’imbrique dans le layout default.
 
 
-Variables - un peu comme sur Angular :
+# Variables
+Un peu comme sur AngularJS :
 
 * déclarer sa variable personnalisée dans le front matter : 
+
+```
 ---
 layout: default
 titre: Bonjour le monde !
 ---
+```
 
 Ces valeurs sont stockées par défaut dans la variable page.
 * l’afficher dans le corps de la page avec la syntaxe entre double parenthèses : {{ page.titre }}
 * pour les objets, ils sont déclarés sous forme de liste, avec un tiret pour chaque propriété de l’objet
-
+```
 testimonials:
   - message: We use Justice Law in all our endeavours. They offer an unparalleled service when it comes to running a business.
     image: "/images/joice.jpeg"
@@ -119,12 +126,13 @@ testimonials:
   - message: Justice Law were everything we could have hoped for when buying our first home. Highly recommended to all.
     image: "/images/gibblesto.jpeg"
     name: D. and G. Gibbleston
+```
 
+# Structures
 
-Structures
+`for` : on peut itérer sur l’objet avec un `for…in`
 
-for : on peut itérer sur l’objet avec un for…in
-
+```
   {% for testimonial in page.testimonials %}
     <blockquote class="testimonial">
       <p class="testimonial-message">{{ testimonial.message }}</p>
@@ -133,17 +141,19 @@ for : on peut itérer sur l’objet avec un for…in
       </p>
     </blockquote>
   {% endfor %} 
+```
 
-
-Posts
+# Posts
 
 Pour publier un nouveau post, il faut :
 * l’écrire au format souhaité (par exemple markdown) 
-* lui donner un titre au format AAAA-MM-JJ-mon-titre.md (si la date > aujourd’hui, le post ne s’affiche pas)
+* lui donner un titre au format `AAAA-MM-JJ-mon-titre.md` (si la date > aujourd’hui, le post ne s’affiche pas)
 * définir dans son front matter le layout associé, la catégorie et toutes les métadonnées utiles
-* le mettre dans le sous-répertoire _posts
+* le mettre dans le sous-répertoire `_posts`
 
-Tous les posts sont automatiquement mémorisés dans la variable globale site.posts. Il est possible d’itérer dessus pour afficher la liste des posts :
+Tous les posts sont automatiquement mémorisés dans la variable globale `site.posts`. Il est possible d’itérer dessus pour afficher la liste des posts : 
+
+```
 <ul>
   {% for post in site.posts %}
     <li>
@@ -151,19 +161,23 @@ Tous les posts sont automatiquement mémorisés dans la variable globale site.po
     </li>
   {% endfor %}
 </ul>
+```
 
+# Collections
 
-Collections - comme les custom posts type de Wordpress
+Comme les custom posts type de Wordpress
 
-Créer le fichier _config.yml à la racine du site, et y ajouter la config suivante :
+Créer le fichier `_config.yml` à la racine du site, et y ajouter la config suivante :
 
+```
 collections:
   staff_members:
     output: false
+```
 
-(staff_members étant à remplacer par le nom de la collection)
-Interrompre jekyll serve (ctrl + c) et le relancer pour que le fichier _config.yml soit pris en compte.
+(`staff_members` étant à remplacer par le nom de la collection)
+Interrompre `jekyll serve` (ctrl + c) et le relancer pour que le fichier `_config.yml` soit pris en compte.
 
-## Source
+# Source
 
 https://www.smashingmagazine.com/2017/04/jekyll-wordpress-developers/
