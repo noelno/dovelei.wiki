@@ -299,6 +299,10 @@ console.log(
 );
 ```
 
+# Domaines et jobs
+
+Tout code est associé à un domaine. Ce dernier fournit un environnement lexical au code.
+Il y a deux files de jobs : celle des scripts et modules, et celle des promesses / async. Lors de l'initialisation du programme, ce programme est placé dans la file des scripts. Il est ensuite associé à un domaine, un contexte d'exécution et poussé en haut de la pile du contexte d'exécution. Une fois que le programme a terminé son exécution et que la pile de contexte est vide, les jobs en attente dans leur file sont exécutés l'un après l'autre (boucle des événements)
 
 # Sources 
 http://dmitrysoshnikov.com/ecmascript/javascript-the-core-2nd-edition/
