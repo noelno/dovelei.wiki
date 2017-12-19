@@ -100,7 +100,7 @@ layout: default
 Le layout post s’imbrique dans le layout default.
 
 
-# Variables
+## Variables
 Un peu comme sur AngularJS :
 
 * déclarer sa variable personnalisée dans le front matter : 
@@ -128,7 +128,7 @@ testimonials:
     name: D. and G. Gibbleston
 ```
 
-# Structures
+## Structures
 
 `for` : on peut itérer sur l’objet avec un `for…in`
 
@@ -143,7 +143,7 @@ testimonials:
   {% endfor %} 
 ```
 
-# Posts
+## Posts
 
 Pour publier un nouveau post, il faut :
 * l’écrire au format souhaité (par exemple markdown) 
@@ -163,7 +163,7 @@ Tous les posts sont automatiquement mémorisés dans la variable globale `site.p
 </ul>
 ```
 
-# Collections
+## Collections
 
 Comme les custom posts type de Wordpress
 
