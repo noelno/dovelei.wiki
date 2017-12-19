@@ -32,11 +32,15 @@ Redémarrer le Terminal, et installer Jekyll
 ## Pour Windows
 Pré-requis : RubyInstaller
 
+# Configuration
+
+## Serveur
+
 Créer le dossier de travail et se rendre à son emplacement, puis lancer le serveur de Jekyll
 
      $ jekyll serve
 
-# Pages
+## Pages
 
 Créer une page `index.html` commençant par deux fois trois tirets.
 
@@ -49,29 +53,36 @@ Créer une page `index.html` commençant par deux fois trois tirets.
 …
 ```
 
+## Inclusion
 
-Fonctionnalités disponibles :
+Fonctionne comme en PHP natif
 
-Include - fonctionne comme en PHP natif
+* placer le(s) fichier(s) à inclure dans un nouveau sous-dossier `_includes`
+* les rattacher à la page courante avec la syntaxe `{% include mon_fichier_a_inclure.html %}`
+* ajouter un front matter en début du fichier qui inclut : 
 
-* placer le(s) fichier(s) à inclure dans un nouveau sous-dossier _includes
-* les rattacher à la page courante avec la syntaxe {% include mon_fichier_a_inclure.html %}
-* ajouter un front matter en début du fichier qui inclue :
+```
 ---
 ---
+``` 
 
+## Templates
 
-Template files - pour ne pas avoir à utiliser include sur toutes les pages. Comme les templates files Wordpress.
+Pour ne pas avoir à utiliser `include` sur toutes les pages. Comme les templates files Wordpress.
 
 * placer le(s) template(s) dans un nouveau sous-dossier _layouts
 * spécifier {{ content }} dans la zone de contenu du template
 * les rattacher à la page courante avec le front matter :
+
+```
 ---
 layout: default
 ---
+```
 
 Un layout peut hériter d’un autre layout 
-_layouts/post.html :
+
+`_layouts/post.html` :
 ---
 layout: default
 ---
