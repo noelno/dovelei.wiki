@@ -38,9 +38,9 @@ Créer le dossier de travail et se rendre à son emplacement, puis lancer le ser
 
 # Pages
 
-Créer une page index.html commençant par deux fois trois tirets
+Créer une page `index.html` commençant par deux fois trois tirets.
 
-index.html :
+`index.html` :
 
 ```
 ---
