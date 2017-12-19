@@ -1,35 +1,53 @@
-Pour MacOS
-Pré-requis : Homebrew + Xcode developer
+# Jekyll ?
 
-Pourquoi Jekyll ? 
-* pour des sites avec beaucoup de contenu et peu de fonctionnalités
-* pour des sites e-commerce out-of-the-box
+## Jekyll, pourquoi ?
 
 Intérêt : temps de chargement imbattable, simple pour un dev
-Limites : 
+
+Limites :  
 * peu de code tiers existant (thèmes et plugins)
 * pas en PHP donc :
   * mise en oeuvre plus complexe que de simplement acheter un mutualisé OVH
   * oblige à externaliser la plupart des fonctionnalités nécessitant la récupération de données utilisateur (formulaires : commentaires, formulaires de contact…) ce qui crée des dépendances à de multiples services
 
 
+## Jekyll, pour quoi ?
+
+* pour des sites avec beaucoup de contenu et peu de fonctionnalités
+* pour des sites e-commerce out-of-the-box
+
+# Installation
+
+## Pour MacOS
+Pré-requis : Homebrew + Xcode developer
+
 Installer ruby (utiliser la version ruby pré-installée affiche des erreurs de permission)
-$ brew install ruby
+
+     $ brew install ruby
 
 Redémarrer le Terminal, et installer Jekyll
-$ gem install jekyll
+
+     $ gem install jekyll
+
+## Pour Windows
+Pré-requis : RubyInstaller
 
 Créer le dossier de travail et se rendre à son emplacement, puis lancer le serveur de Jekyll
-$ jekyll serve
+
+     $ jekyll serve
+
+# Pages
 
 Créer une page index.html commençant par deux fois trois tirets
 
 index.html :
 
+```
 ---
 ---
 <!DOCTYPE html>
 …
+```
 
 
 Fonctionnalités disponibles :
