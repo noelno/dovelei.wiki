@@ -21,7 +21,7 @@ Le prototype d'un objet peut être modifié à la volée : `Object.setPrototypeO
 # Classe
 
 Lorsque plusieurs objets partagent le même état initial et les mêmes comportement, on dit qu'ils appartiennent à la même classification.  
-Une classe est une configuration définissant l'état initial et le comportement de ses objets.  
+Une **classe** est une configuration définissant l'état initial et le comportement de ses instances.  
 
 Le moyen le plus simple de mettre en place l'héritage en JS est de créer un objet qui servira de prototype à plusieurs autres, et de l'affecter à la propriété __proto__ des héritiers.
 
