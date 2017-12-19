@@ -70,8 +70,8 @@ Fonctionne comme en PHP natif
 
 Pour ne pas avoir à utiliser `include` sur toutes les pages. Comme les templates files Wordpress.
 
-* placer le(s) template(s) dans un nouveau sous-dossier _layouts
-* spécifier {{ content }} dans la zone de contenu du template
+* placer le(s) template(s) dans un nouveau sous-dossier `_layouts`
+* spécifier `{{ content }}` dans la zone de contenu du template
 * les rattacher à la page courante avec le front matter :
 
 ```
