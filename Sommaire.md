@@ -1,14 +1,3 @@
-Dovelei.
-
-# Conception
-# Recherche
-# Contenu
-# Développement
-# Configuration
-# Non technique
-
-
-
 # Conception
 
 ## Conception centrée sur l'utilisateur (recherche utilisateur, tests utilisateur)
@@ -74,3 +63,6 @@ Dovelei.
 ## Intégration Continue (Jenkins,Gitlab)
 ## Mesure d'audience (Kibana, Piwik)
 ## Monitoring (Slack)
+
+
+# Non technique
