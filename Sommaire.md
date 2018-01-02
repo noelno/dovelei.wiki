@@ -63,6 +63,7 @@
 ## Intégration Continue (Jenkins,Gitlab)
 ## Mesure d'audience (Kibana, Piwik)
 ## Monitoring (Slack)
+## Application mobile (certificats)
 
 
 # Non technique
