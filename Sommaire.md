@@ -1,7 +1,8 @@
 # Conception
 
-* Conception centrée sur l'utilisateur (recherche utilisateur, tests utilisateur)
 * [[Protection de la vie privée dès la conception]]
+* Conception centrée sur l'utilisateur (recherche utilisateur, tests utilisateur)
+* Conception centrée sur le client
 * Conception inclusive (accessibilité)
 * Conception adaptative
 * Conception mobile-first
