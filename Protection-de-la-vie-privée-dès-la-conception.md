@@ -24,9 +24,9 @@ Pour un site peu sensible où les utilisateurs ne renseignent aucune donnée per
 
 Pour les sites où des données plus sensibles sont récupérées, non seulement ces informations peuvent aussi être revendues, mais les conséquences peuvent être encore plus dramatiques si la base de données d'un site est compromise [[7]](https://wiki.laquadrature.net/PrivacyNightmare(fr)) [[8]](https://haveibeenpwned.com/).
 
-Le premier risque est le vol de mot de passe. Un gros pourcentage d'utilisateurs utilisant le même mot de passe pour différents services, les pirates peuvent ensuite accéder à d'autres comptes de l'utilisateur, par exemple à la messagerie ou au compte Paypal.
+Le premier risque est le vol de mot de passe. Un gros pourcentage d'utilisateurs utilisant le même mot de passe pour différents services, les pirates peuvent ensuite accéder à d'autres comptes de l'utilisateur, par exemple à la messagerie ou au compte Paypal [[9]](https://www.troyhunt.com/password-reuse-credential-stuffing-and-another-1-billion-records-in-have-i-been-pwned/).
 
-Le second risque est la révélation publique des orientations, préferences, pratiques et/ou opinions de l'utilisateur qui une fois connues peuvent avoir des conséquences sur sa vie personnelle ou professionnelle : licenciement, renvoi d'un établissement scolaire, chantage, harcèlement, condamnation pénale, suicide… Internet n'oublie jamais et personne n'a « rien à cacher » [[9]](https://www.theguardian.com/technology/2016/feb/28/what-happened-after-ashley-madison-was-hacked) [[10]](http://jenairienacacher.fr/).
+Le second risque est la révélation publique des orientations, préferences, pratiques et/ou opinions de l'utilisateur qui une fois connues peuvent avoir des conséquences sur sa vie personnelle ou professionnelle : licenciement, renvoi d'un établissement scolaire, chantage, harcèlement, condamnation pénale, suicide… Internet n'oublie jamais et personne n'a « rien à cacher » [[10]](https://www.theguardian.com/technology/2016/feb/28/what-happened-after-ashley-madison-was-hacked) [[11]](http://jenairienacacher.fr/).
 
 Dans le cadre du règlement européen sur la protection des données personnelles, les administrateurs de sites internet destinés à un public français ont un certain nombre d'obligations légales : 
 
@@ -38,7 +38,7 @@ Dans le cadre du règlement européen sur la protection des données personnelle
 * veiller à la sécurité des systèmes d'information (HTTPS, bases de données, emails…)
 * assurer la confidentialité des données
 
-Ne pas respecter ces impératifs coûte 1 500€ à la première infraction, 3 000€ aux suivantes. [[11]](https://www.service-public.fr/professionnels-entreprises/vosdroits/F24270)
+Ne pas respecter ces impératifs coûte 1 500€ à la première infraction, 3 000€ aux suivantes. [[12]](https://www.service-public.fr/professionnels-entreprises/vosdroits/F24270)
 
 
 # Comment ?
@@ -49,8 +49,8 @@ Ne pas respecter ces impératifs coûte 1 500€ à la première infraction, 3 0
 
 Le chef de projet web doit aborder les problématiques de la conception centrée sur la vie privée des utilisateurs et ce dès le début du projet (par exemple à la revue de lancement). Un bref résumé de ce qui a été dit dans la partie précédente devrait suffire. Le site de la CNIL fournit aussi de bons briefs en fonction du type de client : 
 
-* https://www.cnil.fr/fr/RGPD-quel-impact-pour-les-collectivites-territoriales (applicable au secteur non-marchand) [[12]](https://www.cnil.fr/fr/RGPD-quel-impact-pour-les-collectivites-territoriales)
-* https://www.cnil.fr/fr/reglement-europeen-sur-la-protection-des-donnees-ce-qui-change-pour-les-professionnels (applicable au secteur marchand) [[13]](https://www.cnil.fr/fr/reglement-europeen-sur-la-protection-des-donnees-ce-qui-change-pour-les-professionnels)
+* https://www.cnil.fr/fr/RGPD-quel-impact-pour-les-collectivites-territoriales (applicable au secteur non-marchand) [[13]](https://www.cnil.fr/fr/RGPD-quel-impact-pour-les-collectivites-territoriales)
+* https://www.cnil.fr/fr/reglement-europeen-sur-la-protection-des-donnees-ce-qui-change-pour-les-professionnels (applicable au secteur marchand) [[14]](https://www.cnil.fr/fr/reglement-europeen-sur-la-protection-des-donnees-ce-qui-change-pour-les-professionnels)
 
 Sensibiliser le client à cette problématique dès le début du projet est essentiel pour que celui-ci la prenne au sérieux, et oppose moins de résistance à recueillir le strict minimum de données personnelles et à utiliser moins de widgets espions.
 
@@ -61,7 +61,7 @@ Toujours en début de projet le client formule sa demande, en décrivant notamme
 
 Si le client demande expréssement de mettre en place des fonctionnalités de Google, Microsoft ou d'un autre géant du web, par exemple une carte Google Maps ou une vidéo intégrée YouTube, il est de la responsabilité du chef de projet de l'orienter immédiatement vers une alternative plus soucieuse de la vie privée de ses utilisateurs, par exemple un lien plutôt qu'une intégration directe, un lien vers OpenStreetMaps… 
 
-Framasoft propose de nombreuses alternatives aux fonctionnalités Google : https://degooglisons-internet.org [[14]](https://degooglisons-internet.org) et https://framalibre.org/ [[15]](https://framalibre.org/)
+Framasoft propose de nombreuses alternatives aux fonctionnalités Google : https://degooglisons-internet.org [[15]](https://degooglisons-internet.org) et https://framalibre.org/ [[16]](https://framalibre.org/)
 
 
 ### Connaître la finalité de la demande
@@ -70,7 +70,7 @@ Souvent les clients ont tendance à définir eux-mêmes une solution à un ou pl
 
 Lorsque le client demande une fonctionnalité, il faut lui demander quelle est la finalité de cette demande. Si le but de tel formulaire est de récupérer les informations de contact de cette personne afin de pouvoir la contacter en cas d'urgence, il sera plus facile d'amener le client à se demander si stocker d'autres informations comme l' adresse personnelle de l'utilisateur est pertinent. 
 
-« N'archiver que les données nécessaires » fait partie des obligations de la loi sur les données personnelles, et le délégué à la protection des données doit pouvoir en justifier à la CNIL. [[16]](https://www.cnil.fr/fr/verifier-la-pertinence-des-donnees)
+« N'archiver que les données nécessaires » fait partie des obligations de la loi sur les données personnelles, et le délégué à la protection des données doit pouvoir en justifier à la CNIL. [[17]](https://www.cnil.fr/fr/verifier-la-pertinence-des-donnees)
 
 
 ### Auditer le système d'information existant
@@ -80,7 +80,7 @@ Où va l'information recueillie ? Si elle part par mail, va t-elle être transmi
 Si l'information doit être exportée et traitée dans un tableur, va t-elle l'être dans Google Spreadsheet (et récupérée par Google une fois de plus ?), ou sur Microsoft Excel ? 
 Les documents et pièces justificatives des utilisateurs sont t-il stockés sur un système de cloud comme OneDrive, Google Drive, Dropbox ?
 
-Il faut procéder à un audit des logiciels par lesquels transiteront les données et proposer des solutions sécurisées. privacytools.io en offre une bonne liste [[17]](https://www.privacytools.id/) [[18]](https://www.reddit.com/r/privacytoolsIO/), et Framasoft propose des logiciels libres sur Framalibre.org [[15]](https://framalibre.org/). Cet audit pourra avoir lieu lors de la phase de recherche utilisateur, au moment de l'analyse organisationnelle.
+Il faut procéder à un audit des logiciels par lesquels transiteront les données et proposer des solutions sécurisées. privacytools.io en offre une bonne liste [[18]](https://www.privacytools.id/) [[19]](https://www.reddit.com/r/privacytoolsIO/), et Framasoft propose des logiciels libres sur Framalibre.org [[16]](https://framalibre.org/). Cet audit pourra avoir lieu lors de la phase de recherche utilisateur, au moment de l'analyse organisationnelle.
 
 
 ### Définir un responsable
@@ -134,7 +134,7 @@ Les utilisateurs ne se rendent pas forcément compte de l'ampleur de la surveill
 
 * des messages informatifs au niveau du formulaire d'inscription : information sur le droit d'accès, modification, rectification et suppression des informations personnelles
 
-* d'autres systèmes d'authentification qu'identifiant + mot de passe complexe : code à usage unique ou lien avec token unique envoyé directement à l'utilisateur, appairage avec un appareil spécifique, systèmes biométriques (reconnaissance vocale, faciale, des pupilles, empreintes digitales)… [[19]](https://www.smashingmagazine.com/2016/06/the-current-state-of-authentication-we-have-a-password-problem/) [[20]](https://youtu.be/DD-8WjC79yQ?t=39m17s)
+* d'autres systèmes d'authentification qu'identifiant + mot de passe complexe : code à usage unique ou lien avec token unique envoyé directement à l'utilisateur, appairage avec un appareil spécifique, systèmes biométriques (reconnaissance vocale, faciale, des pupilles, empreintes digitales)… [[20]](https://www.smashingmagazine.com/2016/06/the-current-state-of-authentication-we-have-a-password-problem/) [[21]](https://youtu.be/DD-8WjC79yQ?t=39m17s)
 
 * une page récapitulative de toutes les mesures prises pour protéger la vie privée des utilisateurs du site (page « Vie privée »)
 
@@ -165,14 +165,14 @@ En réalité aucune de ces fonctionnalités n'est gratuite, on paie avec les don
 
 Plutôt que d'utiliser allègrement ces services qui certes nous facilitent bien la vie en tant que développeur mais nous posent un sérieux problème éthique, il serait plus judicieux d'auto-héberger ses propres solutions : héberger ses assets et vidéos plutôt que de passer par un CDN ou par Google Fonts, utiliser Piwik plutôt que Google Analytics, ElasticSearch plutôt que Google GSE, OwnCloud plutôt que Dropbox…
 
-On a déjà évoqué plus haut les alternatives à Google de Framasoft [[14]](https://degooglisons-internet.org). Thibault Jouannic propose d'autres alternatives dans son transcript de « Désintoxication au web sous surveillance » [[2]](https://www.miximum.fr/blog/conf-pw-2017/), par exemple Kibana et Logstash comme outil de mesure d'audience. 
+On a déjà évoqué plus haut les alternatives à Google de Framasoft [[15]](https://degooglisons-internet.org). Thibault Jouannic propose d'autres alternatives dans son transcript de « Désintoxication au web sous surveillance » [[2]](https://www.miximum.fr/blog/conf-pw-2017/), par exemple Kibana et Logstash comme outil de mesure d'audience. 
 
 
 ### Respecter le choix des utilisateurs 
 
-Une des règles les plus importantes de la protection de la vie privée dès la conception est de ne rien faire sans le consentement express de l'utilisateur. Concrètement le tracking devrait être désactivé par défaut, et activé uniquement si l'utilisateur clique sur « J'accepte ». [[21]](https://www.cnil.fr/fr/site-web-cookies-et-autres-traceurs) De plus en plus de sites contournent cette contrainte avec une règle d'accord tacite (si l'utilisateur continue à naviguer sur le site c'est qu'il est d'accord pour être tracé), ce qui en plus de ne pas être très éthique, est plus ou moins légal.
+Une des règles les plus importantes de la protection de la vie privée dès la conception est de ne rien faire sans le consentement express de l'utilisateur. Concrètement le tracking devrait être désactivé par défaut, et activé uniquement si l'utilisateur clique sur « J'accepte ». [[22]](https://www.cnil.fr/fr/site-web-cookies-et-autres-traceurs) De plus en plus de sites contournent cette contrainte avec une règle d'accord tacite (si l'utilisateur continue à naviguer sur le site c'est qu'il est d'accord pour être tracé), ce qui en plus de ne pas être très éthique, est plus ou moins légal.
 
-Dans les navigateurs modernes il est possible d'activer ou non l'option « Do Not Track », qui indique que l'utilisateur ne souhaite pas être suivi par des logiciels espions. La propriété JavaScript `navigator.doNotTrack` vaut 1 si cette option est activée, et les requêtes client contiennent une entête "DNT" valant 1. [[22]](https://davidwalsh.name/detect-track-javascript) 
+Dans les navigateurs modernes il est possible d'activer ou non l'option « Do Not Track », qui indique que l'utilisateur ne souhaite pas être suivi par des logiciels espions. La propriété JavaScript `navigator.doNotTrack` vaut 1 si cette option est activée, et les requêtes client contiennent une entête "DNT" valant 1. [[23]](https://davidwalsh.name/detect-track-javascript) 
 
 Si le client a insisté pour installer Google Analytics ou un autre widget espion, ou même qu'il a clairement fait comprendre qu'il se moquait éperdument des questions de vie privée, la moindre des choses est de laisser désactivés les widgets espions quand doNotTrack est activé.
 
@@ -185,25 +185,25 @@ Si un pirate parvient à gagner l'accès au système de fichiers du site, il peu
 
 Il existe de très nombreuses recommandations pour sécuriser une application PHP. Le plus gros des recommandations tourne autour de la limitation et de la vérification des informations utilisateurs entrantes, de la sécurisation des formulaires, en particulier des formulaires d'authentification, et de l'utilisation de PDO pour éviter les injections SQL.
 
-* une liste des points à vérifier avant de mettre son site en production (aller à la partie « Security ») : https://softwareengineering.stackexchange.com/questions/46716/what-technical-details-should-a-programmer-of-a-web-application-consider-before [[23]](https://softwareengineering.stackexchange.com/questions/46716/what-technical-details-should-a-programmer-of-a-web-application-consider-before)
-* les faiblesses du PHP et comment limiter les risques inhérents à ce langage :  https://www.owasp.org/index.php/PHP_Security_Cheat_Sheet [[24]](https://www.owasp.org/index.php/PHP_Security_Cheat_Sheet) et les commentaires http://php.net/manual/en/security.php [[25]](http://php.net/manual/en/security.php)
-* utiliser PDO correctement : https://phpdelusions.net/pdo [[26]](https://phpdelusions.net/pdo)
-* le guide définitif de l'authentification web : https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication [[27]](https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication)
+* une liste des points à vérifier avant de mettre son site en production (aller à la partie « Security ») : https://softwareengineering.stackexchange.com/questions/46716/what-technical-details-should-a-programmer-of-a-web-application-consider-before [[24]](https://softwareengineering.stackexchange.com/questions/46716/what-technical-details-should-a-programmer-of-a-web-application-consider-before)
+* les faiblesses du PHP et comment limiter les risques inhérents à ce langage :  https://www.owasp.org/index.php/PHP_Security_Cheat_Sheet [[25]](https://www.owasp.org/index.php/PHP_Security_Cheat_Sheet) et les commentaires http://php.net/manual/en/security.php [[26]](http://php.net/manual/en/security.php)
+* utiliser PDO correctement : https://phpdelusions.net/pdo [[27]](https://phpdelusions.net/pdo)
+* le guide définitif de l'authentification web : https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication [[28]](https://stackoverflow.com/questions/549/the-definitive-guide-to-form-based-website-authentication)
  
 Un site peut aussi être piraté côté client, en JavaScript : du code vérolé peut être injecté dans les pages du front-office afin de récupérer des informations personnelles et des cookies. Ce risque peut être considérablement réduit en utilisant correctement un Content Security Policy et en échappant toute saisie utilisateur côté serveur avec `htmlspecialchars()`. 
 
-* un guide général : https://en.wikibooks.org/wiki/Web_Application_Security_Guide/Checklist [[28]](https://en.wikibooks.org/wiki/Web_Application_Security_Guide/Checklist)
-* une liste des failles exploitables côté front lorsque du code HTML étranger peut être inséré : https://html5sec.org/ [[29]](https://html5sec.org/)
-* introduction et guide d'installation CSP : https://openweb.eu.org/articles/content-security-policy [[30]](https://openweb.eu.org/articles/content-security-policy)
+* un guide général : https://en.wikibooks.org/wiki/Web_Application_Security_Guide/Checklist [[29]](https://en.wikibooks.org/wiki/Web_Application_Security_Guide/Checklist)
+* une liste des failles exploitables côté front lorsque du code HTML étranger peut être inséré : https://html5sec.org/ [[30]](https://html5sec.org/)
+* introduction et guide d'installation CSP : https://openweb.eu.org/articles/content-security-policy [[31]](https://openweb.eu.org/articles/content-security-policy)
 
 
 ### Sécuriser les communications
 
 Installer un certificat et mettre en place les redirections HTTPS pour que les informations saisies dans les formulaires ne transitent plus en clair.
 
-* le guide d'installation HTTPS et des principales entêtes de sécurité : https://www.alsacreations.com/article/lire/1723-tour-horizon-https-et-en-tetes-de-securite.html [[31]](https://www.alsacreations.com/article/lire/1723-tour-horizon-https-et-en-tetes-de-securite.html)
-* l'outil de vérification HTTPS + entêtes de sécurité  : http://observatory.mozilla.org/ [[32]](http://observatory.mozilla.org/)
-* une liste détaillée des entêtes de sécurité : https://wiki.mozilla.org/Security/Guidelines/Web_Security [[33]](https://wiki.mozilla.org/Security/Guidelines/Web_Security)
+* le guide d'installation HTTPS et des principales entêtes de sécurité : https://www.alsacreations.com/article/lire/1723-tour-horizon-https-et-en-tetes-de-securite.html [[32]](https://www.alsacreations.com/article/lire/1723-tour-horizon-https-et-en-tetes-de-securite.html)
+* l'outil de vérification HTTPS + entêtes de sécurité  : http://observatory.mozilla.org/ [[33]](http://observatory.mozilla.org/)
+* une liste détaillée des entêtes de sécurité : https://wiki.mozilla.org/Security/Guidelines/Web_Security [[34]](https://wiki.mozilla.org/Security/Guidelines/Web_Security)
 
 
 ### Crypter les informations
@@ -213,7 +213,7 @@ Ainsi, si malgré toutes les précautions prises plus haut un pirate arrive à a
 
 Le cryptage peut se faire au niveau du code ou au niveau de la base de données (Maria DB a des fonctions de cryptage).
 
-Le cryptage de mail se fait au niveau du code : https://docstore.mik.ua/orelly/webprog/pcook/ch14_12.htm (clé GPG nécessaire) [[34]](https://docstore.mik.ua/orelly/webprog/pcook/ch14_12.htm)
+Le cryptage de mail se fait au niveau du code : https://docstore.mik.ua/orelly/webprog/pcook/ch14_12.htm (clé GPG nécessaire) [[35]](https://docstore.mik.ua/orelly/webprog/pcook/ch14_12.htm)
 
 Les fichiers de sauvegarde doivent être cryptés et enregistrés sur un espace de stockage certifié sans espionnage et/ou auto-hébergé.
 
@@ -229,7 +229,7 @@ Un dump complet de la base de données est généré tous les jours, et les dump
 
 ### Séparer les informations sensibles du reste
 
-Les informations les plus sensibles type identifiants de connexion à la base de données et clés de hachage doivent rester en dehors de la racine du site web. Il est possible par exemple de déplacer le contenu du wp-config.php d'un site Wordpress hors de la racine. [[35]](https://wordpress.stackexchange.com/questions/58391/is-moving-wp-config-outside-the-web-root-really-beneficial)
+Les informations les plus sensibles type identifiants de connexion à la base de données et clés de hachage doivent rester en dehors de la racine du site web. Il est possible par exemple de déplacer le contenu du wp-config.php d'un site Wordpress hors de la racine. [[36]](https://wordpress.stackexchange.com/questions/58391/is-moving-wp-config-outside-the-web-root-really-beneficial)
 
 Pour les données les plus à risque, un niveau de sécurité supplémentaire consisterait à stocker dans une base de données séparée, sur un autre serveur, les informations permettant d'identifier la personne (nom, prénom, adresse email). Évidemment cette base aurait des clés de cryptage différentes et des identifiants d'accès différents.
 
@@ -238,11 +238,11 @@ Pour les données les plus à risque, un niveau de sécurité supplémentaire co
 
 Configurer les journaux (logs), et leur suppression automatique au bout de six mois.
 
-La CNIL spécifie qu'il faut au moins les logs de connexion des utilisateurs authentifiés : chaque connexion avec des identifiants au site, au FTP et au SFTP doivent être répertoriées dans un log, avec au minimum identifiant, date et heure de connexion, date et heure de déconnexion et éventuelles actions sensibles. Ces logs ne doivent pas être conservés plus de six mois. [[36]](https://www.cnil.fr/fr/securite-tracer-les-acces-et-gerer-les-incidents)
+La CNIL spécifie qu'il faut au moins les logs de connexion des utilisateurs authentifiés : chaque connexion avec des identifiants au site, au FTP et au SFTP doivent être répertoriées dans un log, avec au minimum identifiant, date et heure de connexion, date et heure de déconnexion et éventuelles actions sensibles. Ces logs ne doivent pas être conservés plus de six mois. [[37]](https://www.cnil.fr/fr/securite-tracer-les-acces-et-gerer-les-incidents)
 
 Il n'est pas toujours possible de lire des logs tous les jours. Par contre il est possible d'utiliser Slack ou Zulip comme outil de monitoring des sites dont on a la charge. Gitlab et Github intègrent un système d'événement qui permettent notamment d'envoyer une notification à Slack ou à Zulip quand il se passe quelque chose. 
 
-Monolog PHP est un outil PHP qui permet de créer des journaux d'événement sous de nombreuses formes, notamment par courrier, SMS, notification Slack… durant l'exécution d'un script PHP [[37]](https://github.com/Seldaek/monolog).
+Monolog PHP est un outil PHP qui permet de créer des journaux d'événement sous de nombreuses formes, notamment par courrier, SMS, notification Slack… durant l'exécution d'un script PHP [[38]](https://github.com/Seldaek/monolog).
 
 Au passage s'il y a des métriques à récupérér, par exemple le nombre de mails envoyés ce mois-ci à partir d'un formulaire de contact, ou un rapport détaillé mensuel des visites, c'est le bon moment pour les mettre en place côté serveur et côté Slack, via des notifications et un bot Slack qui permettra de connaître ces valeurs à n'importe quel moment.
 
@@ -270,7 +270,7 @@ Les personnes traitant les mails doivent les supprimer progressivement.
 
 Le maillon faible d'un système de sécurité est souvent l'humain. Un humain peu au fait des problématiques de sécurité va ouvrir des pièces jointes vérolées, envoyer des mots de passe par mail, se faire avoir par des tentatives de phising… 
 
-Les personnes qui traitent ces données doivent non seulement être formées aux pratiques les plus courantes d'ingénieurie sociale [[38]](https://lifehacker.com/5933296/how-can-i-protect-against-hackers-who-use-sneaky-social-engineering-techniques-to-get-into-my-accounts), mais aussi être régulièrement testées (si le client a donné son accord).  
+Les personnes qui traitent ces données doivent non seulement être formées aux pratiques les plus courantes d'ingénieurie sociale [[39]](https://lifehacker.com/5933296/how-can-i-protect-against-hackers-who-use-sneaky-social-engineering-techniques-to-get-into-my-accounts), mais aussi être régulièrement testées (si le client a donné son accord).  
 
 
 ### Demander un audit
@@ -303,7 +303,7 @@ Avertir immédiatement les utilisateurs que leurs informations ont été comprom
 
 Certains sites mettent en place un « Warrant Canary », c'est-à-dire un texte qui informe l'utilisateur qu'à ce jour le site n'a pas communiqué d'informations sur ses utilisateurs aux autorités. 
 
-Aux États-Unis lorsque les autorités exigent que le gestionnaire d'un site fournisse des informations privées sur leurs utilisateurs, ils peuvent aussi interdir au gestionnaire de révéler aux utilisateurs qu'il y a eu requête et révélation d'informations. Le « Warrant Canary » est une astuce pour contourner cette interdiction : la loi interdit à l'administrateur de révéler qu'il y a eu visite, mais pas qu'il n'y a pas eu visite. Il suffit simplement de mettre en place dès le début un message disant « Aujourd'hui à telle date il n'y a jamais eu aucune requête du gouvernement pour avoir accès à vos données personnelles », de l'actualiser tous les jours, et le jour où le gouvernement contacte l'administrateur, de ne plus actualiser le « Warrant Canary ». Pas sûr cependant que l'astuce fonctionne en pratique. [[39]](https://www.eff.org/deeplinks/2014/04/warrant-canary-faq)
+Aux États-Unis lorsque les autorités exigent que le gestionnaire d'un site fournisse des informations privées sur leurs utilisateurs, ils peuvent aussi interdir au gestionnaire de révéler aux utilisateurs qu'il y a eu requête et révélation d'informations. Le « Warrant Canary » est une astuce pour contourner cette interdiction : la loi interdit à l'administrateur de révéler qu'il y a eu visite, mais pas qu'il n'y a pas eu visite. Il suffit simplement de mettre en place dès le début un message disant « Aujourd'hui à telle date il n'y a jamais eu aucune requête du gouvernement pour avoir accès à vos données personnelles », de l'actualiser tous les jours, et le jour où le gouvernement contacte l'administrateur, de ne plus actualiser le « Warrant Canary ». Pas sûr cependant que l'astuce fonctionne en pratique. [[40]](https://www.eff.org/deeplinks/2014/04/warrant-canary-faq)
 
 
 # Sources
@@ -315,6 +315,7 @@ Aux États-Unis lorsque les autorités exigent que le gestionnaire d'un site fou
 6. https://www.miximum.fr/blog/web-sous-surveillance/#quelles-donnees-laissons-nous-trainer | Une liste poussée des informations de l'utilisateur récupérables
 7. https://wiki.laquadrature.net/PrivacyNightmare(fr) | Liste non exhaustive de fuites de données survenues
 8. https://haveibeenpwned.com/ | Outil permettant de vérifier si son adresse mail ainsi que d'autres informations ont été compromises dans une fuite de données.
+1. https://www.troyhunt.com/password-reuse-credential-stuffing-and-another-1-billion-records-in-have-i-been-pwned/ | Risques liés à la réutilisation de mots de passes
 9. https://www.theguardian.com/technology/2016/feb/28/what-happened-after-ashley-madison-was-hacked | Les conséquences du piratage du site Ashley Madison : chantages, divorces, suicides…
 10. http://jenairienacacher.fr/ | Pourquoi l'argument « Je n'ai rien à cacher donc ce n'est pas grave si le net nous espionne » n'est pas valide
 11. https://www.service-public.fr/professionnels-entreprises/vosdroits/F24270 | Les peines encourues pour les organisations ne respectant pas la loi sur le traitement des données à caractère personnel
