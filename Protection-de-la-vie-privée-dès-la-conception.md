@@ -233,6 +233,8 @@ Les informations les plus sensibles type identifiants de connexion à la base de
 
 Pour les données les plus à risque, un niveau de sécurité supplémentaire consisterait à stocker dans une base de données séparée, sur un autre serveur, les informations permettant d'identifier la personne (nom, prénom, adresse email). Évidemment cette base aurait des clés de cryptage différentes et des identifiants d'accès différents.
 
+Pour les adresses mails de l'équipe, n'utiliser que les alias et garder les adresses principales privées.
+
 
 ### Préparer la surveillance
 
