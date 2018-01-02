@@ -255,7 +255,6 @@ Le serveur d'intégration continue doit être inaccessible à l'extérieur de l'
 
 Rappelons au passage l'importance de ne pas commiter de fichiers de configuration contenant des informations sensibles comme des clés et des mots de passe.
 
-
 ## En production
 
 ### Effacer les données
@@ -284,6 +283,9 @@ Connaître les procédures légales en cas de demande d'informations personnelle
 
 Les autorités françaises ont le droit de demander des informations personnelles d'un utilisateur sur requête écrite d'un agent assermenté, ou l'accès à un système / les clés de cryptage sur ordonnance d'un juge. Si la personne n'est pas un tiers autorisé ou n'a pas d'ordonnance / de demande écrite il ne faut donner aucune information. Dans le doute, demander conseil à un avocat.
 
+### Traiter en urgence les failles découvertes
+
+Une faille est une bombe à retardement. Si un utilisateur signale une faille de sécurité, il faut la combler dans les plus brefs délais. Beaucoup de sites d'entreprise se font hacker suite à des failles de sécurité qui leur avaient pourtant été signalées des semaines voire des mois à l'avance.
 
 ## Quand c'est trop tard
 
@@ -296,14 +298,14 @@ Par contre si une équipe de hackers expérimentés prennent spécifiquement pou
 
 Faire une analyse post-mortem des logs et des fichiers du serveur pour identifier comment les hackers ont pu s'introduire. Prendre les mesures nécessaires pour combler la brèche.
 
-Avertir immédiatement les utilisateurs que leurs informations ont été compromises. Si le mot de passe a fuité, leur spécifier de changer le mot de passe dans tous les services où celui-ci est utilisé. Les informer sans jargon de ce qui est arrivé, et des mesures prises pour que cela n'arrive plus.
+Avertir immédiatement les utilisateurs que leurs informations ont été compromises. Si le mot de passe a fuité, leur spécifier de changer le mot de passe dans tous les services où celui-ci est utilisé. Les informer sans jargon de ce qui est arrivé, et des mesures prises pour que cela n'arrive plus. Troy Hunt, auteur du site haveibeenpwned a fait un article détaillé avec des exemples réels : https://www.troyhunt.com/data-breach-disclosure-101-how-to-succeed-after-youve-failed/. [[40]](https://www.troyhunt.com/data-breach-disclosure-101-how-to-succeed-after-youve-failed/)
 
 
 ### Avertir les utilisateurs d'une requête gouvernementale
 
 Certains sites mettent en place un « Warrant Canary », c'est-à-dire un texte qui informe l'utilisateur qu'à ce jour le site n'a pas communiqué d'informations sur ses utilisateurs aux autorités. 
 
-Aux États-Unis lorsque les autorités exigent que le gestionnaire d'un site fournisse des informations privées sur leurs utilisateurs, ils peuvent aussi interdir au gestionnaire de révéler aux utilisateurs qu'il y a eu requête et révélation d'informations. Le « Warrant Canary » est une astuce pour contourner cette interdiction : la loi interdit à l'administrateur de révéler qu'il y a eu visite, mais pas qu'il n'y a pas eu visite. Il suffit simplement de mettre en place dès le début un message disant « Aujourd'hui à telle date il n'y a jamais eu aucune requête du gouvernement pour avoir accès à vos données personnelles », de l'actualiser tous les jours, et le jour où le gouvernement contacte l'administrateur, de ne plus actualiser le « Warrant Canary ». Pas sûr cependant que l'astuce fonctionne en pratique. [[40]](https://www.eff.org/deeplinks/2014/04/warrant-canary-faq)
+Aux États-Unis lorsque les autorités exigent que le gestionnaire d'un site fournisse des informations privées sur leurs utilisateurs, ils peuvent aussi interdir au gestionnaire de révéler aux utilisateurs qu'il y a eu requête et révélation d'informations. Le « Warrant Canary » est une astuce pour contourner cette interdiction : la loi interdit à l'administrateur de révéler qu'il y a eu visite, mais pas qu'il n'y a pas eu visite. Il suffit simplement de mettre en place dès le début un message disant « Aujourd'hui à telle date il n'y a jamais eu aucune requête du gouvernement pour avoir accès à vos données personnelles », de l'actualiser tous les jours, et le jour où le gouvernement contacte l'administrateur, de ne plus actualiser le « Warrant Canary ». Pas sûr cependant que l'astuce fonctionne en pratique. [[41]](https://www.eff.org/deeplinks/2014/04/warrant-canary-faq)
 
 
 # Sources
@@ -346,4 +348,5 @@ Aux États-Unis lorsque les autorités exigent que le gestionnaire d'un site fou
 36. https://www.cnil.fr/fr/securite-tracer-les-acces-et-gerer-les-incidents | Fiche CNIL « Sécurité : Tracer les accès et gérer les incidents »
 37. https://github.com/Seldaek/monolog | Monolog sur Github
 38. https://lifehacker.com/5933296/how-can-i-protect-against-hackers-who-use-sneaky-social-engineering-techniques-to-get-into-my-accounts | Quelques pratiques d'ingénieurie sociale
+1. https://www.troyhunt.com/data-breach-disclosure-101-how-to-succeed-after-youve-failed/ | Comment communiquer après la découverte d'une fuite de données
 39. https://www.eff.org/deeplinks/2014/04/warrant-canary-faq | FAQ « Warrant Canary »
