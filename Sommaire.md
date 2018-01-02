@@ -1,18 +1,18 @@
 # Conception
 
-## Conception centrée sur l'utilisateur (recherche utilisateur, tests utilisateur)
-## Protection de la vie privée dès la conception
-## Conception inclusive (accessibilité)
-## Conception adaptative
-## Conception mobile-first
-## Conception axée sur la performance
-## Conception par le chaos
-## Conventions d'écriture propre
-## Stratégie de contenu
-## Spécifications fonctionnelles et techniques
-## Conception graphique (IHM)
-## Conception atomique
-## Gestion de projet
+* Conception centrée sur l'utilisateur (recherche utilisateur, tests utilisateur)
+* [[Protection de la vie privée dès la conception]]
+* Conception inclusive (accessibilité)
+* Conception adaptative
+* Conception mobile-first
+* Conception axée sur la performance
+* Conception par le chaos
+* Conventions d'écriture propre
+* Stratégie de contenu
+* Spécifications fonctionnelles et techniques
+* Conception graphique (IHM)
+* Conception atomique
+* Gestion de projet
 
 
 
