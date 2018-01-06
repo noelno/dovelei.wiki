@@ -423,3 +423,5 @@ Attention aux points-virgules !
 `sudo nginx -t` teste la configuration
 
 
+tar -cvf nom_archive.tar nom_dossier/ // permet de faire une archive .tar à partir d'un dossier  
+tar -xvf tutoriels.tar // Décompresse l'archive tar à son emplacement  
