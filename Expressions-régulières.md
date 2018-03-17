@@ -27,9 +27,10 @@ Contrairement au caractère `d` qui une fois échappé avec une barre oblique in
 
 **6e** et b**2b** correspondent, 6E et 6ème ne correspondent pas.  
 
-`/[A-Za-z0-9_]/` correspond avec tout ce qui contient un caractère alphanumérique ASCII (de a à z sans accent) ou un tiret bas. 
-\w est le joker des caractères alphanumériques et du tiret bas. On pourrait donc écrire `/[\w_]/` à la place de `/[A-Za-z0-9_]/`, mais c'est moins lisible.  
-\W est le joker des caractères non-alphanumériques, équivalent de `/[^A-Za-z0-9_]/`
+`/[A-Za-z0-9_]/` correspond avec tout ce qui contient un caractère alphanumérique ASCII (de a à z sans accent) ou un tiret bas.  
+\w est le joker des caractères alphanumériques ASCII et du tiret bas. On pourrait donc écrire `/[\w_]/` à la place de `/[A-Za-z0-9_]/`, mais c'est moins lisible.  
+\W est le joker des caractères non-alphanumériques, équivalent de `/[^A-Za-z0-9_]/`  
+Pour le support des caractères Unicode (lettres à accents, autres alphabets), il suffit d'utiliser le modificateur /u avec `w+` : `[\w-]+/u` matche avec n'importe quelle suite de lettres de n'importe quelle langue et contenant éventuellement un tiret. 
 
 `/\d{2,5}/` correspond quand il y a une suite de deux à trois chiffres.  
 **767** et **888**8 correspondent.  
