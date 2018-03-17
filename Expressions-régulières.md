@@ -27,7 +27,7 @@ Contrairement au caractère `d` qui une fois échappé avec une barre oblique in
 
 **6e** et b**2b** correspondent, 6E et 6ème ne correspondent pas.  
 
-`/[A-Za-z0-9_]/` correspond avec tout ce qui contient un caractère alphanumérique sans accent ou un tiret bas.
+`/[A-Za-z0-9_]/` correspond avec tout ce qui contient un caractère alphanumérique ASCII (de a à z sans accent) ou un tiret bas. 
 \w est le joker des caractères alphanumériques et du tiret bas. On pourrait donc écrire `/[\w_]/` à la place de `/[A-Za-z0-9_]/`, mais c'est moins lisible.  
 \W est le joker des caractères non-alphanumériques, équivalent de `/[^A-Za-z0-9_]/`
 
@@ -76,6 +76,7 @@ Par exemple "**chiens**", "**chat**" et "**pigeons**" correspondent à l'express
 
 `\b` est le joker correspondant au caractère espace juste avant le début d'un mot. 
 L'expression `/\b\w+/` permet de sélectionner tous les mots de la chaîne.
+
 
 # Langages
 
