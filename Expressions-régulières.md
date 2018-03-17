@@ -16,7 +16,7 @@ Ex : vato**1234**east **1664** 11/07/**2012**
 Contrairement au caractère `d` qui une fois échappé avec une barre oblique inversée devient un métacaractère, `.` est d'office un métacaractère et devient un point normal une fois échappé avec une barre oblique.  
 `/...\./` a une correspondance avec **abc.** et i1**1ad.**.  
 
-`/[cmpt]/` contient l'un des caractères suivants : c, m, p et t, suivi de la suite de lettres "arie".  
+`/[cmpt]/` contient l'un des caractères suivants : c, m, p et t.  
 `/[cmpt]arie/` a une correspondance avec **carie**, **marie**, **parie**, o**tarie**.  
 
 `/[^c]arie/`  ne correspond pas si le a est précédé d'un c, par exemple carie. Par contre **marie**, **parie**, o**tarie** correspondent.
