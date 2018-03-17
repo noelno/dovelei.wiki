@@ -34,6 +34,7 @@ Pour le support des caractères Unicode (lettres à accents, autres alphabets), 
 
 `/\d{2,5}/` correspond quand il y a une suite de deux à trois chiffres.  
 **767** et **888**8 correspondent.  
+`/\d{2,}/` correspond quand il y a une suite de deux chiffres minimum.  
 L'expression `/\d\d\d\d/` vue plus haut peut être raccourcie à `/\d{4}/`.
 
 `/\d+/` correspond quand il y a entre 1 et une infinité de chiffres qui se suivent.  
