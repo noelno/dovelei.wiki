@@ -75,7 +75,7 @@ Les groupes sont imbricables :
 La barre verticale permet de lister différents motifs possibles.  
 Par exemple "**chiens**", "**chat**" et "**pigeons**" correspondent à l'expression régulière `/^(chien|chat|pigeon)s?/`.
 
-`\b` est le joker correspondant au caractère espace juste avant le début d'un mot. 
+`\b` est le joker correspondant à l'extrémité d'un mot (le début ou la fin).  
 L'expression `/\b\w+/` permet de sélectionner tous les mots de la chaîne.
 
 
