@@ -1,6 +1,6 @@
 Dans un document HTML, une **section** est un périmètre englobant un titre et un contenu.  
 Une section se crée de deux façons :
-- explicitement, grâce à un **élément de sectionnement**. La section est alors délimitée par la balise ouvrante et fermante, et possède un titre.
+- explicitement, grâce à un **élément de sectionnement** (<div>, <section>, <article>, <aside>…). La section est alors délimitée par la balise ouvrante et fermante, et possède un titre.
 - implicitement, en utilisant un **titre** en dehors d'un élément de sectionnement
 
 Une section a un rôle sémantique : tout le contenu de la section est en lien avec le titre (et le footer le cas échéant).  
