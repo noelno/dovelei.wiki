@@ -21,7 +21,7 @@ Comme dit plus haut, une section explicite a un seul et unique titre. Si je cré
 Si je crée un `<article>` avec un `<h1>` et plusieurs `<h2>`, `<h3>`, le navigateur considérera toujours que l'`<article>` est en rapport avec le titre `<h1>`, et que les autres niveaux de titres sont des sous-titres se rapportant à des sous-sections, mais toujours liées au titre `<h1>`.
 Par contre si je crée un `<article>` avec plusieurs `<h1>`, le navigateur va l'interpréter comme un article sans titre, avec plusieurs sous-sections implicites.
 
-Cas particulier : certains éléments (`<blockquote>`, `<body>`, `<details>`, `<dialog>`, `<fieldset>`, `<figure>` et `<td>`) font partie de la catégorie des _sectioning roots_ : leurs sous-sections ne sont pas incluses au périmètre de la section parente.
+~~Cas particulier : certains éléments (`<blockquote>`, `<body>`, `<details>`, `<dialog>`, `<fieldset>`, `<figure>` et `<td>`) font partie de la catégorie des _sectioning roots_ : leurs sous-sections ne sont pas incluses au périmètre de la section parente.~~
 
 ## Source
 https://developers.whatwg.org/sections.html#headings
