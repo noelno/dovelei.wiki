@@ -1,11 +1,13 @@
+**Important** : le HTML5 Document Outline n'est pas implémenté par les navigateurs, robots d'indexations et lecteurs d'écrans, et ne le sera probablement jamais. Les parties de cet article évoquant le HTML5 Document Outline ont donc été rayées. (edit du 6 avril 2018)
+
 Dans un document HTML, une **section** est un périmètre englobant un titre et un contenu.  
 Une section se crée de deux façons :
 - explicitement, grâce à un **élément de sectionnement** (`<div>`, `<section>`, `<article>`, `<aside>`…). 
   La section est alors délimitée par la balise ouvrante et fermante, et possède un titre.
 - implicitement, en utilisant un **titre** en dehors d'un élément de sectionnement
 
-Une section a un rôle sémantique : tout le contenu de la section est en lien avec le titre (et le footer le cas échéant).  
-Il est donc par exemple possible d'avoir plusieurs `<h1>` dans un même document HTML si ces titres appartiennent à des sections différentes. Le navigateur est capable de déterminer grâce à ces sections à quels éléments du code se rapporte chaque titre.
+Une section a un rôle sémantique : tout le contenu de la section est en lien avec le titre ~~(et le footer le cas échéant)~~.  
+~~Il est donc par exemple possible d'avoir plusieurs `<h1>` dans un même document HTML si ces titres appartiennent à des sections différentes. Le navigateur est capable de déterminer grâce à ces sections à quels éléments du code se rapporte chaque titre.~~
 
 A noter que l'ascendance entre l'élement de sectionnement et le titre n'a pas besoin d'être directe pour prendre effet : si le titre est imbriqué dans plusieurs éléments n'étant pas d'autres éléments de sectionnement ou des sectionings roots (pour ces derniers on verra plus tard ce dont il s'agit), ces éléments sont ignorés.
 
