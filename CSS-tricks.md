@@ -8,6 +8,7 @@ Note : pas de hack sur cette page, les astuces se basent sur des comportements f
 .blocs{
    margin: 10px;
 }
+```
 
 
 
