@@ -41,3 +41,10 @@ Notes de lectures sur le développement web.
 * Compatibilité
 * Performances
 * [[Guide de style HTML]]
+
+### Outils
+
+* Windows 10
+* vim
+* Bash
+* [[Git]]
