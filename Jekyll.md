@@ -33,7 +33,19 @@ Redémarrer le Terminal, et installer Jekyll
      $ gem install jekyll
 
 ## Pour Windows
-Pré-requis : RubyInstaller
+
+* Installer RubyInstaller ([dernière version de Ruby+Devkit](https://rubyinstaller.org/downloads/))
+* Lancer `gem install jekyll bundler` 
+* Vérifier que l'installation a fonctionné : `jekyll -v`
+* Créer le dossier de travail et se rendre à son emplacement, et créer dedans un fichier appelé Gemfile (sans extension, juste Gemfile) 
+* Écrire dans ce fichier :
+```sh
+source 'https://rubygems.org'
+
+gem 'jekyll'
+gem 'wdm', '~> 0.1.0'
+```
+* Lancer le gemfile : `bundle install` pour installer wdm, nécessaire pour que `jekyll serve` fonctionne correctement.
 
 # Configuration
 
