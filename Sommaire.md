@@ -1,6 +1,4 @@
-* Édition et rédaction web
-* Datajournalisme
-* Big data
-* Données
-* Visualisation de données
-* Typographie
+Information first! 
+Content & Data
+* Purpose
+* Respect 
