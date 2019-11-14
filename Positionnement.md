@@ -22,10 +22,13 @@ Disponible à partir de IE7. Pour les navigateurs plus anciens, recourir à la t
 Quelques navigateurs mobiles ne le prennent pas en charge, ou alors avec quelques comportements inattendus (cf. Can I Use)
 
 # Bonnes pratiques
+
 Garder un maximum les éléments dans le flux, utilisez position en dernier recours. Utilisez en priorité :
 * les changements de mode de rendu pour gérer l'alignement des blocs
-* les marges internes et externes pour gérér l'espacement bloc-bloc et bloc-contenu
-Eviter les déclarations inutiles type width: 100% sur vos blocs (par défaut un bloc prend toute la largeur disponible)  
+* les marges internes et externes pour gérer l'espacement bloc-bloc et bloc-contenu
+
+Eviter les déclarations inutiles type width: 100% sur vos blocs (par défaut un bloc prend toute la largeur disponible) 
+ 
 Eviter les imbrications de `<div>` inutiles
 
 # Résoudre un bug d'affichage
