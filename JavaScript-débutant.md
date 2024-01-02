@@ -1,7 +1,7 @@
 Notes de la playlist de Grafikart : https://www.youtube.com/playlist?list=PLjwdMgw5TTLVzD9Jq_WBd1crqDwXRn4cw
 
 ## Variables
-Le mot-clé `var` est fortement recommandé à l'initialisation d'une nouvelle variable mais pas obligatoire  
+Le mot-clé `let` est fortement recommandé à l'initialisation d'une nouvelle variable mais pas obligatoire  
 
 **Caractères autorisés** : a-zA-Z0-9&_  
 
@@ -66,12 +66,12 @@ Dans un `eventListener`, `this` vaut l'élément sur lequel est greffé l'évén
 ## Prototype
 `__proto__` : objet contenant des propriétés et méthodes selon le type de l'objet parent. Quand une méthode est appelée, l'interpréteur la cherche dans les méthodes de l'objet, puis dans les méthodes de son prototype.
 Attribuer à un objet B le prototype d'un objet A lui permet d'"hériter" des méthodes et propriétés de l'objet A.
-Pour initialiser une instance d'objet littéral, on peut faire un `var instance = Object.create('nomObjet')`, mais on utilisera le plus souvent un constructeur :
+Pour initialiser une instance d'objet littéral, on peut faire un `let instance = Object.create('nomObjet')`, mais on utilisera le plus souvent un constructeur :
 
-    var Eleve = function(nom){
+    let Eleve = function(nom){
          this.nom = nom;
     }
-    var jean = new Eleve('Jean');
+    let jean = new Eleve('Jean');
 
 Cet objet jean a une propriété `__proto__`, qui a elle-même sa propriété `__proto__`. Cet objet a aussi une propriété `prototype`.  
 Pour ajouter des méthodes au prototype : `Eleve.prototype.nomMethode function(prop1){ // }`  
@@ -165,13 +165,13 @@ La méthode `encodeURIComponent()` permet d'échapper les caractères spéciaux 
 
 Exemple : je dois envoyer un paramètre qui contient un &
 
-    var marque = "Ben & Jerry's";
+    let marque = "Ben & Jerry's";
     httpRequest.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     httpRequest.send("marque=" + encodeURIComponent(marque) );
 
 Pour les navigateurs récents, l'objet `FormData` permet de faire la même chose plus simplement : 
 
-    var data = new FormData();
+    let data = new FormData();
     data.append('marque', 'Ben & Jerry');//je peux faire autant de append que de valeurs à passer
     httpRequest.send(data);
 
@@ -189,9 +189,9 @@ header('Content-type: application/json'); //le serveur PHP renvoie un header dé
 Côté JS :  
 `Object.keys($tableau);` //récupère les clés d'un objet dans un tableau. Utile pour itérer sur toutes les propriétés d'un objet : 
 
-    var objetKeys = Object.keys(objet);
-    for(var i; i < objetKeys.length; i++){
-        var key = objetKeys[i];
+    let objetKeys = Object.keys(objet);
+    for(let i; i < objetKeys.length; i++){
+        let key = objetKeys[i];
         echo objet[key];
     }
 
