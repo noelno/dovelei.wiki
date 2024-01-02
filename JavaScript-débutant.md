@@ -3,7 +3,7 @@ Notes de la playlist de Grafikart : https://www.youtube.com/playlist?list=PLjwdM
 ## Variables
 Le mot-clé `let` est fortement recommandé à l'initialisation d'une nouvelle variable mais pas obligatoire  
 
-**Caractères autorisés** : a-zA-Z0-9&_  
+**Caractères autorisés** : a-zA-Z0-9_  
 
 **Conversions implicites** : "6" + 2 = 62 (concaténation) mais "6" * 2 = 12 et "6" * 2 = 3.  
 D'où l'habitude de certains développeurs de multiplier par 1 un chiffre sous forme de chaîne pour le convertir en entier ou en float.  
